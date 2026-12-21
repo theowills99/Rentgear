@@ -407,27 +407,112 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 .pay input:focus-visible + label{outline:2px solid var(--red);outline-offset:2px}
 .next{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--muted);font-size:.92rem}
 .note-box{border-left:2px solid var(--red);padding:4px 0 4px 14px;margin:0;font-size:.92rem}
+
+/* --- Update: languages, gear, fulfilment, insurance, email --- */
+.langs button{min-width:30px}
+#gt,.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip,.goog-te-spinner-pos{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+.gtmsg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--fg);color:var(--bg);padding:10px 14px;font-size:.86rem;max-width:calc(100% - 32px)}
+.chip.sec{border-style:dashed;color:var(--muted)}
+.chip.sec[aria-pressed="true"]{color:var(--bg)}
+.thumb svg.gi{position:absolute;left:50%;top:50%;width:44%;height:60%;transform:translate(-50%,-50%);color:#d9d4cf;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.card .eyebrow{font-size:.64rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag2{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:3px 6px;color:var(--muted)}
+.tag2.ins{border-color:var(--fg);color:var(--fg)}
+.pay input:disabled + label{opacity:.45;cursor:not-allowed}
+.pay label small{color:var(--muted);font-size:.78rem}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer;line-height:1.45}
+.chk input{accent-color:var(--red);margin-top:3px;flex:none}
+.lock{border:1px solid var(--line);background:var(--surface);padding:12px 14px;font-size:.88rem;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.lock i{width:10px;height:10px;background:var(--red);margin-top:6px;grid-row:span 2}
+.lock span{color:var(--muted)}
+.lock.open i{background:var(--fg)}
+.terms{border:1px solid var(--line);padding:0 14px}
+.terms summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:.88rem}
+.terms ul{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:.85rem;display:grid;gap:4px}
+.warn{border-left:2px solid var(--red);padding:6px 0 6px 12px;font-size:.86rem;margin:0}
+fieldset.bare{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+fieldset.bare legend{font-size:.85rem;font-weight:600;padding:0;margin-bottom:8px}
+.letter{margin-top:28px;display:grid;gap:14px;max-width:68ch}
+.letter .big{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,3.8vw,2.8rem);line-height:1}
+.letter h3{font-size:1.3rem;margin-top:12px;text-transform:uppercase}
+.letter p{color:var(--muted)}
+.letter .em{color:var(--fg);font-weight:600}
+.letter .sign{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:2px}
+.letter .sign b{font-family:var(--display);font-weight:800;font-size:1.5rem;text-transform:uppercase}
+.letter .sign span{color:var(--muted);font-size:.88rem}
+.form{display:grid;gap:12px;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.pair,.boxes{grid-template-columns:1fr}}
+.ok-msg{border:1px solid var(--line);background:var(--surface);padding:16px;display:grid;gap:4px;font-size:.92rem}
+textarea.inp{min-height:120px;resize:vertical}
+.own{margin-top:40px;border:1px solid var(--line)}
+.own > summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:600}
+.own > summary::-webkit-details-marker{display:none}
+.own > summary::after{content:"+";font-family:var(--mono);font-size:1.3rem;color:var(--muted)}
+.own[open] > summary::after{content:"–"}
+.own .form{padding:0 20px 20px}
+.mail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:40px}
+.mail{background:var(--bg);padding:22px;display:grid;gap:8px;align-content:start;min-width:0}
+.mail p{color:var(--muted);font-size:.9rem}
+.mail a,.addr{font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere;color:var(--fg)}
+@media (max-width:900px){.mail-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.mail-grid{grid-template-columns:1fr}}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:880px){.contact-grid{grid-template-columns:1fr}}
+.news{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:880px){.news{grid-template-columns:1fr}}
+.dlg{position:fixed;inset:0;z-index:46;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px}
+.dlg-card{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--red);width:min(520px,100%);max-height:calc(100% - 16px);overflow:auto;padding:clamp(20px,4vw,32px);display:grid;gap:14px}
+.adm{position:fixed;inset:0;z-index:47;background:var(--bg);overflow:auto;padding:0 0 40px}
+.adm-top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.adm-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.adm table{width:100%;border-collapse:collapse;font-size:.88rem}
+.adm th,.adm td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.adm th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.tbl{overflow-x:auto;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
+.stats div{background:var(--bg);padding:16px}
+.stats b{display:block;font-family:var(--display);font-size:2rem;line-height:1}
+.stats span{color:var(--muted);font-size:.8rem}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+.adm .panel{background:var(--surface)}
+.ins-row{border:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.btn.sm{padding:.55em .9em;font-size:.8rem}
+.facts dd a{overflow-wrap:anywhere}
+header .logo{white-space:nowrap}
+@media (max-width:420px){header .langs button{padding:6px 5px;min-width:26px}.nav-right{gap:5px}}
+.mail.wide{grid-column:span 2}
+@media (max-width:560px){.mail.wide{grid-column:auto}}
+.adm .inp{padding:9px 11px}
+.adm h3{font-size:1.5rem;margin:8px 0 14px}
+.camp-prev{border:1px solid var(--line);padding:14px;font-size:.88rem;display:grid;gap:6px;background:var(--bg)}
+.camp-prev small{color:var(--muted)}
 </style>
 </head>
 <body>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div class="gate-card">
-    <span class="logo"><i class="mark" aria-hidden="true"></i><b>RENT <span>GEAR</span></b></span>
+    <span class="logo notranslate" translate="no"><i class="mark" aria-hidden="true"></i><b>RENT <span>GEAR</span></b></span>
     <h2 id="gate-title" style="font-size:1.8rem"><span data-i="t0">Adults only</span></h2>
     <p><span data-i="t1">Rent Gear is a members-only marketplace in Oslo where verified adults rent sex toys and gear from each other. Please confirm you are 18 or older.</span></p>
     <div class="row">
       <button class="btn red" id="enter"><span data-i="t2">I am 18 or older</span></button>
       <button class="btn ghost" id="leave"><span data-i="t3">Leave</span></button>
     </div>
-    <div style="margin-top:8px"><div class="langs" role="group" aria-label="Language / Språk"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="no" lang="nb">NO</button></div></div>
+    <div style="margin-top:8px"><div class="langs notranslate" translate="no" role="group" aria-label="Language / Språk / Sprog / Språk"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="no" lang="nb" title="Norsk">NO</button><button type="button" data-lang="da" lang="da" title="Dansk (Google Translate)">DA</button><button type="button" data-lang="sv" lang="sv" title="Svenska (Google Translate)">SV</button></div></div>
     <p id="leave-msg" hidden><span data-i="t4">Thanks for stopping by. You can close this tab.</span></p>
   </div>
 </div>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Rent Gear home" data-ia="a5"><i class="mark" aria-hidden="true"></i><b>RENT <span>GEAR</span></b></a>
+    <a class="logo notranslate" translate="no" href="#top" aria-label="Rent Gear home" data-ia="a5"><i class="mark" aria-hidden="true"></i><b>RENT <span>GEAR</span></b></a>
     <ul>
       <li><a href="#how"><span data-i="t6">How it works</span></a></li>
       <li><a href="#ways"><span data-i="t7">Rent or list</span></a></li><li><a href="#browse"><span data-i="x46">Browse</span></a></li>
@@ -436,7 +521,7 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
       <li><a href="#faq"><span data-i="t9">FAQ</span></a></li>
     </ul>
     <div class="nav-right">
-      <div class="langs" role="group" aria-label="Language / Språk"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="no" lang="nb">NO</button></div>
+      <div class="langs notranslate" translate="no" role="group" aria-label="Language / Språk / Sprog / Språk"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="no" lang="nb" title="Norsk">NO</button><button type="button" data-lang="da" lang="da" title="Dansk (Google Translate)">DA</button><button type="button" data-lang="sv" lang="sv" title="Svenska (Google Translate)">SV</button></div>
       <button type="button" class="cartbtn" id="cartBtn" aria-controls="drawer" aria-expanded="false"><span class="lbl"><span data-i="x9">Booking</span></span><b id="cartCount">0</b><span class="sub" id="cartSub">kr 0</span></button>
       <a class="btn" href="#join"><span class="long"><span data-i="t10">Get my invite</span></span><span class="short"><span data-i="t11">Join</span></span></a>
     </div>
@@ -479,7 +564,7 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
           <figure class="sl" style="--o:45% 60%;--om:45% 55%"><img src="images/slides/03-check.jpg" alt="" loading="lazy" decoding="async"><figcaption><span class="sn" data-i="sl3a">03 · Check</span><b data-i="sl3b">Checked live, with a code word.</b><span class="sc" data-i="sl3c">You see the real item before you pay.</span></figcaption></figure>
           <figure class="sl" style="--o:66% 35%;--om:68% 40%"><img src="images/slides/04-wear.jpg" alt="" loading="lazy" decoding="async"><figcaption><span class="sn" data-i="sl4a">04 · Wear it</span><b data-i="sl4b">Wear what you came for.</b><span class="sc" data-i="sl4c">Pride, parties, or a quiet night in.</span></figcaption></figure>
           <figure class="sl" style="--o:62% 35%;--om:60% 40%"><img src="images/slides/05-enjoy.jpg" alt="" loading="lazy" decoding="async"><figcaption><span class="sn" data-i="sl5a">05 · Enjoy</span><b data-i="sl5b">Enjoy Oslo. Return it after.</b><span class="sc" data-i="sl5c">Your deposit comes back automatically.</span></figcaption></figure>
-          <div class="sl end"><span class="end-logo"><i aria-hidden="true"></i>RENT <span>GEAR</span></span><p><span data-i="sl6a">Everything you'd pack.</span> <em data-i="sl6b">Already waiting in Oslo.</em></p></div>
+          <div class="sl end"><span class="end-logo notranslate" translate="no"><i aria-hidden="true"></i>RENT <span>GEAR</span></span><p><span data-i="sl6a">Everything you'd pack.</span> <em data-i="sl6b">Already waiting in Oslo.</em></p></div>
         </div>
         <div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
         <button class="film-btn" id="filmBtn" type="button" aria-pressed="false">Pause</button>
@@ -557,14 +642,32 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
         <h2><span data-i="x2">Browse, book and pay. All before you meet.</span></h2>
         <p class="lede"><span data-i="x3">This is how renting will work when we open. The listings below are examples. Add one to a booking and try the checkout. No payment is taken.</span></p>
       </div>
-      <div class="chips" role="group" aria-label="Filter">
-        <button type="button" class="chip" data-cat="all" aria-pressed="true"><span data-i="x4">All</span></button>
-        <button type="button" class="chip" data-cat="vib" aria-pressed="false"><span data-i="x5">Vibrators</span></button>
-        <button type="button" class="chip" data-cat="sil" aria-pressed="false"><span data-i="x6">Silicone</span></button>
-        <button type="button" class="chip" data-cat="gs" aria-pressed="false"><span data-i="x7">Glass and steel</span></button>
-      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter"></div>
       <div class="grid" id="grid"></div>
       <p class="later"><span data-i="x8">Prices are set by owners. Every listing shows its deposit before you book.</span></p>
+      <details class="own" id="own">
+        <summary><span data-i="n_o1">List your gear · Preview</span></summary>
+        <form class="form" id="ownForm" novalidate>
+          <div class="pair">
+            <div class="form"><label class="fl" for="oName"><span data-i="n_o3">Item name</span></label><input id="oName" class="inp" maxlength="80"></div>
+            <div class="form"><label class="fl" for="oCat"><span data-i="n_o4">Category</span></label><select id="oCat" class="inp"></select></div>
+            <div class="form"><label class="fl" for="oPrice"><span data-i="n_o5">Price per rental (kr)</span></label><input id="oPrice" class="inp" type="number" min="1" inputmode="numeric"></div>
+            <div class="form"><label class="fl" for="oDep"><span data-i="n_o6">Deposit (kr)</span></label><input id="oDep" class="inp" type="number" min="0" inputmode="numeric"></div>
+          </div>
+          <fieldset class="bare"><legend><span data-i="n_o7">How can renters get it?</span></legend>
+            <div class="boxes">
+              <label class="chk"><input type="checkbox" name="oful" value="col" checked> <span data-i="n_o8">Local collection</span></label>
+              <label class="chk"><input type="checkbox" name="oful" value="del"> <span data-i="n_o9">Delivery to the renter's home</span></label>
+              <label class="chk"><input type="checkbox" name="oful" value="agr"> <span data-i="n_o10">Delivery by mutual agreement</span></label>
+            </div>
+          </fieldset>
+          <label class="chk"><input type="checkbox" id="oIns"> <span data-i="n_o11">Request insurance for this item</span></label>
+          <p class="fineprint"><span data-i="n_o12">We'll check whether cover is available before it's offered to renters. Your item isn't insured until then.</span></p>
+          <p class="err" id="oErr" hidden></p>
+          <p class="ok-msg" id="oOk" hidden><span data-i="n_o15">Added. Your listing is now in the grid above.</span></p>
+          <div><button class="btn red" type="submit"><span data-i="n_o13">Add to the preview</span></button></div>
+        </form>
+      </details>
     </div>
   </section>
 
@@ -609,9 +712,19 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
         <h2><span data-i="t105">Worried it isn't clean?</span></h2>
         <p class="lede"><span data-i="t106">Fair question. We only accept materials that can be fully sanitised between people, like medical-grade silicone, glass and steel. Before you pay, you see a live photo of the exact item.</span></p>
       </div>
-      <div class="hyg two">
+      <div class="hyg">
         <div class="col yes">
-          <span class="status"><i aria-hidden="true"></i><span data-i="t107">Accepted</span></span>
+          <span class="status"><i aria-hidden="true"></i><span data-i="n_h1">Wearable gear</span></span>
+          <ul>
+            <li><span data-i="n_h2">Socks and sportswear: machine-washed at 60 °C, or as the care label says</span></li>
+            <li><span data-i="n_h3">Leather: wiped down, disinfected and conditioned</span></li>
+            <li><span data-i="n_h4">Rubber: washed, dried and polished</span></li>
+            <li><span data-i="n_h5">Boots and sneakers: insoles cleaned or replaced, insides disinfected</span></li>
+          </ul>
+          <p><span data-i="n_h1s">Cleaned before every rental</span></p>
+        </div>
+        <div class="col yes">
+          <span class="status"><i aria-hidden="true"></i><span data-i="t107">Toys: accepted</span></span>
           <ul>
             <li><span data-i="t108">Medical-grade silicone</span></li>
             <li><span data-i="t109">Glass and stainless steel</span></li>
@@ -620,7 +733,7 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
           </ul>
         </div>
         <div class="col no">
-          <span class="status"><i aria-hidden="true"></i><span data-i="t112">Never accepted</span></span>
+          <span class="status"><i aria-hidden="true"></i><span data-i="t112">Toys: never accepted</span></span>
           <ul>
             <li><span data-i="t113">Jelly, TPE and TPR</span></li>
             <li><span data-i="t114">Latex and realistic-skin toys</span></li>
@@ -642,11 +755,32 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
       <div class="head" style="margin:0">
         <p class="eyebrow"><span data-i="t120">Who's behind Rent Gear</span></p>
         <h2><span data-i="t121">A real company in Oslo. Real people answering.</span></h2>
-        <figure class="quote" style="margin-top:24px">
-          <span class="prov"><span data-i="t122">Founder note · Replace with your own words before publishing</span></span>
-          <blockquote><span data-i="t123">"</span><mark class="ph"><span data-i="t124">[Two or three sentences in your own voice: who you are, why you started Rent Gear, and what you won't compromise on.]</span></mark><span data-i="t125">"</span></blockquote>
-          <figcaption><b><mark class="ph"><span data-i="t126">[Founder name]</span></mark></b> <span data-i="t127">· Founder, Oslo</span></figcaption>
-        </figure>
+        <article class="letter" aria-labelledby="flTitle">
+          <p class="eyebrow"><span data-i="fl1">A note from the founders</span></p>
+          <p class="big" id="flTitle"><span data-i="fl2">Be yourself. Wherever life takes you.</span></p>
+          <p><span data-i="fl3"></span></p>
+          <p><span data-i="fl4"></span></p>
+          <p><span data-i="fl5"></span></p>
+          <p class="em"><span data-i="fl6"></span></p>
+          <h3><span data-i="fl7"></span></h3>
+          <p><span data-i="fl8"></span></p>
+          <p><span data-i="fl9"></span></p>
+          <p><span data-i="fl10"></span></p>
+          <h3><span data-i="fl11"></span></h3>
+          <p><span data-i="fl12"></span></p>
+          <p><span data-i="fl13"></span></p>
+          <p><span data-i="fl14"></span></p>
+          <h3><span data-i="fl15"></span></h3>
+          <p><span data-i="fl16"></span></p>
+          <p><span data-i="fl17"></span></p>
+          <p><span data-i="fl18"></span></p>
+          <p><span data-i="fl19"></span></p>
+          <h3><span data-i="fl20"></span></h3>
+          <p><span data-i="fl21"></span></p>
+          <p class="em"><span data-i="fl22"></span></p>
+          <p class="em"><span data-i="fl23"></span></p>
+          <div class="sign"><b><span data-i="fl25">Nicklas and Daniel</span></b><span><span data-i="fl26">Founders, Rent Gear</span> · <span data-i="fl24">Welcome to Rent Gear.</span></span></div>
+        </article>
       </div>
       <div class="facts">
         <p class="eyebrow"><span data-i="t128">Our launch commitments</span></p>
@@ -659,7 +793,8 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
         <dl>
           <div><dt><span data-i="t137">Company</span></dt><dd><mark class="ph"><span data-i="t138">[Company name AS]</span></mark></dd></div>
           <div><dt><span data-i="t139">Org. number</span></dt><dd><mark class="ph">[000 000 000]</mark></dd></div>
-          <div><dt><span data-i="t140">Contact</span></dt><dd>hello@rentgear.com</dd></div>
+          <div><dt><span data-i="t140">Contact</span></dt><dd><a data-mail="general">hello@rentgear.com</a></dd></div>
+          <div><dt><span data-i="n_k_support">Support</span></dt><dd><a data-mail="support">support@rentgear.com</a></dd></div>
         </dl>
       </div>
     </div>
@@ -676,9 +811,62 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
         <details><summary><span data-i="t153">What if I lend my gear and never see it again?</span></summary><p><span data-i="t154">Every renter is ID-verified with a card on file. If an item isn't back within 72 hours, the full deposit goes to you. If it's never returned, the renter is banned and charged its value. We can't promise nothing will ever go wrong, but we can make sure there are real consequences when it does.</span></p></details>
         <details><summary><span data-i="t155">What happens if I return something late?</span></summary><p><span data-i="t156">You'll get a reminder, and a small daily late fee starts. After 72 hours, the full deposit goes to the owner and the account is suspended until it's sorted out.</span></p></details>
         <details><summary><span data-i="t157">Can it be delivered instead?</span></summary><p><span data-i="t158">Not at launch. In Oslo, you meet in a public place you both agree on. Courier delivery in plain, unmarked packaging is planned for later.</span></p></details>
+        <details><summary><span data-i="n_fq1">Is my rental insured?</span></summary><p><span data-i="n_fq2"></span></p></details>
         <details><summary><span data-i="t159">Can I pay in cash or Vipps at the meet-up?</span></summary><p><span data-i="t160">No. Every payment goes through Rent Gear before the handoff. That's what makes the deposit, the refund and our help with disagreements work. Deals made outside Rent Gear have no protection.</span></p></details>
         <details><summary><span data-i="t161">Who can join?</span></summary><p><span data-i="t162">Any verified adult, 18 or older. Rent Gear is built with the gay community in mind and is open to everyone.</span></p></details>
         <details><summary><span data-i="t163">When does Rent Gear open, and what does joining the list mean?</span></summary><p><span data-i="t164">We're aiming to open in Oslo in</span> <mark class="ph"><span data-i="t165">[launch month]</span></mark><span data-i="t166">. Joining the list is free and commits you to nothing. You'll get one email with your invite, and you'll verify your ID only when you decide to rent or list.</span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow"><span data-i="n_k1">Contact</span></p><h2><span data-i="n_k2">Write to the right team.</span></h2><p class="lede"><span data-i="n_k3">Pick a topic and your message goes straight to the people who handle it.</span></p></div>
+      <div class="mail-grid">
+        <div class="mail"><h3><span data-i="n_k_support">Customer service and support</span></h3><p><span data-i="n_k_support_s"></span></p><a data-mail="support"></a></div>
+        <div class="mail"><h3><span data-i="n_k_complaints">Customer complaints</span></h3><p><span data-i="n_k_complaints_s"></span></p><a data-mail="complaints"></a></div>
+        <div class="mail"><h3><span data-i="n_k_founders">The founders</span></h3><p><span data-i="n_k_founders_s"></span></p><a data-mail="founders"></a></div>
+        <div class="mail"><h3><span data-i="n_k_general">General</span></h3><p><span data-i="n_k_general_s"></span></p><a data-mail="general"></a></div>
+        <div class="mail wide"><h3><span data-i="n_k_news">Newsletter and automatic emails</span></h3><p><span data-i="n_k_news_s"></span></p><span class="addr" data-mail="newsletter"></span><span class="addr" data-mail="noreply"></span></div>
+      </div>
+      <form class="form" id="ctForm" novalidate style="max-width:640px">
+        <label class="fl" for="ctTopic"><span data-i="n_k4">Topic</span></label>
+        <select id="ctTopic" class="inp"></select>
+        <p class="fineprint"><span data-i="n_k8">Goes to</span> <span class="addr" id="ctTo"></span></p>
+        <div class="pair">
+          <div class="form"><label class="fl" for="ctName"><span data-i="n_k13">Name (optional)</span></label><input id="ctName" class="inp" autocomplete="name"></div>
+          <div class="form"><label class="fl" for="ctEmail"><span data-i="n_k5">Your email</span></label><input id="ctEmail" class="inp" type="email" autocomplete="email" required></div>
+        </div>
+        <label class="fl" for="ctMsg"><span data-i="n_k6">Message</span></label>
+        <textarea id="ctMsg" class="inp" required></textarea>
+        <p class="err" id="ctErr" hidden></p>
+        <div><button class="btn red" type="submit"><span data-i="n_k7">Send message</span></button></div>
+        <p class="ok-msg" id="ctOk" hidden aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="newsletter" style="background:var(--surface)">
+    <div class="wrap news">
+      <div class="head" style="margin:0"><p class="eyebrow"><span data-i="n_m1">Newsletter</span></p><h2><span data-i="n_m2">New gear, first.</span></h2><p class="lede"><span data-i="n_m3">Get a welcome email, then only what you pick. Unsubscribe or change it any time.</span></p></div>
+      <div>
+        <form class="form" id="newsForm" novalidate>
+          <label class="fl" for="nEmail"><span data-i="n_k5">Your email</span></label>
+          <input id="nEmail" class="inp" type="email" autocomplete="email" required>
+          <fieldset class="bare"><legend><span data-i="n_m14">What do you want to get?</span></legend>
+            <div class="boxes">
+              <label class="chk"><input type="checkbox" name="nint" value="list" checked> <span data-i="n_m4">New gear listings</span></label>
+              <label class="chk"><input type="checkbox" name="nint" value="promo" checked> <span data-i="n_m5">Promotions and special offers</span></label>
+              <label class="chk"><input type="checkbox" name="nint" value="remind" checked> <span data-i="n_m6">Rental reminders</span></label>
+              <label class="chk"><input type="checkbox" name="nint" value="update" checked> <span data-i="n_m7">Customer updates</span></label>
+            </div>
+          </fieldset>
+          <p class="err" id="nErr" hidden></p>
+          <div><button class="btn red" type="submit"><span data-i="n_m8">Subscribe</span></button></div>
+          <p class="fineprint"><span data-i="n_m9">Newsletters come from</span> <span class="addr" data-mail="newsletter"></span>. <span data-i="n_m9b">They never mention what you rented, and they're kept separate from customer support.</span></p>
+        </form>
+        <div class="ok-msg" id="nOk" hidden aria-live="polite"><b id="nOkMsg"></b><span class="fineprint" id="nPrev" hidden><span data-i="n_m13">Preview: saved in this browser only until the email service is connected.</span></span></div>
+        <p class="fineprint" style="margin-top:14px"><button type="button" class="linkbtn" data-prefs><span data-i="n_m11">Manage email preferences</span></button></p>
       </div>
     </div>
   </section>
@@ -695,13 +883,13 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="foot">
       <div>
-        <span class="logo"><i class="mark" aria-hidden="true"></i><b>RENT <span>GEAR</span></b></span>
+        <span class="logo notranslate" translate="no"><i class="mark" aria-hidden="true"></i><b>RENT <span>GEAR</span></b></span>
         <p><span data-i="t170">A private marketplace where verified adults in Oslo rent sex toys and gear from each other.</span></p>
       </div>
       <div><h4>Rent Gear</h4><ul><li><a href="#how"><span data-i="t171">How it works</span></a></li><li><a href="#ways"><span data-i="t172">Rent or list</span></a></li><li><a href="#about"><span data-i="t173">Who we are</span></a></li></ul></div>
-      <div><h4><span data-i="t174">Help</span></h4><ul><li><a href="#safety"><span data-i="t175">Trust and safety</span></a></li><li><a href="#faq"><span data-i="t176">FAQ</span></a></li><li>hello@rentgear.com</li></ul></div>
+      <div><h4><span data-i="t174">Help</span></h4><ul><li><a href="#safety"><span data-i="t175">Trust and safety</span></a></li><li><a href="#faq"><span data-i="t176">FAQ</span></a></li><li><a href="#contact"><span data-i="n_k1">Contact</span></a></li><li><a href="#prefs" data-prefs><span data-i="n_ft2">Email preferences</span></a></li><li><a data-mail="general">hello@rentgear.com</a></li><li><a href="#admin" data-admin>Admin (preview)</a></li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 <mark class="ph"><span data-i="t177">[Company name AS]</span></mark> <span data-i="t178">· Org.nr</span> <mark class="ph">[000 000 000]</mark> <span data-i="t179">· Oslo, Norway</span></span><span><span data-i="t180">18+ only ·</span> <a href="#privacy"><span data-i="t181">Privacy policy</span></a> · <a href="#terms"><span data-i="t182">Terms</span></a></span></div>
+    <div class="legal"><span>© 2026 <mark class="ph"><span data-i="t177">[Company name AS]</span></mark> <span data-i="t178">· Org.nr</span> <mark class="ph">[000 000 000]</mark> <span data-i="t179">· Oslo, Norway</span></span><span id="gtNote" hidden><span data-i="n_ft4">Danish and Swedish are translated by Google Translate.</span></span><span><span data-i="t180">18+ only ·</span> <a href="#privacy"><span data-i="t181">Privacy policy</span></a> · <a href="#terms"><span data-i="t182">Terms</span></a></span></div>
   </div>
 </footer>
 
@@ -726,18 +914,33 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 <div class="co" id="co" hidden role="dialog" aria-modal="true" aria-labelledby="coTitle">
   <div class="co-card">
     <div class="co-top"><ol class="stps" id="stps">
-      <li><span data-i="x20">Handoff</span></li><li><span data-i="x21">Live photo</span></li><li><span data-i="x22">Payment</span></li><li><span data-i="x23">Done</span></li>
+      <li><span data-i="x20">Fulfilment</span></li><li><span data-i="x21">Live photo</span></li><li><span data-i="x22">Payment</span></li><li><span data-i="x23">Done</span></li>
     </ol><button type="button" class="x" id="coClose" aria-label="Close">×</button></div>
     <p class="demo"><span data-i="x19">Preview · No real payment is taken</span></p>
 
     <div class="step-pane" data-step="1">
-      <h3 id="coTitle"><span data-i="x24">When and where?</span></h3>
-      <label class="fl" for="coDate"><span data-i="x25">Handoff date</span></label>
+      <h3 id="coTitle"><span data-i="x24">How will it change hands?</span></h3>
+      <div class="pay" id="fulList" role="radiogroup" aria-labelledby="coTitle"></div>
+      <label class="fl" for="coDate"><span data-i="x25">Date</span></label>
       <input type="date" id="coDate" class="inp" required>
-      <label class="fl" for="coArea"><span data-i="x26">Preferred meet-up area</span></label>
-      <select id="coArea" class="inp"><option>Oslo S / Sentrum</option><option>Grünerløkka</option><option>Majorstuen</option><option>Frogner</option><option>Tøyen</option><option>Gamle Oslo</option></select>
-      <p class="fineprint"><span data-i="x27">You'll agree the exact spot in chat. It's always a public place, like a café or a busy square.</span></p>
-      <p class="err" id="err1" hidden><span data-i="x50">Choose a handoff date to continue.</span></p>
+      <div id="fCol" class="form" hidden>
+        <label class="fl" for="coArea"><span data-i="x26">Preferred meet-up area</span></label>
+        <select id="coArea" class="inp"><option>Oslo S / Sentrum</option><option>Grünerløkka</option><option>Majorstuen</option><option>Frogner</option><option>Tøyen</option><option>Gamle Oslo</option></select>
+        <p class="fineprint"><span data-i="x27">You'll agree the exact spot in chat. It's always a public place, like a café or a busy square.</span></p>
+      </div>
+      <div id="fDel" class="form" hidden>
+        <label class="fl" for="fStreet"><span data-i="n_f5">Street address</span></label>
+        <input id="fStreet" class="inp" autocomplete="street-address">
+        <label class="fl" for="fCity"><span data-i="n_f6">Postcode and city</span></label>
+        <input id="fCity" class="inp" autocomplete="postal-code">
+        <p class="fineprint"><span data-i="n_f7">Only shared with the owner after your deposit and service fee are paid.</span></p>
+      </div>
+      <p id="fAgr" class="fineprint" hidden><span data-i="n_f8">You'll agree the details in chat. The booking is only confirmed once the owner accepts.</span></p>
+      <div id="fAgree" class="form" hidden>
+        <label class="chk"><input type="checkbox" id="fOk"> <span data-i="n_f9">I agree to this method.</span></label>
+        <p class="fineprint" id="fAgreeNote"></p>
+      </div>
+      <p class="err" id="err1" hidden></p>
       <div class="co-nav"><span></span><button type="button" class="btn red" data-next="2"><span data-i="x28">Continue</span></button></div>
     </div>
 
@@ -751,94 +954,317 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 
     <div class="step-pane" data-step="3" hidden>
       <h3><span data-i="x32">Payment</span></h3>
+      <div id="insBox" class="form"></div>
       <div class="pay">
         <input type="radio" name="pm" id="pmCard" value="card" checked><label for="pmCard"><b><span data-i="x33">Card</span></b><span><span data-i="x34">Visa or Mastercard, via our licensed payment provider</span></span></label>
         <input type="radio" name="pm" id="pmCrypto" value="crypto"><label for="pmCrypto"><b><span data-i="x35">Crypto</span></b><span><span data-i="x36">USDC, via our crypto payment partner</span></span></label>
       </div>
       <div class="lines" id="coSum"></div>
+      <div class="lock"><i aria-hidden="true"></i><b><span data-i="n_l1">Contact details locked</span></b><span><span data-i="n_l2">Phone numbers stay hidden from both of you, along with any delivery address, until the deposit and service fee are paid.</span></span></div>
       <p class="fineprint"><span data-i="x37">You'll enter your details on the provider's secure page. Rent Gear never sees your card number. Deposits are held by the provider, not the owner.</span></p>
+      <p class="err" id="err4" hidden></p>
       <div class="co-nav"><button type="button" class="btn ghost" data-next="2"><span data-i="x31">Back</span></button><button type="button" class="btn red" id="payBtn">Pay</button></div>
     </div>
 
     <div class="step-pane" data-step="4" hidden>
-      <h3><span data-i="x38">Preview complete</span></h3>
-      <div class="lines"><div><span><span data-i="x44">Booking reference</span></span><span id="coRef">RG-0000</span></div></div>
-      <p class="eyebrow"><span data-i="x45">What happens next</span></p>
-      <ol class="next">
-        <li><span data-i="x39">The owner gets your booking and opens a chat.</span></li>
-        <li><span data-i="x40">You agree the exact meeting spot together.</span></li>
-        <li><span data-i="x41">At the handoff you both take a photo. Return on time and your deposit comes back automatically.</span></li>
-      </ol>
+      <h3><span data-i="x38">Payment confirmed</span></h3>
+      <div id="doneBox" class="form" aria-live="polite"></div>
       <p class="note-box"><span data-i="x42">This was a preview. No payment was taken. Bookings open in</span> <mark class="ph"><span data-i="x48">[launch month]</span></mark>.</p>
       <div class="co-nav"><span></span><button type="button" class="btn red" id="coJoin"><span data-i="x43">Get my Oslo invite</span></button></div>
     </div>
   </div>
 </div>
+<div id="gt" aria-hidden="true"></div>
+<p class="gtmsg" id="gtMsg" hidden role="status"></p>
+
+<div class="dlg" id="prefs" hidden role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
+  <div class="dlg-card">
+    <div class="co-top"><h3 id="prefsTitle" style="font-size:1.7rem"><span data-i="n_q1">Email preferences</span></h3><button type="button" class="x" id="prefsClose" aria-label="Close">×</button></div>
+    <p class="fineprint"><span data-i="n_q2">Enter the email you subscribed with, then choose what you want to get.</span></p>
+    <div class="field"><label for="pEmail" class="sr"><span data-i="n_k5">Your email</span></label><input id="pEmail" type="email" autocomplete="email"><button class="btn" type="button" id="pFind"><span data-i="n_q8">Find</span></button></div>
+    <div id="pBox" class="form" hidden>
+      <div class="boxes">
+        <label class="chk"><input type="checkbox" name="pint" value="list"> <span data-i="n_m4">New gear listings</span></label>
+        <label class="chk"><input type="checkbox" name="pint" value="promo"> <span data-i="n_m5">Promotions and special offers</span></label>
+        <label class="chk"><input type="checkbox" name="pint" value="remind"> <span data-i="n_m6">Rental reminders</span></label>
+        <label class="chk"><input type="checkbox" name="pint" value="update"> <span data-i="n_m7">Customer updates</span></label>
+      </div>
+      <div class="co-nav" style="flex-wrap:wrap"><button type="button" class="btn ghost" id="pUnsub"><span data-i="n_q4">Unsubscribe from everything</span></button><button type="button" class="btn red" id="pSave"><span data-i="n_q3">Save preferences</span></button></div>
+    </div>
+    <p class="ok-msg" id="pMsg" hidden aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admTitle">
+  <div class="adm-top"><div class="wrap"><span class="logo notranslate" translate="no"><i class="mark" aria-hidden="true"></i><b>RENT <span>GEAR</span></b></span><b id="admTitle" style="font-size:.9rem">Admin · Preview</b><button type="button" class="x" id="admClose" aria-label="Close admin">×</button></div></div>
+  <div class="wrap">
+    <p class="warn" style="margin-top:24px">Preview only. Everything here is saved in this browser and no email is sent. Before launch, the live dashboard needs a login and a connected email service or backend.</p>
+    <div class="tabs" role="group" aria-label="Sections"><button type="button" class="chip" data-tab="subs" aria-pressed="true">Subscribers</button><button type="button" class="chip" data-tab="camps" aria-pressed="false">Campaigns</button><button type="button" class="chip" data-tab="ins" aria-pressed="false">Insurance</button></div>
+    <div id="tab-subs"></div>
+    <div id="tab-camps" hidden></div>
+    <div id="tab-ins" hidden></div>
+  </div>
+</div>
+<script>
+/* Site settings. Replace these with the real GoDaddy mailboxes and, once chosen, the form endpoints of your email service. */
+window.RG_CONFIG={
+  mail:{
+    general:'hello@rentgear.com',
+    support:'support@rentgear.com',
+    complaints:'complaints@rentgear.com',
+    founders:'founders@rentgear.com',
+    newsletter:'newsletter@rentgear.com',
+    noreply:'no-reply@rentgear.com'
+  },
+  /* Leave empty to keep the preview behaviour. With a URL, forms POST there (Formspree, Getform, Brevo or your own backend). */
+  contactEndpoint:'',
+  newsletterEndpoint:''
+};
+window.CGN={
+en:{
+"x2":"Gear first. Browse, book and pay before you meet.",
+"x3":"This is how renting will work when we open. Gear comes first, with toys as a smaller category. The listings below are examples. Add one to a booking and try the checkout. No payment is taken.",
+"x12":"Rental price","x13":"Rent Gear service fee","x14":"Deposit","x20":"Fulfilment","x24":"How will it change hands?","x25":"Date","x38":"Payment confirmed","x50":"Choose a date to continue.",
+"t1":"Rent Gear is a members-only marketplace in Oslo where verified adults rent fetish gear, and some toys, from each other. Please confirm you are 18 or older.",
+"t16":"Rent Gear is a private marketplace where verified adults in Oslo rent fetish gear from each other: boots, leather, rubber, uniforms, sportswear and more, with toys as a smaller category. Visiting? Travel light and rent locally. Live here? Earn from what you already own.",
+"t170":"A private marketplace where verified adults in Oslo rent fetish gear from each other.",
+"t32":"Shared only after payment, and only if you both choose delivery.",
+"t45":"Hand over and return",
+"t46":"Meet in a public place, or get it delivered if you both agree, and both take a photo of the item. Bring it back on time and your deposit is refunded automatically.",
+"t100":"Phone numbers stay hidden until the deposit and service fee are paid, and they're blocked in chat, so nobody can pull you into an unprotected deal.",
+"t101":"Collection or delivery","t102":"You both agree how it changes hands",
+"t103":"Collect it in a public place, or have it delivered to a home address when you both agree. Everything is paid beforehand.",
+"t106":"Fair question. Wearable gear is washed or wiped down to a set standard before every rental, and toys must be made of materials that can be fully sanitised, like medical-grade silicone, glass and steel. Before you pay, you see a live photo of the exact item.",
+"t107":"Toys: accepted","t112":"Toys: never accepted",
+"t118":"The owner, following the Rent Gear cleaning checklist before every rental. We can't be in every owner's home, so we also suggest giving gear a wash or a wipe yourself when it arrives.",
+"t119":"Anything that can't be cleaned to this standard can't be listed.",
+"t144":"Wearable gear is washed or wiped down by the owner before every rental, following the Rent Gear checklist. Toys must be non-porous, like medical-grade silicone, glass or steel, so toys made of jelly, TPE or latex aren't allowed. You see a live photo of the exact item before you pay, and we'd encourage giving it your own clean when it arrives.",
+"t146":"The other person only ever sees your username. Your real name is never shared, your address is only shared if you choose delivery and have paid, and emails from us never mention what you rented. Your bank statement will show",
+"t150":"Every member has passed an ID check and a live selfie, so you're meeting a verified person, not an anonymous account. Collections happen in public places you both agree on, home delivery only happens when you both agree, and everything is paid beforehand, so no money changes hands in person. If something doesn't feel right, don't go ahead, and tell us.",
+"t158":"Yes, if you both agree. When you book, you choose local collection, delivery to your home address, or another arrangement agreed with the owner. Your address and phone number stay hidden until the deposit and service fee are paid.",
+"t162":"Any verified adult, 18 or older. Rent Gear welcomes the whole queer community, and straight adults too, whatever your identity, orientation or experience.",
+"n_c_socks":"Socks and footwear","n_c_boots":"Boots and sneakers","n_c_leather":"Chaps and leatherwear","n_c_rubber":"Rubberwear","n_c_uniform":"Uniforms","n_c_sport":"Sportswear","n_c_other":"Other fetish gear","n_c_toys":"Toys",
+"n_g1":"Collection","n_g2":"Delivery","n_g3":"By agreement","n_g5":"Insurance option","n_g6":"Insurance requested · Pending review","n_g7":"Your listing",
+"n_o1":"List your gear · Preview","n_o2":"Add a listing","n_o3":"Item name","n_o4":"Category","n_o5":"Price per rental (kr)","n_o6":"Deposit (kr)","n_o7":"How can renters get it?","n_o8":"Local collection","n_o9":"Delivery to the renter's home","n_o10":"Delivery by mutual agreement","n_o11":"Request insurance for this item","n_o12":"We'll check whether cover is available before it's offered to renters. Your item isn't insured until then.","n_o13":"Add to the preview","n_o14":"Pick at least one way to hand it over.","n_o15":"Added. Your listing is now in the grid above.","n_o16":"Fill in a name, a price and a deposit.",
+"n_f1":"Local collection","n_f1s":"Meet the owner in a public place near you.","n_f2":"Delivery to my home address","n_f2s":"The owner delivers to you. Your address stays hidden until payment.","n_f3":"Delivery by mutual agreement","n_f3s":"Agree another arrangement with the owner in chat.","n_f4":"Not offered by every owner in this booking.",
+"n_f5":"Street address","n_f6":"Postcode and city","n_f7":"Only shared with the owner after your deposit and service fee are paid.","n_f8":"You'll agree the details in chat. The booking is only confirmed once the owner accepts.","n_f9":"I agree to this method.","n_f10":"The owner already agreed to it by offering it on the listing.","n_f11":"The owner must also accept in chat before the booking is confirmed.",
+"n_e1":"Choose how it changes hands.","n_e2":"Add your delivery address to continue.","n_e3":"Confirm you agree to this method to continue.","n_e4":"Confirm you've read the coverage and terms, or choose no insurance.",
+"n_i1":"Optional rental insurance","n_i2":"No insurance","n_i3":"per eligible item","n_i4":"Not active yet. No rental is insured until our insurance provider and coverage are confirmed. This preview shows how it will work.","n_i5":"Provided by","n_i6":"Coverage and terms","n_i7":"Applies to {n} of {m} items in this booking, the ones whose owner offers insurance.","n_i8":"The cost is per item for the whole rental period and comes on top of the rental price.","n_i9":"Normal wear, cleaning and items not returned through Rent Gear are not covered.","n_i10":"Claims need the photos taken at handoff and return.","n_i11":"The insurance provider's full terms are shown before you pay.","n_i12":"I've read the coverage and terms.","n_i13":"None of the items in this booking has an insurance option.",
+"n_p1":"Insurance","n_l1":"Contact details locked","n_l2":"Phone numbers stay hidden from both of you, along with any delivery address, until the deposit and service fee are paid.",
+"n_d2":"Booking confirmed","n_d3":"Waiting for the owner to accept your arrangement. If they don't, you're refunded in full.","n_d4":"Status","n_d5":"Total paid","n_d6":"Contact details released","n_d7":"The deposit and service fee are paid, so you can now see each other's phone numbers.","n_d8":"example","n_d9":"Your delivery address is now shared with the owner.","n_d10":"Method","n_d11":"Owner","n_d12":"You",
+"n_n1":"The owner confirms a delivery time with you.","n_n2":"You agree the arrangement in chat, and the owner accepts it.",
+"n_k1":"Contact","n_k2":"Write to the right team.","n_k3":"Pick a topic and your message goes straight to the people who handle it.",
+"n_k_support":"Customer service and support","n_k_support_s":"Bookings, payments, deposits and your account.","n_k_complaints":"Customer complaints","n_k_complaints_s":"Something went wrong and you want it looked into.","n_k_founders":"The founders","n_k_founders_s":"Partnerships, press and ideas for Nicklas and Daniel.","n_k_general":"General","n_k_general_s":"Anything else about Rent Gear.","n_k_news":"Newsletter and automatic emails","n_k_news_s":"Sent from these addresses only. They don't receive replies, so write to support instead.",
+"n_k4":"Topic","n_k5":"Your email","n_k6":"Message","n_k7":"Send message","n_k8":"Goes to","n_k9":"Your email app opens with the message ready to send.","n_k10":"Thanks. Your message has been sent.","n_k11":"Add your email and a message to continue.","n_k12":"Something went wrong. Please email us directly.","n_k13":"Name (optional)",
+"n_m1":"Newsletter","n_m2":"New gear, first.","n_m3":"Get a welcome email, then only what you pick. Unsubscribe or change it any time.","n_m4":"New gear listings","n_m5":"Promotions and special offers","n_m6":"Rental reminders","n_m7":"Customer updates","n_m8":"Subscribe","n_m9":"Newsletters come from","n_m9b":"They never mention what you rented, and they're kept separate from customer support.","n_m10":"You're subscribed. A welcome email is on its way to","n_m11":"Manage email preferences","n_m12":"Pick at least one type of email.","n_m13":"Preview: saved in this browser only until the email service is connected.","n_m14":"What do you want to get?",
+"n_q1":"Email preferences","n_q2":"Enter the email you subscribed with, then choose what you want to get.","n_q3":"Save preferences","n_q4":"Unsubscribe from everything","n_q5":"Saved.","n_q6":"You're unsubscribed. You won't get any more newsletters.","n_q7":"We couldn't find that email. Check it, or subscribe on the page.","n_q8":"Find",
+"n_ft2":"Email preferences","n_ft4":"Danish and Swedish are translated by Google Translate.","n_gt1":"Couldn't load Google Translate. Showing English.",
+"n_fq1":"Is my rental insured?","n_fq2":"Not yet. We plan to offer optional insurance that owners can request for their gear and renters can add at checkout for an extra cost. No rental is insured until our insurance provider and coverage are confirmed, and the checkout says so clearly.",
+"n_h1":"Wearable gear","n_h1s":"Cleaned before every rental","n_h2":"Socks and sportswear: machine-washed at 60 °C, or as the care label says","n_h3":"Leather: wiped down, disinfected and conditioned","n_h4":"Rubber: washed, dried and polished","n_h5":"Boots and sneakers: insoles cleaned or replaced, insides disinfected",
+"fl1":"A note from the founders","fl2":"Be yourself. Wherever life takes you.","fl3":"Rent Gear was born from a simple belief: everyone should have the freedom to express themselves without unnecessary limitations.","fl4":"As founders, Nicklas and Daniel wanted to create a platform that brings people together through access to gear. Whether you are exploring your local community, attending an event or travelling to another city, finding the right gear should be easier.","fl5":"Many people already own collections of gear that sit unused for long periods. Others would love to access that gear without the cost of buying it or the inconvenience of travelling with it.","fl6":"Why not bring the two together?","fl7":"Built for the community, powered by the community.","fl8":"Rent Gear is a peer-to-peer rental marketplace focused primarily on gear for the kink, fetish and BDSM communities.","fl9":"Our main focus is on items such as socks, boots, chaps, leatherwear, rubberwear, uniforms, sportswear, sneakers and other forms of personal gear. Toys can also be included where appropriate, but gear remains our main priority.","fl10":"We want to welcome the entire queer community, as well as straight adults, across different identities, orientations and experience levels.","fl11":"Local access, more opportunities.","fl12":"Rent Gear is not just for travellers. It is also for people who live in the same city or neighbourhood and want to rent gear from one another.","fl13":"For owners, it is an opportunity to earn extra income from gear they already own.","fl14":"For renters, it is a convenient and affordable way to access different gear, explore their interests and express themselves.","fl15":"Freedom built on trust.","fl16":"Privacy, consent, hygiene, respect and personal boundaries are central to Rent Gear.","fl17":"Owners and renters can choose between collection and delivery to a home address when both parties agree.","fl18":"To protect privacy, phone numbers must remain hidden until the required rental deposit and Rent Gear service fee have been paid.","fl19":"We also want to offer optional insurance for rentals. Owners can request insurance for their listed gear, while renters can choose to add available insurance at an additional cost on top of the displayed rental price.","fl20":"A more connected world.","fl21":"Our ambition is to build a global network of local communities where access to gear is easier, ownership creates opportunities and people feel free to be themselves.","fl22":"Because authenticity shouldn't have geographical boundaries.","fl23":"Own it. Share it. Be yourself.","fl24":"Welcome to Rent Gear.","fl25":"Nicklas and Daniel","fl26":"Founders, Rent Gear"
+},
+no:{
+"x2":"Utstyr først. Se, bestill og betal før dere møtes.",
+"x3":"Slik kommer utleie til å fungere når vi åpner. Utstyr kommer først, med leketøy som en mindre kategori. Annonsene under er eksempler. Legg en i en bestilling og prøv kassen. Ingen betaling blir trukket.",
+"x12":"Leiepris","x13":"Servicegebyr til Rent Gear","x14":"Depositum","x20":"Overlevering","x24":"Hvordan skal det overleveres?","x25":"Dato","x38":"Betalingen er bekreftet","x50":"Velg en dato for å fortsette.",
+"t1":"Rent Gear er en markedsplass for medlemmer i Oslo, der verifiserte voksne leier fetisjutstyr, og noe leketøy, av hverandre. Bekreft at du er 18 år eller eldre.",
+"t16":"Rent Gear er en privat markedsplass der verifiserte voksne i Oslo leier fetisjutstyr av hverandre: støvler, lær, gummi, uniformer, sportsklær og mer, med leketøy som en mindre kategori. På besøk? Reis lett og lei lokalt. Bor du her? Tjen penger på det du allerede eier.",
+"t170":"En privat markedsplass der verifiserte voksne i Oslo leier fetisjutstyr av hverandre.",
+"t32":"Deles bare etter betaling, og bare hvis dere begge velger levering.",
+"t45":"Overlever og lever tilbake",
+"t46":"Møt på et offentlig sted, eller få det levert hvis dere begge er enige, og ta begge et bilde av utstyret. Lever tilbake i tide, så refunderes depositumet automatisk.",
+"t100":"Telefonnumre holdes skjult til depositum og servicegebyr er betalt, og de blokkeres i chatten, så ingen kan lokke deg inn i en avtale uten beskyttelse.",
+"t101":"Henting eller levering","t102":"Dere blir enige om overleveringen",
+"t103":"Hent det på et offentlig sted, eller få det levert til en hjemmeadresse når dere begge er enige. Alt er betalt på forhånd.",
+"t106":"Godt spørsmål. Utstyr til å ha på vaskes eller tørkes av etter en fast standard før hver utleie, og leketøy må være laget av materialer som kan desinfiseres fullstendig, som silikon av medisinsk kvalitet, glass og stål. Før du betaler, ser du et live-bilde av akkurat det utstyret.",
+"t107":"Leketøy: godkjent","t112":"Leketøy: aldri godkjent",
+"t118":"Utleieren, etter Rent Gears rengjøringssjekkliste før hver utleie. Vi kan ikke være hjemme hos hver utleier, så vi anbefaler også at du vasker eller tørker av utstyret selv når du får det.",
+"t119":"Utstyr som ikke kan rengjøres etter denne standarden, kan ikke leies ut.",
+"t144":"Utstyr til å ha på vaskes eller tørkes av utleieren før hver utleie, etter Rent Gears sjekkliste. Leketøy må være ikke-porøst, som silikon av medisinsk kvalitet, glass eller stål, så leketøy av jelly, TPE eller lateks er ikke tillatt. Du ser et live-bilde av akkurat det utstyret før du betaler, og vi anbefaler at du rengjør det selv når du får det.",
+"t146":"Den andre parten ser bare brukernavnet ditt. Ditt ekte navn deles aldri, adressen din deles bare hvis du velger levering og har betalt, og e-poster fra oss nevner aldri hva du har leid. På kontoutskriften står det",
+"t150":"Alle medlemmer har bestått en ID-sjekk og en live-selfie, så du møter en verifisert person, ikke en anonym konto. Henting skjer på offentlige steder dere blir enige om, levering hjem skjer bare når dere begge er enige, og alt er betalt på forhånd, så ingen penger byttes ansikt til ansikt. Hvis noe ikke føles riktig, ikke gjennomfør det, og si fra til oss.",
+"t158":"Ja, hvis dere begge er enige. Når du bestiller, velger du henting lokalt, levering til hjemmeadressen din eller en annen løsning dere avtaler. Adressen og telefonnummeret ditt holdes skjult til depositum og servicegebyr er betalt.",
+"t162":"Alle verifiserte voksne over 18 år. Rent Gear ønsker hele det skeive miljøet velkommen, og heterofile voksne også, uansett identitet, legning eller erfaring.",
+"n_c_socks":"Sokker og fottøy","n_c_boots":"Støvler og joggesko","n_c_leather":"Chaps og lær","n_c_rubber":"Gummi","n_c_uniform":"Uniformer","n_c_sport":"Sportsklær","n_c_other":"Annet fetisjutstyr","n_c_toys":"Leketøy",
+"n_g1":"Henting","n_g2":"Levering","n_g3":"Etter avtale","n_g5":"Forsikring mulig","n_g6":"Forsikring forespurt · Under vurdering","n_g7":"Din annonse",
+"n_o1":"Lei ut utstyret ditt · Forhåndsvisning","n_o2":"Legg til en annonse","n_o3":"Navn på utstyret","n_o4":"Kategori","n_o5":"Pris per utleie (kr)","n_o6":"Depositum (kr)","n_o7":"Hvordan kan leietakere få det?","n_o8":"Henting lokalt","n_o9":"Levering hjem til leietakeren","n_o10":"Levering etter avtale","n_o11":"Be om forsikring for dette utstyret","n_o12":"Vi sjekker om forsikring er tilgjengelig før den tilbys leietakere. Utstyret ditt er ikke forsikret før det.","n_o13":"Legg til i forhåndsvisningen","n_o14":"Velg minst én måte å overlevere på.","n_o15":"Lagt til. Annonsen din ligger nå i oversikten over.","n_o16":"Fyll inn navn, pris og depositum.",
+"n_f1":"Henting lokalt","n_f1s":"Møt utleieren på et offentlig sted i nærheten.","n_f2":"Levering til hjemmeadressen min","n_f2s":"Utleieren leverer til deg. Adressen din holdes skjult til betalingen er gjort.","n_f3":"Levering etter avtale","n_f3s":"Avtal en annen løsning med utleieren i chatten.","n_f4":"Ikke alle utleierne i denne bestillingen tilbyr dette.",
+"n_f5":"Gateadresse","n_f6":"Postnummer og sted","n_f7":"Deles bare med utleieren etter at depositum og servicegebyr er betalt.","n_f8":"Dere avtaler detaljene i chatten. Bestillingen bekreftes først når utleieren godtar.","n_f9":"Jeg godtar denne løsningen.","n_f10":"Utleieren har allerede godtatt den ved å tilby den i annonsen.","n_f11":"Utleieren må også godta i chatten før bestillingen bekreftes.",
+"n_e1":"Velg hvordan det skal overleveres.","n_e2":"Legg inn leveringsadressen for å fortsette.","n_e3":"Bekreft at du godtar løsningen for å fortsette.","n_e4":"Bekreft at du har lest dekningen og vilkårene, eller velg ingen forsikring.",
+"n_i1":"Valgfri leieforsikring","n_i2":"Ingen forsikring","n_i3":"per utstyr som dekkes","n_i4":"Ikke aktiv ennå. Ingen utleie er forsikret før forsikringsselskapet og dekningen er bekreftet. Forhåndsvisningen viser hvordan det kommer til å fungere.","n_i5":"Levert av","n_i6":"Dekning og vilkår","n_i7":"Gjelder {n} av {m} ting i denne bestillingen, de der utleieren tilbyr forsikring.","n_i8":"Prisen gjelder per utstyr for hele leieperioden og kommer i tillegg til leieprisen.","n_i9":"Vanlig slitasje, rengjøring og utstyr som ikke leveres tilbake via Rent Gear dekkes ikke.","n_i10":"Krav krever bildene som ble tatt ved overlevering og retur.","n_i11":"Forsikringsselskapets fullstendige vilkår vises før du betaler.","n_i12":"Jeg har lest dekningen og vilkårene.","n_i13":"Ingen av tingene i denne bestillingen har forsikring som alternativ.",
+"n_p1":"Forsikring","n_l1":"Kontaktinformasjon er låst","n_l2":"Telefonnumre holdes skjult for dere begge, sammen med en eventuell leveringsadresse, til depositum og servicegebyr er betalt.",
+"n_d2":"Bestillingen er bekreftet","n_d3":"Venter på at utleieren godtar avtalen. Hvis ikke, får du alt refundert.","n_d4":"Status","n_d5":"Totalt betalt","n_d6":"Kontaktinformasjon er frigitt","n_d7":"Depositum og servicegebyr er betalt, så nå kan dere se hverandres telefonnumre.","n_d8":"eksempel","n_d9":"Leveringsadressen din er nå delt med utleieren.","n_d10":"Løsning","n_d11":"Utleier","n_d12":"Du",
+"n_n1":"Utleieren avtaler et leveringstidspunkt med deg.","n_n2":"Dere avtaler løsningen i chatten, og utleieren godtar den.",
+"n_k1":"Kontakt","n_k2":"Skriv til riktig team.","n_k3":"Velg et tema, så går meldingen rett til dem som håndterer det.",
+"n_k_support":"Kundeservice og support","n_k_support_s":"Bestillinger, betalinger, depositum og kontoen din.","n_k_complaints":"Klager","n_k_complaints_s":"Noe gikk galt, og du vil at vi ser på det.","n_k_founders":"Gründerne","n_k_founders_s":"Samarbeid, presse og ideer til Nicklas og Daniel.","n_k_general":"Generelt","n_k_general_s":"Alt annet om Rent Gear.","n_k_news":"Nyhetsbrev og automatiske e-poster","n_k_news_s":"Sendes bare fra disse adressene. De tar ikke imot svar, så skriv til support i stedet.",
+"n_k4":"Tema","n_k5":"Din e-post","n_k6":"Melding","n_k7":"Send melding","n_k8":"Sendes til","n_k9":"E-postappen din åpnes med meldingen klar til sending.","n_k10":"Takk. Meldingen din er sendt.","n_k11":"Legg inn e-posten din og en melding for å fortsette.","n_k12":"Noe gikk galt. Send oss en e-post direkte.","n_k13":"Navn (valgfritt)",
+"n_m1":"Nyhetsbrev","n_m2":"Nytt utstyr, først.","n_m3":"Få en velkomst-e-post, og deretter bare det du velger. Meld deg av eller endre det når som helst.","n_m4":"Nye annonser","n_m5":"Kampanjer og tilbud","n_m6":"Påminnelser om leie","n_m7":"Oppdateringer til kunder","n_m8":"Abonner","n_m9":"Nyhetsbrevene kommer fra","n_m9b":"De nevner aldri hva du har leid, og de holdes adskilt fra kundeservice.","n_m10":"Du abonnerer nå. En velkomst-e-post er på vei til","n_m11":"Endre e-postinnstillinger","n_m12":"Velg minst én type e-post.","n_m13":"Forhåndsvisning: lagres bare i denne nettleseren til e-posttjenesten er koblet til.","n_m14":"Hva vil du få?",
+"n_q1":"E-postinnstillinger","n_q2":"Skriv inn e-posten du abonnerer med, og velg hva du vil få.","n_q3":"Lagre innstillingene","n_q4":"Meld av alt","n_q5":"Lagret.","n_q6":"Du er meldt av. Du får ikke flere nyhetsbrev.","n_q7":"Vi fant ikke den e-postadressen. Sjekk den, eller abonner på siden.","n_q8":"Finn",
+"n_ft2":"E-postinnstillinger","n_ft4":"Dansk og svensk oversettes av Google Translate.","n_gt1":"Kunne ikke laste Google Translate. Viser engelsk.",
+"n_fq1":"Er leieforholdet forsikret?","n_fq2":"Ikke ennå. Vi planlegger valgfri forsikring som utleiere kan be om for utstyret sitt, og som leietakere kan legge til i kassen mot et tillegg. Ingen utleie er forsikret før forsikringsselskapet og dekningen er bekreftet, og det står tydelig i kassen.",
+"n_h1":"Utstyr til å ha på","n_h1s":"Rengjøres før hver utleie","n_h2":"Sokker og sportsklær: maskinvasket på 60 °C, eller som vaskeanvisningen sier","n_h3":"Lær: tørket av, desinfisert og pleiet","n_h4":"Gummi: vasket, tørket og polert","n_h5":"Støvler og joggesko: innleggssåler rengjort eller byttet, desinfisert innvendig",
+"fl1":"Fra gründerne","fl2":"Vær deg selv. Uansett hvor livet tar deg.","fl3":"Rent Gear ble født av en enkel overbevisning: alle skal ha frihet til å uttrykke seg uten unødvendige begrensninger.","fl4":"Som gründere ønsket Nicklas og Daniel å skape en plattform som bringer folk sammen gjennom tilgang til utstyr. Enten du utforsker miljøet der du bor, skal på et arrangement eller reiser til en annen by, skal det være enklere å finne riktig utstyr.","fl5":"Mange har allerede samlinger av utstyr som ligger ubrukt i lange perioder. Andre vil gjerne ha tilgang til det samme utstyret uten å måtte kjøpe det eller ta det med seg på reise.","fl6":"Hvorfor ikke bringe de to sammen?","fl7":"Laget for miljøet, drevet av miljøet.","fl8":"Rent Gear er en markedsplass for utleie mellom privatpersoner, med hovedvekt på utstyr for kink-, fetisj- og BDSM-miljøene.","fl9":"Vi fokuserer først og fremst på sokker, støvler, chaps, lær, gummi, uniformer, sportsklær, joggesko og annet personlig utstyr. Leketøy kan også være med der det passer, men utstyr er fortsatt hovedprioriteten.","fl10":"Vi ønsker hele det skeive miljøet velkommen, i tillegg til heterofile voksne, uansett identitet, legning og erfaring.","fl11":"Lokal tilgang, flere muligheter.","fl12":"Rent Gear er ikke bare for dem som reiser. Det er også for folk som bor i samme by eller nabolag og vil leie utstyr av hverandre.","fl13":"For utleiere er det en mulighet til å tjene ekstra på utstyr de allerede eier.","fl14":"For leietakere er det en enkel og rimelig måte å få tilgang til ulikt utstyr, utforske interessene sine og uttrykke seg på.","fl15":"Frihet bygget på tillit.","fl16":"Personvern, samtykke, hygiene, respekt og personlige grenser står sentralt i Rent Gear.","fl17":"Utleiere og leietakere kan velge mellom henting og levering til en hjemmeadresse når begge parter er enige.","fl18":"For å beskytte personvernet skal telefonnumre holdes skjult til påkrevd depositum og servicegebyret til Rent Gear er betalt.","fl19":"Vi ønsker også å tilby valgfri forsikring ved utleie. Utleiere kan be om forsikring for utstyret de leier ut, mens leietakere kan velge å legge til tilgjengelig forsikring mot et tillegg utover leieprisen som vises.","fl20":"En mer sammenkoblet verden.","fl21":"Ambisjonen vår er å bygge et globalt nettverk av lokale miljøer der det er enklere å få tilgang til utstyr, eierskap skaper muligheter, og folk føler seg frie til å være seg selv.","fl22":"For ekthet bør ikke ha geografiske grenser.","fl23":"Eie det. Dele det. Vær deg selv.","fl24":"Velkommen til Rent Gear.","fl25":"Nicklas og Daniel","fl26":"Gründere, Rent Gear"
+}};
+</script>
 <script>
 (function(){
-  var L=[{"id": "l1", "cat": "vib", "shape": "s-wand", "mat": "m-bone", "price": 150, "dep": 500, "owner": "@nordlys_88", "area": "Grünerløkka", "name": {"en": "Rechargeable vibrator with removable sleeve", "no": "Oppladbar vibrator med avtakbart trekk"}, "m": {"en": "Medical-grade silicone · New sleeve each rental", "no": "Silikon av medisinsk kvalitet · Nytt trekk ved hver utleie"}}, {"id": "l2", "cat": "sil", "shape": "s-plug", "mat": "m-sil", "price": 120, "dep": 400, "owner": "@fjordfox", "area": "Sentrum", "name": {"en": "Silicone plug set, three sizes", "no": "Silikonplugger, tre størrelser"}, "m": {"en": "Medical-grade silicone", "no": "Silikon av medisinsk kvalitet"}}, {"id": "l3", "cat": "gs", "shape": "s-wand", "mat": "m-glass", "price": 90, "dep": 350, "owner": "@trikk_42", "area": "Frogner", "name": {"en": "Curved glass wand", "no": "Buet glasstav"}, "m": {"en": "Borosilicate glass", "no": "Borosilikatglass"}}, {"id": "l4", "cat": "gs", "shape": "s-plug", "mat": "m-steel", "price": 110, "dep": 450, "owner": "@havnelys", "area": "Majorstuen", "name": {"en": "Weighted stainless steel plug", "no": "Tung plugg i rustfritt stål"}, "m": {"en": "Medical-grade stainless steel", "no": "Rustfritt stål av medisinsk kvalitet"}}, {"id": "l5", "cat": "sil", "shape": "s-dildo", "mat": "m-sil", "price": 140, "dep": 450, "owner": "@skog.oslo", "area": "Tøyen", "name": {"en": "Silicone dildo, 18 cm", "no": "Silikondildo, 18 cm"}, "m": {"en": "Platinum-cured silicone", "no": "Platinaherdet silikon"}}, {"id": "l6", "cat": "vib", "shape": "s-couple", "mat": "m-bone", "price": 180, "dep": 600, "owner": "@vinternatt", "area": "Gamle Oslo", "name": {"en": "Couples vibrator with removable sleeve", "no": "Parvibrator med avtakbart trekk"}, "m": {"en": "Medical-grade silicone · New sleeve each rental", "no": "Silikon av medisinsk kvalitet · Nytt trekk ved hver utleie"}}], D={"en": {"add": "Add to booking", "added": "In your booking · Remove", "per": "per rental", "dep": "deposit", "ver": "Verified owner", "empty": "Nothing here yet. Add a listing from the preview to start a booking.", "remove": "Remove", "pay": "Pay", "approve": "I've checked the photo and approve it", "cw": "Code word", "taken": "Taken 3 min ago", "close": "Close", "ex": "Example"}, "no": {"add": "Legg til i bestilling", "added": "I bestillingen · Fjern", "per": "per utleie", "dep": "depositum", "ver": "Verifisert utleier", "empty": "Ingenting her ennå. Legg til en annonse fra forhåndsvisningen for å starte en bestilling.", "remove": "Fjern", "pay": "Betal", "approve": "Jeg har sjekket bildet og godkjenner det", "cw": "Kodeord", "taken": "Tatt for 3 min siden", "close": "Lukk", "ex": "Eksempel"}};
-  window.CGX={"en": {"x1": "Marketplace preview · Example listings", "x2": "Browse, book and pay. All before you meet.", "x3": "This is how renting will work when we open. The listings below are examples. Add one to a booking and try the checkout. No payment is taken.", "x4": "All", "x5": "Vibrators", "x6": "Silicone", "x7": "Glass and steel", "x8": "Prices are set by owners. Every listing shows its deposit before you book.", "x9": "Booking", "x48": "[launch month]", "x10": "Your booking", "x12": "Rental fees", "x13": "Service fee", "x49": "Example figure", "x14": "Deposits", "x15": "Refunded when the items are back", "x16": "Pay now", "x17": "Plain billing. Your statement shows", "x47": "[billing name]", "x18": "Continue to checkout", "x19": "Preview · No real payment is taken", "x20": "Handoff", "x21": "Live photo", "x22": "Payment", "x23": "Done", "x24": "When and where?", "x25": "Handoff date", "x26": "Preferred meet-up area", "x27": "You'll agree the exact spot in chat. It's always a public place, like a café or a busy square.", "x50": "Choose a handoff date to continue.", "x28": "Continue", "x29": "Approve the live photos", "x30": "Each owner has just photographed their item with a code word for this booking. Check each photo, then approve it.", "x51": "Approve every photo to continue.", "x31": "Back", "x32": "Payment", "x33": "Card", "x34": "Visa or Mastercard, via our licensed payment provider", "x35": "Crypto", "x36": "USDC, via our crypto payment partner", "x37": "You'll enter your details on the provider's secure page. Rent Gear never sees your card number. Deposits are held by the provider, not the owner.", "x38": "Preview complete", "x44": "Booking reference", "x45": "What happens next", "x39": "The owner gets your booking and opens a chat.", "x40": "You agree the exact meeting spot together.", "x41": "At the handoff you both take a photo. Return on time and your deposit comes back automatically.", "x42": "This was a preview. No payment was taken. Bookings open in", "x43": "Get my Oslo invite", "x46": "Browse"}, "no": {"x1": "Forhåndsvisning · Eksempelannonser", "x2": "Se, bestill og betal. Alt før dere møtes.", "x3": "Slik kommer utleie til å fungere når vi åpner. Annonsene under er eksempler. Legg en i en bestilling og prøv kassen. Ingen betaling blir trukket.", "x4": "Alle", "x5": "Vibratorer", "x6": "Silikon", "x7": "Glass og stål", "x8": "Prisene settes av utleierne. Hver annonse viser depositumet før du bestiller.", "x9": "Bestilling", "x48": "[lanseringsmåned]", "x10": "Din bestilling", "x12": "Leiepriser", "x13": "Servicegebyr", "x49": "Eksempeltall", "x14": "Depositum", "x15": "Refunderes når utstyret er tilbake", "x16": "Betal nå", "x17": "Nøytral fakturering. På kontoutskriften står det", "x47": "[faktureringsnavn]", "x18": "Gå til kassen", "x19": "Forhåndsvisning · Ingen ekte betaling trekkes", "x20": "Overlevering", "x21": "Live-bilde", "x22": "Betaling", "x23": "Ferdig", "x24": "Når og hvor?", "x25": "Dato for overlevering", "x26": "Ønsket område for møtet", "x27": "Dere avtaler nøyaktig sted i chatten. Det er alltid et offentlig sted, som en kafé eller en travel plass.", "x50": "Velg en dato for overlevering for å fortsette.", "x28": "Fortsett", "x29": "Godkjenn live-bildene", "x30": "Hver utleier har nettopp tatt et bilde av utstyret med et kodeord for denne bestillingen. Sjekk hvert bilde, og godkjenn det.", "x51": "Godkjenn alle bildene for å fortsette.", "x31": "Tilbake", "x32": "Betaling", "x33": "Kort", "x34": "Visa eller Mastercard, via vår lisensierte betalingsleverandør", "x35": "Kryptovaluta", "x36": "USDC, via vår partner for kryptobetaling", "x37": "Du legger inn opplysningene dine på leverandørens sikre side. Rent Gear ser aldri kortnummeret ditt. Depositum holdes av leverandøren, ikke av utleieren.", "x38": "Forhåndsvisningen er ferdig", "x44": "Bestillingsreferanse", "x45": "Hva skjer nå", "x39": "Utleieren får bestillingen din og åpner en chat.", "x40": "Dere avtaler nøyaktig møtested sammen.", "x41": "Ved overleveringen tar dere begge et bilde. Lever tilbake i tide, så kommer depositumet automatisk tilbake.", "x42": "Dette var en forhåndsvisning. Ingen betaling ble trukket. Bestillinger åpner i", "x43": "Få min Oslo-invitasjon", "x46": "Se utstyr"}};
+  var N=window.CGN;
+  var ICON={
+    sock:'<path d="M22 6h18v28l12 10c5 4 3 12-4 12H30c-6 0-10-4-10-10V6z"/><path d="M22 13h18M22 19h18"/>',
+    boot:'<path d="M16 6h18v30l14 6c4 1.5 6 4 6 8v6H16z"/><path d="M16 50h38M22 14h8M22 21h8M22 28h8"/>',
+    sneaker:'<path d="M8 42c1-7 5-14 12-16l9 7 10-4c7 3 15 6 17 13v6H8z"/><path d="M8 48h48M24 33l4-3M30 36l4-3"/>',
+    chaps:'<path d="M14 8h36l-4 50h-9l-5-38-5 38h-9z"/><path d="M14 15h36"/>',
+    suit:'<path d="M26 6h12l2 6 10 6-4 15-6-4v27h-8l-2-18-2 18h-8V29l-6 4-4-15 10-6z"/>',
+    shirt:'<path d="M22 8l10 6 10-6 12 8-6 10-6-3v33H22V23l-6 3-6-10z"/><path d="M32 14v42M36 22h4"/>',
+    jersey:'<path d="M20 8h8a4 4 0 008 0h8l12 10-6 8-6-4v34H20V22l-6 4-6-8z"/><path d="M20 34h24M20 40h24"/>',
+    harness:'<path d="M20 6v52M44 6v52M20 20l12 9 12-9M20 44l12-9 12 9"/><circle cx="32" cy="32" r="4"/>'
+  };
+  var CATS=[{id:'socks',ic:'sock'},{id:'boots',ic:'boot'},{id:'leather',ic:'chaps'},{id:'rubber',ic:'suit'},{id:'uniform',ic:'shirt'},{id:'sport',ic:'jersey'},{id:'other',ic:'harness'},{id:'toys',sec:true}];
+  var BASE=[
+    {id:"g1",cat:"socks",icon:"sock",price:60,dep:200,owner:"@nordlys_88",area:"Grünerløkka",ful:["col","del","agr"],ins:false,name:{en:"Rugby socks, red and black hoops",no:"Rugbysokker med røde og svarte striper"},m:{en:"Size EU 42–46 · Washed at 60 °C",no:"Str. EU 42–46 · Vasket på 60 °C"}},
+    {id:"g2",cat:"boots",icon:"boot",price:180,dep:800,owner:"@fjordfox",area:"Sentrum",ful:["col","agr"],ins:true,name:{en:"Black leather army boots",no:"Svarte militærstøvler i lær"},m:{en:"Size EU 43 · New insoles each rental",no:"Str. EU 43 · Nye innleggssåler hver utleie"}},
+    {id:"g3",cat:"boots",icon:"sneaker",price:120,dep:600,owner:"@trikk_42",area:"Frogner",ful:["col","del"],ins:false,name:{en:"High-top sneakers, white and red",no:"Høye joggesko, hvite og røde"},m:{en:"Size EU 44",no:"Str. EU 44"}},
+    {id:"g4",cat:"leather",icon:"chaps",price:250,dep:1500,owner:"@havnelys",area:"Majorstuen",ful:["col","agr"],ins:true,name:{en:"Leather chaps with zip legs",no:"Lærchaps med glidelås"},m:{en:"Size M · Conditioned after every rental",no:"Str. M · Pleiet etter hver utleie"}},
+    {id:"g5",cat:"rubber",icon:"suit",price:300,dep:2000,owner:"@skog.oslo",area:"Tøyen",ful:["col","del","agr"],ins:true,name:{en:"Black rubber catsuit",no:"Svart gummidrakt"},m:{en:"Size L · 0.4 mm rubber",no:"Str. L · 0,4 mm gummi"}},
+    {id:"g6",cat:"uniform",icon:"shirt",price:220,dep:1200,owner:"@vinternatt",area:"Gamle Oslo",ful:["col","del"],ins:false,name:{en:"Military-style uniform, shirt and trousers",no:"Militæruniform, skjorte og bukse"},m:{en:"Size M · Dry-cleaned",no:"Str. M · Rensket"}},
+    {id:"g7",cat:"sport",icon:"jersey",price:90,dep:400,owner:"@nordlys_88",area:"Grünerløkka",ful:["col","del","agr"],ins:false,name:{en:"Football kit with shorts and socks",no:"Fotballdrakt med shorts og sokker"},m:{en:"Size L · Washed at 60 °C",no:"Str. L · Vasket på 60 °C"}},
+    {id:"g8",cat:"other",icon:"harness",price:150,dep:700,owner:"@fjordfox",area:"Sentrum",ful:["col","agr"],ins:true,name:{en:"Adjustable leather chest harness",no:"Justerbar brystsele i lær"},m:{en:"One size · Wiped and disinfected",no:"Én størrelse · Tørket av og desinfisert"}},
+    {id:"l2",cat:"toys",shape:"s-plug",mat:"m-sil",price:120,dep:400,owner:"@fjordfox",area:"Sentrum",ful:["col"],ins:false,name:{en:"Silicone plug set, three sizes",no:"Silikonplugger, tre størrelser"},m:{en:"Medical-grade silicone",no:"Silikon av medisinsk kvalitet"}},
+    {id:"l3",cat:"toys",shape:"s-wand",mat:"m-glass",price:90,dep:350,owner:"@trikk_42",area:"Frogner",ful:["col","del"],ins:false,name:{en:"Curved glass wand",no:"Buet glasstav"},m:{en:"Borosilicate glass",no:"Borosilikatglass"}}
+  ];
+  var D={"en":{"add":"Add to booking","added":"In your booking · Remove","per":"per rental","dep":"deposit","ver":"Verified owner","empty":"Nothing here yet. Add a listing from the preview to start a booking.","remove":"Remove","pay":"Pay","approve":"I've checked the photo and approve it","cw":"Code word","taken":"Taken 3 min ago","close":"Close","ex":"Example"},"no":{"add":"Legg til i bestilling","added":"I bestillingen · Fjern","per":"per utleie","dep":"depositum","ver":"Verifisert utleier","empty":"Ingenting her ennå. Legg til en annonse fra forhåndsvisningen for å starte en bestilling.","remove":"Fjern","pay":"Betal","approve":"Jeg har sjekket bildet og godkjenner det","cw":"Kodeord","taken":"Tatt for 3 min siden","close":"Lukk","ex":"Eksempel"}};
+  window.CGX={"en": {"x1": "Marketplace preview · Example listings", "x4": "All", "x8": "Prices are set by owners. Every listing shows its deposit before you book.", "x9": "Booking", "x48": "[launch month]", "x10": "Your booking", "x49": "Example figure", "x15": "Refunded when the items are back", "x16": "Pay now", "x17": "Plain billing. Your statement shows", "x47": "[billing name]", "x18": "Continue to checkout", "x19": "Preview · No real payment is taken", "x21": "Live photo", "x22": "Payment", "x23": "Done", "x26": "Preferred meet-up area", "x27": "You'll agree the exact spot in chat. It's always a public place, like a café or a busy square.", "x28": "Continue", "x29": "Approve the live photos", "x30": "Each owner has just photographed their item with a code word for this booking. Check each photo, then approve it.", "x51": "Approve every photo to continue.", "x31": "Back", "x32": "Payment", "x33": "Card", "x34": "Visa or Mastercard, via our licensed payment provider", "x35": "Crypto", "x36": "USDC, via our crypto payment partner", "x37": "You'll enter your details on the provider's secure page. Rent Gear never sees your card number. Deposits are held by the provider, not the owner.", "x44": "Booking reference", "x45": "What happens next", "x39": "The owner gets your booking and opens a chat.", "x40": "You agree the exact meeting spot together.", "x41": "At the handoff you both take a photo. Return on time and your deposit comes back automatically.", "x42": "This was a preview. No payment was taken. Bookings open in", "x43": "Get my Oslo invite", "x46": "Browse"}, "no": {"x1": "Forhåndsvisning · Eksempelannonser", "x4": "Alle", "x8": "Prisene settes av utleierne. Hver annonse viser depositumet før du bestiller.", "x9": "Bestilling", "x48": "[lanseringsmåned]", "x10": "Din bestilling", "x49": "Eksempeltall", "x15": "Refunderes når utstyret er tilbake", "x16": "Betal nå", "x17": "Nøytral fakturering. På kontoutskriften står det", "x47": "[faktureringsnavn]", "x18": "Gå til kassen", "x19": "Forhåndsvisning · Ingen ekte betaling trekkes", "x21": "Live-bilde", "x22": "Betaling", "x23": "Ferdig", "x26": "Ønsket område for møtet", "x27": "Dere avtaler nøyaktig sted i chatten. Det er alltid et offentlig sted, som en kafé eller en travel plass.", "x28": "Fortsett", "x29": "Godkjenn live-bildene", "x30": "Hver utleier har nettopp tatt et bilde av utstyret med et kodeord for denne bestillingen. Sjekk hvert bilde, og godkjenn det.", "x51": "Godkjenn alle bildene for å fortsette.", "x31": "Tilbake", "x32": "Betaling", "x33": "Kort", "x34": "Visa eller Mastercard, via vår lisensierte betalingsleverandør", "x35": "Kryptovaluta", "x36": "USDC, via vår partner for kryptobetaling", "x37": "Du legger inn opplysningene dine på leverandørens sikre side. Rent Gear ser aldri kortnummeret ditt. Depositum holdes av leverandøren, ikke av utleieren.", "x44": "Bestillingsreferanse", "x45": "Hva skjer nå", "x39": "Utleieren får bestillingen din og åpner en chat.", "x40": "Dere avtaler nøyaktig møtested sammen.", "x41": "Ved overleveringen tar dere begge et bilde. Lever tilbake i tide, så kommer depositumet automatisk tilbake.", "x42": "Dette var en forhåndsvisning. Ingen betaling ble trukket. Bestillinger åpner i", "x43": "Få min Oslo-invitasjon", "x46": "Se utstyr"}};
   var nf=new Intl.NumberFormat('nb-NO'), kr=function(n){return 'kr '+nf.format(n)};
-  var FEE=19, cart=[], filter='all', step=1;
+  var FEE=19, cart=[], filter='all', step=1, ful='', insSel='', last=null;
   function lg(){return window.cgLang||'en'}
+  function tn(k){var l=lg(),v=(N[l]&&N[l][k]!=null)?N[l][k]:(N.en[k]!=null?N.en[k]:window.CGX[l][k]);return v==null?(window.CGX.en[k]||k):v}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-  try{cart=JSON.parse(store('rg-cart')||'[]').filter(function(id){return L.some(function(x){return x.id===id})})}catch(e){cart=[]}
+  function jget(k,d){try{var v=JSON.parse(store(k));return v==null?d:v}catch(e){return d}}
+  var mine=jget('rg-mine',[]);
+  function all(){return BASE.concat(mine)}
+  try{cart=JSON.parse(store('rg-cart')||'[]').filter(function(id){return all().some(function(x){return x.id===id})})}catch(e){cart=[]}
   function save(){store('rg-cart',JSON.stringify(cart))}
-  function byId(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i]}
+  function byId(id){var L=all();for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i]}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function thumb(x,ex){return '<div class="thumb">'+(ex?'<span class="ex">'+esc(ex)+'</span>':'')+'<div class="shape '+x.shape+' '+x.mat+'"></div></div>'}
-  function totals(){var r=0,d=0;cart.forEach(function(id){var x=byId(id);r+=x.price;d+=x.dep});var f=FEE*cart.length;return{r:r,f:f,d:d,all:r+f+d}}
+  function txt(o){return typeof o==='string'?o:(o[lg()]||o.en)}
+  function catName(id){return tn('n_c_'+id)}
+  function thumb(x,ex){var inner=x.icon?'<svg class="gi" viewBox="0 0 64 64" aria-hidden="true">'+ICON[x.icon]+'</svg>':'<div class="shape '+x.shape+' '+x.mat+'"></div>';return '<div class="thumb">'+(ex?'<span class="ex">'+esc(ex)+'</span>':'')+inner+'</div>'}
+  function getIns(){var d={provider:'',confirmed:false,options:[{id:'basic',name:{en:'Basic cover',no:'Grunndekning'},price:29,cover:{en:'Accidental damage during the rental, up to kr 2 000 per item.',no:'Skade ved uhell i leieperioden, opptil kr 2 000 per utstyr.'}},{id:'full',name:{en:'Full cover',no:'Full dekning'},price:59,cover:{en:'Accidental damage, loss and theft during the rental, up to kr 5 000 per item.',no:'Skade ved uhell, tap og tyveri i leieperioden, opptil kr 5 000 per utstyr.'}}]};var v=jget('rg-ins',null);return v&&v.options?v:d}
+  window.RG={getIns:getIns,cats:CATS,catName:catName};
+  function eligible(){return cart.filter(function(id){var x=byId(id);return x&&x.ins&&!x.mine})}
+  function insCost(){if(!insSel)return 0;var o=getIns().options.filter(function(o){return o.id===insSel})[0];return o?o.price*eligible().length:0}
+  function totals(){var r=0,d=0;cart.forEach(function(id){var x=byId(id);r+=x.price;d+=x.dep});var f=FEE*cart.length,i=insCost();return{r:r,f:f,d:d,i:i,all:r+f+d+i}}
+  function sumLines(tt,paid){return '<div><span>'+tn('x12')+'</span><span>'+kr(tt.r)+'</span></div><div><span>'+tn('x14')+'<small>'+tn('x15')+'</small></span><span>'+kr(tt.d)+'</span></div><div><span>'+tn('x13')+'</span><span>'+kr(tt.f)+'</span></div>'+(tt.i?'<div><span>'+tn('n_p1')+'</span><span>'+kr(tt.i)+'</span></div>':'')+'<div class="tot"><span>'+(paid?tn('n_d5'):tn('x16'))+'</span><span>'+kr(tt.all)+'</span></div>'}
+  function renderChips(){var h='<button type="button" class="chip" data-cat="all" aria-pressed="'+(filter==='all')+'">'+tn('x4')+'</button>'+CATS.map(function(c){return '<button type="button" class="chip'+(c.sec?' sec':'')+'" data-cat="'+c.id+'" aria-pressed="'+(filter===c.id)+'">'+catName(c.id)+'</button>'}).join('');document.getElementById('chips').innerHTML=h}
+  var FL={col:'n_g1',del:'n_g2',agr:'n_g3'};
   function render(){
     var l=lg(),t=D[l],g=document.getElementById('grid');
-    g.innerHTML=L.filter(function(x){return filter==='all'||x.cat===filter}).map(function(x){var inC=cart.indexOf(x.id)>-1;
-      return '<article class="card">'+thumb(x,t.ex)+'<div class="body"><h3>'+esc(x.name[l])+'</h3><p class="meta">'+esc(x.m[l])+'</p><p class="meta">'+esc(x.owner)+' · '+esc(x.area)+'</p><span class="vb"><i></i>'+t.ver+'</span><div class="prc"><b>'+kr(x.price)+' <span>'+t.per+'</span></b><span>'+kr(x.dep)+' '+t.dep+'</span></div><button type="button" class="btn '+(inC?'in':'red')+'" data-add="'+x.id+'">'+(inC?t.added:t.add)+'</button></div></article>'}).join('');
+    renderChips();
+    g.innerHTML=all().filter(function(x){return filter==='all'||x.cat===filter}).map(function(x){var inC=cart.indexOf(x.id)>-1;
+      return '<article class="card">'+thumb(x,x.mine?tn('n_g7'):t.ex)+'<div class="body"><p class="eyebrow">'+esc(catName(x.cat))+'</p><h3>'+esc(txt(x.name))+'</h3><p class="meta">'+esc(txt(x.m))+'</p><p class="meta">'+esc(x.owner)+' · '+esc(x.area)+'</p>'+(x.mine?'':'<span class="vb"><i></i>'+t.ver+'</span>')+'<div class="tags">'+x.ful.map(function(f){return '<span class="tag2">'+tn(FL[f])+'</span>'}).join('')+(x.ins?'<span class="tag2 ins">'+tn(x.mine?'n_g6':'n_g5')+'</span>':'')+'</div><div class="prc"><b>'+kr(x.price)+' <span>'+t.per+'</span></b><span>'+kr(x.dep)+' '+t.dep+'</span></div><button type="button" class="btn '+(inC?'in':'red')+'" data-add="'+x.id+'">'+(inC?t.added:t.add)+'</button></div></article>'}).join('');
     var tt=totals();
     document.getElementById('cartCount').textContent=cart.length;
     document.getElementById('cartSub').textContent=kr(tt.all);
     var dl=document.getElementById('drLines');
-    dl.innerHTML=cart.length?cart.map(function(id){var x=byId(id);return '<div class="dl">'+thumb(x)+'<div><b>'+esc(x.name[l])+'</b><small>'+esc(x.owner)+' · '+esc(x.area)+'</small><small>'+kr(x.dep)+' '+t.dep+'</small></div><div class="r">'+kr(x.price)+'<button type="button" class="linkbtn" data-rm="'+x.id+'">'+t.remove+'</button></div></div>'}).join(''):'<p class="empty">'+t.empty+'</p>';
+    dl.innerHTML=cart.length?cart.map(function(id){var x=byId(id);return '<div class="dl">'+thumb(x)+'<div><b>'+esc(txt(x.name))+'</b><small>'+esc(x.owner)+' · '+esc(x.area)+'</small><small>'+kr(x.dep)+' '+t.dep+'</small></div><div class="r">'+kr(x.price)+'<button type="button" class="linkbtn" data-rm="'+x.id+'">'+t.remove+'</button></div></div>'}).join(''):'<p class="empty">'+t.empty+'</p>';
     document.getElementById('drFoot').hidden=!cart.length;
-    document.getElementById('tRent').textContent=kr(tt.r);document.getElementById('tFee').textContent=kr(tt.f);document.getElementById('tDep').textContent=kr(tt.d);document.getElementById('tAll').textContent=kr(tt.all);
+    var dt=totals();dt.all-=dt.i;dt.i=0;
+    document.getElementById('tRent').textContent=kr(dt.r);document.getElementById('tFee').textContent=kr(dt.f);document.getElementById('tDep').textContent=kr(dt.d);document.getElementById('tAll').textContent=kr(dt.all);
     document.getElementById('payBtn').textContent=t.pay+' '+kr(tt.all);
     document.querySelectorAll('.x').forEach(function(b){b.setAttribute('aria-label',t.close)});
-    var cs=document.getElementById('coSum');
-    cs.innerHTML='<div><span>'+window.CGX[l].x12+'</span><span>'+kr(tt.r)+'</span></div><div><span>'+window.CGX[l].x13+'</span><span>'+kr(tt.f)+'</span></div><div><span>'+window.CGX[l].x14+'</span><span>'+kr(tt.d)+'</span></div><div class="tot"><span>'+window.CGX[l].x16+'</span><span>'+kr(tt.all)+'</span></div>';
-    if(step===2)renderAp();
+    document.getElementById('coSum').innerHTML=sumLines(tt);
+    var ownCat=document.getElementById('oCat');if(ownCat){var v=ownCat.value;ownCat.innerHTML=CATS.map(function(c){return '<option value="'+c.id+'">'+esc(catName(c.id))+'</option>'}).join('');if(v)ownCat.value=v}
+    if(step===1)renderFul();if(step===2)renderAp();if(step===3)renderIns();if(step===4&&last)renderDone();
   }
   window.cgRender=render;
+  // fulfilment
+  function offered(){var s={col:1,del:1,agr:1};cart.forEach(function(id){var x=byId(id);['col','del','agr'].forEach(function(f){if(x.ful.indexOf(f)<0)delete s[f]})});return s}
+  function renderFul(){var s=offered();if(ful&&!s[ful])ful='';
+    var m=[['col','n_f1','n_f1s'],['del','n_f2','n_f2s'],['agr','n_f3','n_f3s']];
+    document.getElementById('fulList').innerHTML=m.map(function(r){var dis=!s[r[0]];return '<input type="radio" name="ful" id="fu-'+r[0]+'" value="'+r[0]+'"'+(ful===r[0]?' checked':'')+(dis?' disabled':'')+'><label for="fu-'+r[0]+'"><b>'+tn(r[1])+'</b><span>'+tn(r[2])+'</span>'+(dis?'<small>'+tn('n_f4')+'</small>':'')+'</label>'}).join('');
+    document.getElementById('fCol').hidden=ful!=='col';document.getElementById('fDel').hidden=ful!=='del';document.getElementById('fAgr').hidden=ful!=='agr';
+    document.getElementById('fAgree').hidden=!ful;
+    document.getElementById('fAgreeNote').textContent=ful==='agr'?tn('n_f11'):tn('n_f10');
+  }
+  document.getElementById('fulList').addEventListener('change',function(e){if(e.target.name==='ful'){ful=e.target.value;document.getElementById('fOk').checked=false;hideErr();renderFul()}});
   var codes={};var words=['FJORD','NORDLYS','TRIKK','BRYGGE','SKOG','HAVN','STJERNE','VINTER','ELV','TOPP'];
   function renderAp(){var l=lg(),t=D[l];
     document.getElementById('apList').innerHTML=cart.map(function(id){var x=byId(id);if(!codes[id])codes[id]=words[Math.floor(Math.random()*words.length)]+' '+(10+Math.floor(Math.random()*90));
       var chk=document.getElementById('ap-'+id);var was=chk&&chk.checked;
-      return '<div class="ap"><div class="thumb">'+'<div class="shape '+x.shape+' '+x.mat+'"></div><span class="cwd"><small>'+t.cw+'</small>'+codes[id]+'</span></div><div><b>'+esc(x.name[l])+'</b><small>'+esc(x.owner)+' · '+t.taken+'</small><label><input type="checkbox" id="ap-'+id+'"'+(was?' checked':'')+'> '+t.approve+'</label></div></div>'}).join('');}
+      return '<div class="ap"><div class="thumb">'+(x.icon?'<svg class="gi" viewBox="0 0 64 64" aria-hidden="true">'+ICON[x.icon]+'</svg>':'<div class="shape '+x.shape+' '+x.mat+'"></div>')+'<span class="cwd"><small>'+t.cw+'</small>'+codes[id]+'</span></div><div><b>'+esc(txt(x.name))+'</b><small>'+esc(x.owner)+' · '+t.taken+'</small><label><input type="checkbox" id="ap-'+id+'"'+(was?' checked':'')+'> '+t.approve+'</label></div></div>'}).join('');}
+  // insurance
+  function renderIns(){var box=document.getElementById('insBox'),I=getIns(),el=eligible().length;
+    if(!el){insSel='';box.innerHTML='<p class="fineprint">'+tn('n_i13')+'</p>';return}
+    var opts=I.options.filter(function(o){return o.price>=0});
+    if(insSel&&!opts.some(function(o){return o.id===insSel}))insSel='';
+    var tk=document.getElementById('insOk'),was=tk&&tk.checked;
+    box.innerHTML='<fieldset class="bare"><legend>'+tn('n_i1')+'</legend>'+
+      (I.confirmed&&I.provider?'<p class="fineprint">'+tn('n_i5')+' '+esc(I.provider)+'</p>':'<p class="warn">'+tn('n_i4')+'</p>')+
+      '<p class="fineprint">'+tn('n_i7').replace('{n}',el).replace('{m}',cart.length)+'</p>'+
+      '<div class="pay"><input type="radio" name="ins" id="in-none" value=""'+(!insSel?' checked':'')+'><label for="in-none"><b>'+tn('n_i2')+'</b></label>'+
+      opts.map(function(o){return '<input type="radio" name="ins" id="in-'+esc(o.id)+'" value="'+esc(o.id)+'"'+(insSel===o.id?' checked':'')+'><label for="in-'+esc(o.id)+'"><b>'+esc(txt(o.name))+' · '+kr(o.price)+' '+tn('n_i3')+'</b><span>'+esc(txt(o.cover))+'</span></label>'}).join('')+'</div>'+
+      '<details class="terms"'+(insSel?' open':'')+'><summary>'+tn('n_i6')+'</summary><ul><li>'+tn('n_i8')+'</li><li>'+tn('n_i9')+'</li><li>'+tn('n_i10')+'</li><li>'+tn('n_i11')+'</li></ul></details>'+
+      (insSel?'<label class="chk"><input type="checkbox" id="insOk"'+(was?' checked':'')+'> '+tn('n_i12')+'</label>':'')+'</fieldset>';
+  }
+  document.getElementById('insBox').addEventListener('change',function(e){if(e.target.name==='ins'){insSel=e.target.value;document.getElementById('err4').hidden=true;render()}if(e.target.id==='insOk')document.getElementById('err4').hidden=true});
+  function renderDone(){var b=last,isAgr=b.ful==='agr';
+    var lockLines='<div><span>'+tn('n_d11')+' '+esc(b.owner)+'</span><span>+47 412 38 905 ('+tn('n_d8')+')</span></div>';
+    document.getElementById('doneBox').innerHTML='<div class="lines"><div><span>'+tn('x44')+'</span><span>'+b.ref+'</span></div><div><span>'+tn('n_d10')+'</span><span style="font-family:var(--body)">'+tn({col:'n_f1',del:'n_f2',agr:'n_f3'}[b.ful])+'</span></div><div><span>'+tn('n_d4')+'</span><span style="font-family:var(--body);white-space:normal;text-align:right">'+(isAgr?tn('n_d3'):tn('n_d2'))+'</span></div></div>'+
+      '<div class="lines">'+sumLines(b.tt,true)+'</div>'+
+      '<div class="lock open"><i aria-hidden="true"></i><b>'+tn('n_d6')+'</b><span>'+tn('n_d7')+(b.ful==='del'?' '+tn('n_d9'):'')+'</span></div><div class="lines">'+lockLines+'</div>'+
+      '<p class="eyebrow">'+tn('x45')+'</p><ol class="next"><li>'+tn('x39')+'</li><li>'+(b.ful==='col'?tn('x40'):b.ful==='del'?tn('n_n1'):tn('n_n2'))+'</li><li>'+tn('x41')+'</li></ol>';
+  }
   // listing + cart events
   document.getElementById('grid').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b)return;var id=b.getAttribute('data-add'),i=cart.indexOf(id);
     if(i>-1)cart.splice(i,1);else{cart.push(id);bump()}save();render()});
   document.getElementById('drLines').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;cart.splice(cart.indexOf(b.getAttribute('data-rm')),1);save();render()});
-  document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){filter=c.getAttribute('data-cat');document.querySelectorAll('.chip').forEach(function(o){o.setAttribute('aria-pressed',o===c)});render()}});
+  document.getElementById('chips').addEventListener('click',function(e){var c=e.target.closest('[data-cat]');if(!c)return;filter=c.getAttribute('data-cat');render()});
   function bump(){var b=document.getElementById('cartBtn');b.animate&&b.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300})}
   var drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),cb=document.getElementById('cartBtn'),co=document.getElementById('co');
   function openDrawer(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');scrim.hidden=false;cb.setAttribute('aria-expanded','true');setTimeout(function(){document.getElementById('drawerClose').focus()},50)}
   function closeDrawer(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');if(co.hidden)scrim.hidden=true;cb.setAttribute('aria-expanded','false')}
   cb.onclick=openDrawer;document.getElementById('drawerClose').onclick=closeDrawer;scrim.onclick=closeDrawer;
   // checkout
+  function hideErr(){document.querySelectorAll('.co .err').forEach(function(e){e.hidden=true})}
+  function showErr(k){var e=document.getElementById('err1');e.textContent=tn(k);e.hidden=false}
   function goto(n){step=n;document.querySelectorAll('.step-pane').forEach(function(p){p.hidden=+p.getAttribute('data-step')!==n});
     document.querySelectorAll('#stps li').forEach(function(li,i){li.className=i+1===n?'on':(i+1<n?'done':'')});
-    document.getElementById('err1').hidden=true;document.getElementById('err2').hidden=true;
-    if(n===2)renderAp();document.querySelector('.co-card').scrollTop=0}
+    hideErr();render();document.querySelector('.co-card').scrollTop=0}
   var d=document.getElementById('coDate'),today=new Date();d.min=today.toISOString().slice(0,10);
-  document.getElementById('toCheckout').onclick=function(){if(!cart.length)return;closeDrawer();co.hidden=false;goto(1);setTimeout(function(){d.focus()},50)};
-  function closeCo(){co.hidden=true;scrim.hidden=true}
+  document.getElementById('toCheckout').onclick=function(){if(!cart.length)return;closeDrawer();co.hidden=false;last=null;goto(1);setTimeout(function(){var f=document.querySelector('#fulList input:not(:disabled)');f&&f.focus()},50)};
+  function closeCo(){co.hidden=true;scrim.hidden=true;if(step===4){last=null;goto(1)}}
   document.getElementById('coClose').onclick=closeCo;
   document.getElementById('apList').addEventListener('change',function(){document.getElementById('err2').hidden=true});
-  d.addEventListener('change',function(){document.getElementById('err1').hidden=true});
+  ['coDate','fStreet','fCity','fOk'].forEach(function(id){document.getElementById(id).addEventListener('input',hideErr);document.getElementById(id).addEventListener('change',hideErr)});
   document.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){var n=+b.getAttribute('data-next');
-    if(n===2&&step===1&&!d.value){document.getElementById('err1').hidden=false;d.focus();return}
+    if(n===2&&step===1){
+      if(!ful){showErr('n_e1');return}
+      if(!d.value){showErr('x50');d.focus();return}
+      if(ful==='del'&&(!document.getElementById('fStreet').value.trim()||!document.getElementById('fCity').value.trim())){showErr('n_e2');document.getElementById('fStreet').focus();return}
+      if(!document.getElementById('fOk').checked){showErr('n_e3');document.getElementById('fOk').focus();return}
+    }
     if(n===3&&step===2){var ok=cart.every(function(id){var c=document.getElementById('ap-'+id);return c&&c.checked});if(!ok){document.getElementById('err2').hidden=false;return}}
     goto(n)}});
-  document.getElementById('payBtn').onclick=function(){document.getElementById('coRef').textContent='RG-'+(1000+Math.floor(Math.random()*9000));cart=[];codes={};save();render();goto(4)};
+  document.getElementById('payBtn').onclick=function(){
+    if(insSel){var k=document.getElementById('insOk');if(!k||!k.checked){var e=document.getElementById('err4');e.textContent=tn('n_e4');e.hidden=false;return}}
+    var first=byId(cart[0]);
+    last={ref:'RG-'+(1000+Math.floor(Math.random()*9000)),tt:totals(),ful:ful,owner:first?first.owner:''};
+    cart=[];codes={};insSel='';ful='';save();goto(4);
+    document.getElementById('fOk').checked=false;document.getElementById('fStreet').value='';document.getElementById('fCity').value='';d.value='';};
   document.getElementById('coJoin').onclick=function(){closeCo();var f=document.getElementById('join');if(f&&!f.hidden){f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('email').focus({preventScroll:true})},500)}else{document.getElementById('top').scrollIntoView({behavior:'smooth'})}};
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!co.hidden)closeCo();else if(drawer.classList.contains('open'))closeDrawer()}});
+  // owner listing preview
+  var of=document.getElementById('ownForm');
+  of.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('oErr'),okm=document.getElementById('oOk');er.hidden=true;okm.hidden=true;
+    var nm=document.getElementById('oName').value.trim(),pr=+document.getElementById('oPrice').value,dp=+document.getElementById('oDep').value,cat=document.getElementById('oCat').value;
+    var fl=[].slice.call(of.querySelectorAll('input[name=oful]:checked')).map(function(i){return i.value});
+    if(!nm||!(pr>0)||!(dp>=0)||document.getElementById('oDep').value===''){er.textContent=tn('n_o16');er.hidden=false;return}
+    if(!fl.length){er.textContent=tn('n_o14');er.hidden=false;return}
+    var c=CATS.filter(function(x){return x.id===cat})[0]||CATS[0];
+    var x={id:'m'+Date.now(),mine:true,cat:cat,price:Math.round(pr),dep:Math.round(dp),owner:'@you',area:'Oslo',ful:fl,ins:document.getElementById('oIns').checked,name:nm,m:{en:'',no:''}};
+    if(c.ic)x.icon=c.ic;else{x.shape='s-wand';x.mat='m-sil'}
+    mine.push(x);store('rg-mine',JSON.stringify(mine));of.reset();filter='all';render();okm.hidden=false;
+  });
 })();
 </script>
 
@@ -870,25 +1296,51 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
   function setBtn(){var p=film.paused;fb.textContent=p?S[lang].play:S[lang].pause;fb.setAttribute('aria-pressed',p)}
   var mins=2;
   if(window.CGX){Object.assign(T.en,CGX.en);Object.assign(T.no,CGX.no)}
+  if(window.CGN){Object.assign(T.en,CGN.en);Object.assign(T.no,CGN.no)}
   Object.assign(T.en,{"sl1a": "01 · Arrive", "sl1b": "Landed in Oslo.", "sl1c": "Bag packed light. Nothing to explain at security.", "sl2a": "02 · Find", "sl2b": "Found it nearby.", "sl2c": "Verified locals. Usernames only.", "sl3a": "03 · Check", "sl3b": "Checked live, with a code word.", "sl3c": "You see the real item before you pay.", "sl4a": "04 · Wear it", "sl4b": "Wear what you came for.", "sl4c": "Pride, parties, or a quiet night in.", "sl5a": "05 · Enjoy", "sl5b": "Enjoy Oslo. Return it after.", "sl5c": "Your deposit comes back automatically.", "sl6a": "Everything you'd pack.", "sl6b": "Already waiting in Oslo."});Object.assign(T.no,{"sl1a": "01 · Ankomst", "sl1b": "Landet i Oslo.", "sl1c": "Lett bagasje. Ingenting å forklare i sikkerhetskontrollen.", "sl2a": "02 · Finn", "sl2b": "Fant det i nærheten.", "sl2c": "Verifiserte lokale. Kun brukernavn.", "sl3a": "03 · Sjekk", "sl3b": "Sjekket live, med et kodeord.", "sl3c": "Du ser det ekte utstyret før du betaler.", "sl4a": "04 · Bruk det", "sl4b": "Bruk det du kom for.", "sl4c": "Pride, fest eller en rolig kveld inne.", "sl5a": "05 · Nyt", "sl5b": "Nyt Oslo. Lever tilbake etterpå.", "sl5c": "Depositumet kommer automatisk tilbake.", "sl6a": "Alt du ville pakket.", "sl6b": "Det venter allerede i Oslo."});
   A.slA={en:{'aria-label':"Rent Gear in five photos: arriving in Oslo, finding gear nearby, checking it live, wearing it, and enjoying the city."},no:{'aria-label':"Rent Gear i fem bilder: ankomst i Oslo, finne utstyr i nærheten, sjekke det live, bruke det og nyte byen."}};
+  var GT=['da','sv'],gtOn=null;
   function setLang(l,save){
     window.cgLang=(S[l]?l:'en');
     if(!S[l])l='en';lang=l;
     document.querySelectorAll('[data-i]').forEach(function(el){var v=T[l][el.getAttribute('data-i')];if(v!=null)el.textContent=v});
     document.querySelectorAll('[data-ia]').forEach(function(el){var m=A[el.getAttribute('data-ia')][l];for(var k in m){if(m[k]==null)el.removeAttribute(k);else el.setAttribute(k,m[k])}});
     document.documentElement.lang=S[l].html;
-    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l)});
+    pressLangs(l);
     document.getElementById('ago').textContent=mins===0?S[l].now:mins+S[l].ago;
     var jm=document.getElementById('joinedMsg');if(jm.dataset.e)jm.textContent=S[l].msg(jm.dataset.e,S[l].labels[jm.dataset.r]);
     setBtn();
     if(window.cgRender)cgRender();
+    if(window.cgRender3)cgRender3();
     if(save)store('rg-lang',l);
   }
-  document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){setLang(b.getAttribute('data-lang'),true)}});
+  function pressLangs(l){document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===(gtOn||l))})}
+  /* Danish and Swedish: English page translated by Google Translate */
+  function gtCookie(v){var h=location.hostname,base='googtrans='+(v||'')+(v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT')+';path=/';
+    document.cookie=base;if(h&&h.indexOf('.')>0){document.cookie=base+';domain='+h;document.cookie=base+';domain=.'+h.replace(/^www\./,'')}}
+  function protectBrand(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return /Rent Gear/.test(n.nodeValue)&&!(n.parentNode.closest&&n.parentNode.closest('script,style,.notranslate'))?1:3}}),list=[],n;
+    while(n=w.nextNode())list.push(n);
+    list.forEach(function(t){var parts=t.nodeValue.split('Rent Gear'),f=document.createDocumentFragment();parts.forEach(function(p,i){if(i){var s=document.createElement('span');s.className='notranslate';s.setAttribute('translate','no');s.textContent='Rent Gear';f.appendChild(s)}if(p)f.appendChild(document.createTextNode(p))});t.parentNode.replaceChild(f,t)})}
+  function gtFail(){gtOn=null;gtCookie(null);store('rg-lang','en');pressLangs(lang);var m=document.getElementById('gtMsg');m.textContent=(T[lang].n_gt1||T.en.n_gt1);m.hidden=false;setTimeout(function(){m.hidden=true},5000)}
+  function gtStart(l){
+    if(lang!=='en')setLang('en',false);
+    gtOn=l;pressLangs(l);store('rg-lang',l);gtCookie('/en/'+l);protectBrand();
+    document.getElementById('gtNote').hidden=false;
+    var apply=function(){var tries=0;(function poll(){var c=document.querySelector('#gt select.goog-te-combo');if(c&&c.options.length>1){c.value=l;c.dispatchEvent(new Event('change'));return}if(++tries>60){gtFail();return}setTimeout(poll,250)})()};
+    if(window.google&&google.translate&&google.translate.TranslateElement){apply();return}
+    window.gtInit=function(){try{new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'da,sv',autoDisplay:false},'gt');apply()}catch(e){gtFail()}};
+    var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';s.async=true;s.onerror=gtFail;document.head.appendChild(s);
+  }
+  function choose(l,save){
+    if(GT.indexOf(l)>-1){if(gtOn!==l)gtStart(l);return}
+    if(gtOn){gtCookie(null);store('rg-lang',l);location.reload();return}
+    setLang(l,save);
+  }
+  document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){choose(b.getAttribute('data-lang'),true)}});
   var h=(location.hash||'').slice(1),saved=store('rg-lang'),nav=(navigator.language||'').toLowerCase();
-  var start=(h==='no'||h==='en')?h:(saved||(DEFAULT==='no'?'no':(/^(nb|nn|no)/.test(nav)?'no':'en')));
-  setLang(start,false);
+  var ok=['en','no','da','sv'];
+  var start=ok.indexOf(h)>-1?h:(ok.indexOf(saved)>-1?saved:(/^(nb|nn|no)/.test(nav)?'no':'en'));
+  if(GT.indexOf(start)>-1){setLang('en',false);gtStart(start)}else{gtCookie(null);setLang(start,false)}
 
   var gate=document.getElementById('gate');
   if(store('rg-age')==='ok') gate.hidden=true;
@@ -926,6 +1378,133 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
     if(visible){if(!started){try{film.currentTime=0}catch(_){}started=true}if(!userPaused&&!rm)play()}
     else if(!film.paused)film.pause()})},{threshold:[0,.5]}).observe(box)}
   setBtn();
+})();
+</script>
+<script>
+(function(){
+  var C=window.RG_CONFIG,N=window.CGN;
+  function lg(){return window.cgLang||'en'}
+  function tn(k){var l=lg();return (N[l]&&N[l][k]!=null)?N[l][k]:N.en[k]}
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function jget(k,d){try{var v=JSON.parse(store(k));return v==null?d:v}catch(e){return d}}
+  function jset(k,v){store(k,JSON.stringify(v))}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function $(id){return document.getElementById(id)}
+  function okEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)}
+  function post(url,data){var fd=new FormData();for(var k in data)fd.append(k,data[k]);return fetch(url,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error(r.status);return r})}
+
+  // Email addresses come from RG_CONFIG so they're set in one place
+  function fillMail(){document.querySelectorAll('[data-mail]').forEach(function(el){var a=C.mail[el.getAttribute('data-mail')];if(!a)return;el.textContent=a;el.classList.add('notranslate');el.setAttribute('translate','no');if(el.tagName==='A')el.href='mailto:'+a})}
+  fillMail();
+
+  // Contact form: each topic goes to its own mailbox
+  var TOP=[['support','n_k_support'],['complaints','n_k_complaints'],['founders','n_k_founders'],['general','n_k_general']];
+  function renderTopics(){var s=$('ctTopic'),v=s.value||'support';s.innerHTML=TOP.map(function(t){return '<option value="'+t[0]+'">'+esc(tn(t[1]))+'</option>'}).join('');s.value=v;$('ctTo').textContent=C.mail[s.value]}
+  $('ctTopic').addEventListener('change',function(){$('ctTo').textContent=C.mail[this.value]});
+  $('ctForm').addEventListener('submit',function(e){e.preventDefault();var er=$('ctErr'),ok=$('ctOk');er.hidden=true;ok.hidden=true;
+    var topic=$('ctTopic').value,to=C.mail[topic],em=$('ctEmail').value.trim(),msg=$('ctMsg').value.trim(),nm=$('ctName').value.trim();
+    if(!okEmail(em)||!msg){er.textContent=tn('n_k11');er.hidden=false;return}
+    var subject='['+tn(TOP.filter(function(t){return t[0]===topic})[0][1])+'] '+(nm||em);
+    if(C.contactEndpoint){post(C.contactEndpoint,{topic:topic,to:to,name:nm,email:em,message:msg,_subject:subject,_replyto:em}).then(function(){ok.textContent=tn('n_k10');ok.hidden=false;$('ctForm').reset();renderTopics()}).catch(function(){er.textContent=tn('n_k12')+' '+to;er.hidden=false});return}
+    window.location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(msg+'\n\n'+(nm?nm+'\n':'')+em);
+    ok.textContent=tn('n_k9');ok.hidden=false});
+
+  // Newsletter: subscribers and their interests
+  var KEYS=['list','promo','remind','update'];
+  function subs(){return jget('rg-subs',[])}
+  function setSubs(v){jset('rg-subs',v);if(!$('adm').hidden)renderAdmin()}
+  function findSub(e){e=e.toLowerCase();return subs().filter(function(s){return s.email===e})[0]}
+  function upsert(rec){var a=subs(),i=-1;a.forEach(function(s,k){if(s.email===rec.email)i=k});if(i>-1)a[i]=Object.assign(a[i],rec);else a.push(rec);setSubs(a)}
+  $('newsForm').addEventListener('submit',function(e){e.preventDefault();var er=$('nErr');er.hidden=true;
+    var em=$('nEmail').value.trim().toLowerCase(),ints={};KEYS.forEach(function(k){ints[k]=!!this.querySelector('input[name=nint][value='+k+']:checked')},this);
+    if(!okEmail(em)){er.textContent=lg()==='no'?'Skriv inn en gyldig e-postadresse.':'Enter a valid email address.';er.hidden=false;return}
+    if(!KEYS.some(function(k){return ints[k]})){er.textContent=tn('n_m12');er.hidden=false;return}
+    function done(prev){$('newsForm').hidden=true;$('nOk').hidden=false;$('nOkMsg').textContent=tn('n_m10')+' '+em+'.';$('nPrev').hidden=!prev}
+    if(C.newsletterEndpoint){post(C.newsletterEndpoint,{email:em,interests:KEYS.filter(function(k){return ints[k]}).join(','),lang:document.documentElement.lang}).then(function(){done(false)}).catch(function(){er.textContent=tn('n_k12');er.hidden=false});return}
+    upsert({email:em,i:ints,s:'sub',d:new Date().toISOString(),lang:document.documentElement.lang});done(true)});
+
+  // Preferences and unsubscribe (#prefs links from every email land here)
+  var dlg=$('prefs'),cur=null;
+  function openPrefs(){dlg.hidden=false;$('pMsg').hidden=true;$('pBox').hidden=true;setTimeout(function(){$('pEmail').focus()},50)}
+  function closePrefs(){dlg.hidden=true;if(location.hash==='#prefs')history.replaceState(null,'',location.pathname+location.search)}
+  document.addEventListener('click',function(e){if(e.target.closest('[data-prefs]')){e.preventDefault();openPrefs()}});
+  $('prefsClose').onclick=closePrefs;
+  dlg.addEventListener('click',function(e){if(e.target===dlg)closePrefs()});
+  function pmsg(t){$('pMsg').textContent=t;$('pMsg').hidden=false}
+  function find(){var em=$('pEmail').value.trim().toLowerCase();cur=findSub(em);$('pMsg').hidden=true;
+    if(!cur){$('pBox').hidden=true;pmsg(tn('n_q7'));return}
+    KEYS.forEach(function(k){dlg.querySelector('input[name=pint][value='+k+']').checked=cur.s==='sub'&&!!cur.i[k]});$('pBox').hidden=false}
+  $('pFind').onclick=find;$('pEmail').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();find()}});
+  $('pSave').onclick=function(){if(!cur)return;var ints={};KEYS.forEach(function(k){ints[k]=dlg.querySelector('input[name=pint][value='+k+']').checked});
+    var any=KEYS.some(function(k){return ints[k]});upsert({email:cur.email,i:ints,s:any?'sub':'unsub'});pmsg(any?tn('n_q5'):tn('n_q6'))};
+  $('pUnsub').onclick=function(){if(!cur)return;upsert({email:cur.email,s:'unsub'});dlg.querySelectorAll('input[name=pint]').forEach(function(i){i.checked=false});pmsg(tn('n_q6'))};
+
+  // Admin preview: subscribers, campaigns, insurance
+  var adm=$('adm'),tab='subs';
+  var TYPES={welcome:{n:'Welcome email',a:null,from:'newsletter'},list:{n:'New gear listings',a:'list',from:'newsletter'},promo:{n:'Promotions and special offers',a:'promo',from:'newsletter'},remind:{n:'Rental reminders',a:'remind',from:'noreply'},update:{n:'Customer updates',a:'update',from:'noreply'}};
+  var INAME={list:'Listings',promo:'Promotions',remind:'Reminders',update:'Updates'};
+  function audience(type){var t=TYPES[type];return subs().filter(function(s){return s.s==='sub'&&(!t.a||s.i[t.a])})}
+  function openAdmin(){adm.hidden=false;document.body.style.overflow='hidden';renderAdmin();setTimeout(function(){$('admClose').focus()},50)}
+  function closeAdmin(){adm.hidden=true;document.body.style.overflow='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}
+  document.addEventListener('click',function(e){if(e.target.closest('[data-admin]')){e.preventDefault();openAdmin()}});
+  $('admClose').onclick=closeAdmin;
+  adm.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;tab=b.getAttribute('data-tab');renderAdmin()});
+  function renderAdmin(){adm.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tab')===tab)});
+    ['subs','camps','ins'].forEach(function(t){$('tab-'+t).hidden=t!==tab});
+    if(tab==='subs')renderSubs();if(tab==='camps')renderCamps();if(tab==='ins')renderInsAdm()}
+  function renderSubs(){var a=subs(),on=a.filter(function(s){return s.s==='sub'});
+    var h='<div class="stats"><div><b>'+on.length+'</b><span>Subscribed</span></div><div><b>'+(a.length-on.length)+'</b><span>Unsubscribed</span></div><div><b>'+on.filter(function(s){return s.i.list}).length+'</b><span>Want new listings</span></div><div><b>'+on.filter(function(s){return s.i.promo}).length+'</b><span>Want promotions</span></div></div>';
+    h+='<div class="co-nav" style="justify-content:flex-start;flex-wrap:wrap;margin:0 0 16px"><button type="button" class="btn sm" id="aCsv">Export CSV</button><button type="button" class="btn ghost sm" id="aSeed">Add example subscribers</button></div>';
+    h+=a.length?'<div class="tbl"><table><thead><tr><th>Email</th><th>Gets</th><th>Status</th><th>Since</th><th></th></tr></thead><tbody>'+a.map(function(s,k){return '<tr><td>'+esc(s.email)+'</td><td>'+KEYS.filter(function(x){return s.i&&s.i[x]}).map(function(x){return INAME[x]}).join(', ')+'</td><td>'+(s.s==='sub'?'Subscribed':'Unsubscribed')+'</td><td>'+esc((s.d||'').slice(0,10))+'</td><td><button type="button" class="linkbtn" data-tog="'+k+'">'+(s.s==='sub'?'Unsubscribe':'Resubscribe')+'</button> · <button type="button" class="linkbtn" data-del="'+k+'">Delete</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">No subscribers yet. Subscribe with the newsletter form on the page, or add example subscribers.</p>';
+    var box=$('tab-subs');box.innerHTML=h;
+    $('aSeed').onclick=function(){var ex=[['alex@example.com',{list:true,promo:true,remind:true,update:true}],['sam@example.com',{list:true,promo:false,remind:true,update:false}],['kim@example.com',{list:false,promo:true,remind:false,update:true}]];ex.forEach(function(x){if(!findSub(x[0]))upsert({email:x[0],i:x[1],s:'sub',d:new Date().toISOString()})});renderAdmin()};
+    $('aCsv').onclick=function(){var rows=[['email','status','listings','promotions','reminders','updates','since']].concat(subs().map(function(s){return [s.email,s.s==='sub'?'subscribed':'unsubscribed'].concat(KEYS.map(function(k){return s.i&&s.i[k]?'yes':'no'})).concat([(s.d||'').slice(0,10)])}));
+      var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');var u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download='rentgear-subscribers.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)};
+    box.onclick=function(e){var t=e.target.closest('[data-tog]'),d=e.target.closest('[data-del]'),a=subs();
+      if(t){var s=a[+t.getAttribute('data-tog')];s.s=s.s==='sub'?'unsub':'sub';if(s.s==='sub'&&!KEYS.some(function(k){return s.i&&s.i[k]}))s.i={list:true,promo:true,remind:true,update:true};setSubs(a);renderAdmin()}
+      if(d){a.splice(+d.getAttribute('data-del'),1);setSubs(a);renderAdmin()}}}
+  function renderCamps(){var cs=jget('rg-camps',[]),site=location.origin&&location.origin!=='null'?location.origin+location.pathname:'rentgear.com';
+    var h='<div class="money-grid" style="grid-template-columns:1fr 1fr"><form class="panel form" id="cForm" novalidate><h3>New campaign</h3>'+
+      '<label class="fl" for="cType">Type</label><select id="cType" class="inp">'+Object.keys(TYPES).map(function(k){return '<option value="'+k+'">'+TYPES[k].n+'</option>'}).join('')+'</select>'+
+      '<label class="fl" for="cSub">Subject</label><input id="cSub" class="inp" maxlength="120">'+
+      '<label class="fl" for="cBody">Message</label><textarea id="cBody" class="inp"></textarea>'+
+      '<div class="camp-prev" id="cPrev"></div><p class="err" id="cErr" hidden></p>'+
+      '<div class="co-nav" style="justify-content:flex-start;flex-wrap:wrap"><button type="submit" class="btn ghost sm" data-act="draft">Save draft</button><button type="submit" class="btn red sm" data-act="send">Send (preview)</button></div></form>'+
+      '<div><h3>Campaigns</h3>'+(cs.length?'<div class="tbl"><table><thead><tr><th>Subject</th><th>Type</th><th>Status</th><th></th></tr></thead><tbody>'+cs.map(function(c,k){return '<tr><td>'+esc(c.sub)+'</td><td>'+TYPES[c.type].n+'</td><td>'+(c.status==='sent'?'Sent to '+c.n+' (preview)':'Draft')+'<br><small style="color:var(--muted)">'+esc((c.d||'').slice(0,16).replace('T',' '))+'</small></td><td>'+(c.status==='draft'?'<button type="button" class="linkbtn" data-send="'+k+'">Send</button> · ':'')+'<button type="button" class="linkbtn" data-cdel="'+k+'">Delete</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="empty">No campaigns yet.</p>')+'</div></div>';
+    var box=$('tab-camps');box.innerHTML=h;var act='draft';
+    function prev(){var t=$('cType').value,n=audience(t).length;$('cPrev').innerHTML='<small>From: Rent Gear &lt;'+esc(C.mail[TYPES[t].from])+'&gt;'+(TYPES[t].from==='noreply'?' · Replies are not received':'')+'</small><b>'+esc($('cSub').value||'(no subject)')+'</b><small>Goes to '+n+' subscriber'+(n===1?'':'s')+(TYPES[t].a?' who chose '+INAME[TYPES[t].a].toLowerCase():'')+'.</small><small>Every email ends with: Manage your emails or unsubscribe at '+esc(site)+'#prefs</small>'}
+    ['cType','cSub'].forEach(function(id){$(id).addEventListener('input',prev);$(id).addEventListener('change',prev)});prev();
+    box.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){act=b.getAttribute('data-act')}});
+    $('cForm').addEventListener('submit',function(e){e.preventDefault();var s=$('cSub').value.trim(),b=$('cBody').value.trim(),t=$('cType').value;
+      if(!s||!b){$('cErr').textContent='Add a subject and a message.';$('cErr').hidden=false;return}
+      var n=audience(t).length;if(act==='send'&&!n){$('cErr').textContent='No subscribers match this type yet.';$('cErr').hidden=false;return}
+      cs.unshift({type:t,sub:s,body:b,status:act==='send'?'sent':'draft',n:n,d:new Date().toISOString()});jset('rg-camps',cs);renderAdmin()});
+    box.onclick=function(e){var s=e.target.closest('[data-send]'),d=e.target.closest('[data-cdel]');
+      if(s){var c=cs[+s.getAttribute('data-send')];c.n=audience(c.type).length;if(!c.n)return alertMsg('No subscribers match this type yet.');c.status='sent';c.d=new Date().toISOString();jset('rg-camps',cs);renderAdmin()}
+      if(d){cs.splice(+d.getAttribute('data-cdel'),1);jset('rg-camps',cs);renderAdmin()}}}
+  function alertMsg(t){var e=$('cErr');if(e){e.textContent=t;e.hidden=false}}
+  function renderInsAdm(){var I=window.RG.getIns();
+    var h='<form class="form" id="iForm" novalidate style="max-width:760px"><h3>Insurance options and pricing</h3>'+
+      '<div class="pair"><div class="form"><label class="fl" for="iProv">Insurance provider</label><input id="iProv" class="inp" value="'+esc(I.provider)+'" placeholder="Not chosen yet"></div><div class="form" style="align-content:end"><label class="chk"><input type="checkbox" id="iConf"'+(I.confirmed?' checked':'')+'> Provider and valid coverage confirmed</label></div></div>'+
+      '<p class="warn">Leave this unticked until a policy is in place. While it is unticked, checkout tells renters that no rental is insured yet.</p>'+
+      '<div id="iRows" class="form">'+I.options.map(row).join('')+'</div>'+
+      '<p class="err" id="iErr" hidden></p><p class="ok-msg" id="iOk" hidden>Saved. Checkout now uses these options.</p>'+
+      '<div class="co-nav" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" class="btn ghost sm" id="iAdd">Add option</button><button type="button" class="btn ghost sm" id="iReset">Reset to examples</button><button type="submit" class="btn red sm">Save</button></div></form>';
+    $('tab-ins').innerHTML=h;
+    $('iAdd').onclick=function(){$('iRows').insertAdjacentHTML('beforeend',row({id:'o'+Date.now(),name:{en:'',no:''},price:0,cover:{en:'',no:''}}))};
+    $('iReset').onclick=function(){store('rg-ins','');try{localStorage.removeItem('rg-ins')}catch(e){}renderAdmin();window.cgRender&&cgRender()};
+    $('iRows').onclick=function(e){var b=e.target.closest('[data-irm]');if(b)b.closest('.ins-row').remove()};
+    $('iForm').addEventListener('submit',function(e){e.preventDefault();$('iErr').hidden=true;$('iOk').hidden=true;var bad=false;
+      var opts=[].slice.call(document.querySelectorAll('#iRows .ins-row')).map(function(r){var q=function(n){return r.querySelector('[name='+n+']').value.trim()};var p=+q('price');if(!q('nen')||!(p>=0)||q('price')==='')bad=true;return{id:r.getAttribute('data-id'),name:{en:q('nen'),no:q('nno')||q('nen')},price:Math.round(p),cover:{en:q('cen'),no:q('cno')||q('cen')}}});
+      if(bad){$('iErr').textContent='Every option needs an English name and a price.';$('iErr').hidden=false;return}
+      jset('rg-ins',{provider:$('iProv').value.trim(),confirmed:$('iConf').checked,options:opts});$('iOk').hidden=false;window.cgRender&&cgRender()})}
+  function row(o){return '<div class="ins-row" data-id="'+esc(o.id)+'"><div class="pair"><div class="form"><label class="fl">Name (English)</label><input class="inp" name="nen" value="'+esc(o.name.en)+'"></div><div class="form"><label class="fl">Name (Norwegian)</label><input class="inp" name="nno" value="'+esc(o.name.no)+'"></div><div class="form"><label class="fl">Coverage (English)</label><input class="inp" name="cen" value="'+esc(o.cover.en)+'"></div><div class="form"><label class="fl">Coverage (Norwegian)</label><input class="inp" name="cno" value="'+esc(o.cover.no)+'"></div><div class="form"><label class="fl">Price per item (kr)</label><input class="inp" name="price" type="number" min="0" value="'+esc(o.price)+'"></div><div class="form" style="align-content:end"><button type="button" class="linkbtn" data-irm>Remove option</button></div></div></div>'}
+
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!adm.hidden)closeAdmin();else if(!dlg.hidden)closePrefs()}});
+  function route(){if(location.hash==='#prefs')openPrefs();if(location.hash==='#admin')openAdmin()}
+  window.addEventListener('hashchange',route);route();
+  window.cgRender3=function(){renderTopics();if(!$('nOk').hidden&&$('nOkMsg').textContent){var em=$('nOkMsg').textContent.split(' ').pop().replace(/\.$/,'');$('nOkMsg').textContent=tn('n_m10')+' '+em+'.'}};
+  window.cgRender3();
 })();
 </script>
 </body>
