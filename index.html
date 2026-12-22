@@ -486,6 +486,11 @@ textarea.inp{min-height:120px;resize:vertical}
 .facts dd a{overflow-wrap:anywhere}
 header .logo{white-space:nowrap}
 @media (max-width:420px){header .langs button{padding:6px 5px;min-width:26px}.nav-right{gap:5px}}
+.h2s{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.more > summary{list-style:none;cursor:pointer;color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.more > summary::-webkit-details-marker{display:none}
+.more[open] > summary{display:none}
+.letter-rest{display:grid;gap:14px}
 .mail.wide{grid-column:span 2}
 @media (max-width:560px){.mail.wide{grid-column:auto}}
 .adm .inp{padding:9px 11px}
@@ -759,6 +764,7 @@ header .logo{white-space:nowrap}
           <p class="eyebrow"><span data-i="fl1">A note from the founders</span></p>
           <p class="big" id="flTitle"><span data-i="fl2">Be yourself. Wherever life takes you.</span></p>
           <p><span data-i="fl3"></span></p>
+          <details class="more"><summary><span data-i="n_rm">Read the full note</span></summary><div class="letter-rest">
           <p><span data-i="fl4"></span></p>
           <p><span data-i="fl5"></span></p>
           <p class="em"><span data-i="fl6"></span></p>
@@ -779,6 +785,7 @@ header .logo{white-space:nowrap}
           <p><span data-i="fl21"></span></p>
           <p class="em"><span data-i="fl22"></span></p>
           <p class="em"><span data-i="fl23"></span></p>
+          </div></details>
           <div class="sign"><b><span data-i="fl25">Nicklas and Daniel</span></b><span><span data-i="fl26">Founders, Rent Gear</span> · <span data-i="fl24">Welcome to Rent Gear.</span></span></div>
         </article>
       </div>
@@ -819,37 +826,11 @@ header .logo{white-space:nowrap}
     </div>
   </section>
 
-  <section id="contact" style="background:var(--bg)">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow"><span data-i="n_k1">Contact</span></p><h2><span data-i="n_k2">Write to the right team.</span></h2><p class="lede"><span data-i="n_k3">Pick a topic and your message goes straight to the people who handle it.</span></p></div>
-      <div class="mail-grid">
-        <div class="mail"><h3><span data-i="n_k_support">Customer service and support</span></h3><p><span data-i="n_k_support_s"></span></p><a data-mail="support"></a></div>
-        <div class="mail"><h3><span data-i="n_k_complaints">Customer complaints</span></h3><p><span data-i="n_k_complaints_s"></span></p><a data-mail="complaints"></a></div>
-        <div class="mail"><h3><span data-i="n_k_founders">The founders</span></h3><p><span data-i="n_k_founders_s"></span></p><a data-mail="founders"></a></div>
-        <div class="mail"><h3><span data-i="n_k_general">General</span></h3><p><span data-i="n_k_general_s"></span></p><a data-mail="general"></a></div>
-        <div class="mail wide"><h3><span data-i="n_k_news">Newsletter and automatic emails</span></h3><p><span data-i="n_k_news_s"></span></p><span class="addr" data-mail="newsletter"></span><span class="addr" data-mail="noreply"></span></div>
-      </div>
-      <form class="form" id="ctForm" novalidate style="max-width:640px">
-        <label class="fl" for="ctTopic"><span data-i="n_k4">Topic</span></label>
-        <select id="ctTopic" class="inp"></select>
-        <p class="fineprint"><span data-i="n_k8">Goes to</span> <span class="addr" id="ctTo"></span></p>
-        <div class="pair">
-          <div class="form"><label class="fl" for="ctName"><span data-i="n_k13">Name (optional)</span></label><input id="ctName" class="inp" autocomplete="name"></div>
-          <div class="form"><label class="fl" for="ctEmail"><span data-i="n_k5">Your email</span></label><input id="ctEmail" class="inp" type="email" autocomplete="email" required></div>
-        </div>
-        <label class="fl" for="ctMsg"><span data-i="n_k6">Message</span></label>
-        <textarea id="ctMsg" class="inp" required></textarea>
-        <p class="err" id="ctErr" hidden></p>
-        <div><button class="btn red" type="submit"><span data-i="n_k7">Send message</span></button></div>
-        <p class="ok-msg" id="ctOk" hidden aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <section id="newsletter" style="background:var(--surface)">
+  <section id="contact" style="background:var(--surface)">
     <div class="wrap news">
-      <div class="head" style="margin:0"><p class="eyebrow"><span data-i="n_m1">Newsletter</span></p><h2><span data-i="n_m2">New gear, first.</span></h2><p class="lede"><span data-i="n_m3">Get a welcome email, then only what you pick. Unsubscribe or change it any time.</span></p></div>
-      <div>
+      <div id="newsletter" class="form">
+        <p class="eyebrow"><span data-i="n_m1">Newsletter</span></p>
+        <h2 class="h2s"><span data-i="n_m2">New gear, first.</span></h2>
         <form class="form" id="newsForm" novalidate>
           <label class="fl" for="nEmail"><span data-i="n_k5">Your email</span></label>
           <input id="nEmail" class="inp" type="email" autocomplete="email" required>
@@ -867,6 +848,24 @@ header .logo{white-space:nowrap}
         </form>
         <div class="ok-msg" id="nOk" hidden aria-live="polite"><b id="nOkMsg"></b><span class="fineprint" id="nPrev" hidden><span data-i="n_m13">Preview: saved in this browser only until the email service is connected.</span></span></div>
         <p class="fineprint" style="margin-top:14px"><button type="button" class="linkbtn" data-prefs><span data-i="n_m11">Manage email preferences</span></button></p>
+      </div>
+      <div class="form">
+        <p class="eyebrow"><span data-i="n_k1">Contact</span></p>
+        <h2 class="h2s"><span data-i="n_k2">Write to the right team.</span></h2>
+        <form class="form" id="ctForm" novalidate>
+        <label class="fl" for="ctTopic"><span data-i="n_k4">Topic</span></label>
+        <select id="ctTopic" class="inp"></select>
+        <p class="fineprint"><span data-i="n_k8">Goes to</span> <span class="addr" id="ctTo"></span></p>
+        <div class="pair">
+          <div class="form"><label class="fl" for="ctName"><span data-i="n_k13">Name (optional)</span></label><input id="ctName" class="inp" autocomplete="name"></div>
+          <div class="form"><label class="fl" for="ctEmail"><span data-i="n_k5">Your email</span></label><input id="ctEmail" class="inp" type="email" autocomplete="email" required></div>
+        </div>
+        <label class="fl" for="ctMsg"><span data-i="n_k6">Message</span></label>
+        <textarea id="ctMsg" class="inp" required></textarea>
+        <p class="err" id="ctErr" hidden></p>
+        <div><button class="btn red" type="submit"><span data-i="n_k7">Send message</span></button></div>
+        <p class="ok-msg" id="ctOk" hidden aria-live="polite"></p>
+      </form>
       </div>
     </div>
   </section>
@@ -1061,7 +1060,7 @@ en:{
 "n_ft2":"Email preferences","n_ft4":"Danish and Swedish are translated by Google Translate.","n_gt1":"Couldn't load Google Translate. Showing English.",
 "n_fq1":"Is my rental insured?","n_fq2":"Not yet. We plan to offer optional insurance that owners can request for their gear and renters can add at checkout for an extra cost. No rental is insured until our insurance provider and coverage are confirmed, and the checkout says so clearly.",
 "n_h1":"Wearable gear","n_h1s":"Cleaned before every rental","n_h2":"Socks and sportswear: machine-washed at 60 °C, or as the care label says","n_h3":"Leather: wiped down, disinfected and conditioned","n_h4":"Rubber: washed, dried and polished","n_h5":"Boots and sneakers: insoles cleaned or replaced, insides disinfected",
-"fl1":"A note from the founders","fl2":"Be yourself. Wherever life takes you.","fl3":"Rent Gear was born from a simple belief: everyone should have the freedom to express themselves without unnecessary limitations.","fl4":"As founders, Nicklas and Daniel wanted to create a platform that brings people together through access to gear. Whether you are exploring your local community, attending an event or travelling to another city, finding the right gear should be easier.","fl5":"Many people already own collections of gear that sit unused for long periods. Others would love to access that gear without the cost of buying it or the inconvenience of travelling with it.","fl6":"Why not bring the two together?","fl7":"Built for the community, powered by the community.","fl8":"Rent Gear is a peer-to-peer rental marketplace focused primarily on gear for the kink, fetish and BDSM communities.","fl9":"Our main focus is on items such as socks, boots, chaps, leatherwear, rubberwear, uniforms, sportswear, sneakers and other forms of personal gear. Toys can also be included where appropriate, but gear remains our main priority.","fl10":"We want to welcome the entire queer community, as well as straight adults, across different identities, orientations and experience levels.","fl11":"Local access, more opportunities.","fl12":"Rent Gear is not just for travellers. It is also for people who live in the same city or neighbourhood and want to rent gear from one another.","fl13":"For owners, it is an opportunity to earn extra income from gear they already own.","fl14":"For renters, it is a convenient and affordable way to access different gear, explore their interests and express themselves.","fl15":"Freedom built on trust.","fl16":"Privacy, consent, hygiene, respect and personal boundaries are central to Rent Gear.","fl17":"Owners and renters can choose between collection and delivery to a home address when both parties agree.","fl18":"To protect privacy, phone numbers must remain hidden until the required rental deposit and Rent Gear service fee have been paid.","fl19":"We also want to offer optional insurance for rentals. Owners can request insurance for their listed gear, while renters can choose to add available insurance at an additional cost on top of the displayed rental price.","fl20":"A more connected world.","fl21":"Our ambition is to build a global network of local communities where access to gear is easier, ownership creates opportunities and people feel free to be themselves.","fl22":"Because authenticity shouldn't have geographical boundaries.","fl23":"Own it. Share it. Be yourself.","fl24":"Welcome to Rent Gear.","fl25":"Nicklas and Daniel","fl26":"Founders, Rent Gear"
+"n_rm":"Read the full note","fl1":"A note from the founders","fl2":"Be yourself. Wherever life takes you.","fl3":"Rent Gear was born from a simple belief: everyone should have the freedom to express themselves without unnecessary limitations.","fl4":"As founders, Nicklas and Daniel wanted to create a platform that brings people together through access to gear. Whether you are exploring your local community, attending an event or travelling to another city, finding the right gear should be easier.","fl5":"Many people already own collections of gear that sit unused for long periods. Others would love to access that gear without the cost of buying it or the inconvenience of travelling with it.","fl6":"Why not bring the two together?","fl7":"Built for the community, powered by the community.","fl8":"Rent Gear is a peer-to-peer rental marketplace focused primarily on gear for the kink, fetish and BDSM communities.","fl9":"Our main focus is on items such as socks, boots, chaps, leatherwear, rubberwear, uniforms, sportswear, sneakers and other forms of personal gear. Toys can also be included where appropriate, but gear remains our main priority.","fl10":"We want to welcome the entire queer community, as well as straight adults, across different identities, orientations and experience levels.","fl11":"Local access, more opportunities.","fl12":"Rent Gear is not just for travellers. It is also for people who live in the same city or neighbourhood and want to rent gear from one another.","fl13":"For owners, it is an opportunity to earn extra income from gear they already own.","fl14":"For renters, it is a convenient and affordable way to access different gear, explore their interests and express themselves.","fl15":"Freedom built on trust.","fl16":"Privacy, consent, hygiene, respect and personal boundaries are central to Rent Gear.","fl17":"Owners and renters can choose between collection and delivery to a home address when both parties agree.","fl18":"To protect privacy, phone numbers must remain hidden until the required rental deposit and Rent Gear service fee have been paid.","fl19":"We also want to offer optional insurance for rentals. Owners can request insurance for their listed gear, while renters can choose to add available insurance at an additional cost on top of the displayed rental price.","fl20":"A more connected world.","fl21":"Our ambition is to build a global network of local communities where access to gear is easier, ownership creates opportunities and people feel free to be themselves.","fl22":"Because authenticity shouldn't have geographical boundaries.","fl23":"Own it. Share it. Be yourself.","fl24":"Welcome to Rent Gear.","fl25":"Nicklas and Daniel","fl26":"Founders, Rent Gear"
 },
 no:{
 "x2":"Utstyr først. Se, bestill og betal før dere møtes.",
@@ -1103,7 +1102,7 @@ no:{
 "n_ft2":"E-postinnstillinger","n_ft4":"Dansk og svensk oversettes av Google Translate.","n_gt1":"Kunne ikke laste Google Translate. Viser engelsk.",
 "n_fq1":"Er leieforholdet forsikret?","n_fq2":"Ikke ennå. Vi planlegger valgfri forsikring som utleiere kan be om for utstyret sitt, og som leietakere kan legge til i kassen mot et tillegg. Ingen utleie er forsikret før forsikringsselskapet og dekningen er bekreftet, og det står tydelig i kassen.",
 "n_h1":"Utstyr til å ha på","n_h1s":"Rengjøres før hver utleie","n_h2":"Sokker og sportsklær: maskinvasket på 60 °C, eller som vaskeanvisningen sier","n_h3":"Lær: tørket av, desinfisert og pleiet","n_h4":"Gummi: vasket, tørket og polert","n_h5":"Støvler og joggesko: innleggssåler rengjort eller byttet, desinfisert innvendig",
-"fl1":"Fra gründerne","fl2":"Vær deg selv. Uansett hvor livet tar deg.","fl3":"Rent Gear ble født av en enkel overbevisning: alle skal ha frihet til å uttrykke seg uten unødvendige begrensninger.","fl4":"Som gründere ønsket Nicklas og Daniel å skape en plattform som bringer folk sammen gjennom tilgang til utstyr. Enten du utforsker miljøet der du bor, skal på et arrangement eller reiser til en annen by, skal det være enklere å finne riktig utstyr.","fl5":"Mange har allerede samlinger av utstyr som ligger ubrukt i lange perioder. Andre vil gjerne ha tilgang til det samme utstyret uten å måtte kjøpe det eller ta det med seg på reise.","fl6":"Hvorfor ikke bringe de to sammen?","fl7":"Laget for miljøet, drevet av miljøet.","fl8":"Rent Gear er en markedsplass for utleie mellom privatpersoner, med hovedvekt på utstyr for kink-, fetisj- og BDSM-miljøene.","fl9":"Vi fokuserer først og fremst på sokker, støvler, chaps, lær, gummi, uniformer, sportsklær, joggesko og annet personlig utstyr. Leketøy kan også være med der det passer, men utstyr er fortsatt hovedprioriteten.","fl10":"Vi ønsker hele det skeive miljøet velkommen, i tillegg til heterofile voksne, uansett identitet, legning og erfaring.","fl11":"Lokal tilgang, flere muligheter.","fl12":"Rent Gear er ikke bare for dem som reiser. Det er også for folk som bor i samme by eller nabolag og vil leie utstyr av hverandre.","fl13":"For utleiere er det en mulighet til å tjene ekstra på utstyr de allerede eier.","fl14":"For leietakere er det en enkel og rimelig måte å få tilgang til ulikt utstyr, utforske interessene sine og uttrykke seg på.","fl15":"Frihet bygget på tillit.","fl16":"Personvern, samtykke, hygiene, respekt og personlige grenser står sentralt i Rent Gear.","fl17":"Utleiere og leietakere kan velge mellom henting og levering til en hjemmeadresse når begge parter er enige.","fl18":"For å beskytte personvernet skal telefonnumre holdes skjult til påkrevd depositum og servicegebyret til Rent Gear er betalt.","fl19":"Vi ønsker også å tilby valgfri forsikring ved utleie. Utleiere kan be om forsikring for utstyret de leier ut, mens leietakere kan velge å legge til tilgjengelig forsikring mot et tillegg utover leieprisen som vises.","fl20":"En mer sammenkoblet verden.","fl21":"Ambisjonen vår er å bygge et globalt nettverk av lokale miljøer der det er enklere å få tilgang til utstyr, eierskap skaper muligheter, og folk føler seg frie til å være seg selv.","fl22":"For ekthet bør ikke ha geografiske grenser.","fl23":"Eie det. Dele det. Vær deg selv.","fl24":"Velkommen til Rent Gear.","fl25":"Nicklas og Daniel","fl26":"Gründere, Rent Gear"
+"n_rm":"Les hele hilsenen","fl1":"Fra gründerne","fl2":"Vær deg selv. Uansett hvor livet tar deg.","fl3":"Rent Gear ble født av en enkel overbevisning: alle skal ha frihet til å uttrykke seg uten unødvendige begrensninger.","fl4":"Som gründere ønsket Nicklas og Daniel å skape en plattform som bringer folk sammen gjennom tilgang til utstyr. Enten du utforsker miljøet der du bor, skal på et arrangement eller reiser til en annen by, skal det være enklere å finne riktig utstyr.","fl5":"Mange har allerede samlinger av utstyr som ligger ubrukt i lange perioder. Andre vil gjerne ha tilgang til det samme utstyret uten å måtte kjøpe det eller ta det med seg på reise.","fl6":"Hvorfor ikke bringe de to sammen?","fl7":"Laget for miljøet, drevet av miljøet.","fl8":"Rent Gear er en markedsplass for utleie mellom privatpersoner, med hovedvekt på utstyr for kink-, fetisj- og BDSM-miljøene.","fl9":"Vi fokuserer først og fremst på sokker, støvler, chaps, lær, gummi, uniformer, sportsklær, joggesko og annet personlig utstyr. Leketøy kan også være med der det passer, men utstyr er fortsatt hovedprioriteten.","fl10":"Vi ønsker hele det skeive miljøet velkommen, i tillegg til heterofile voksne, uansett identitet, legning og erfaring.","fl11":"Lokal tilgang, flere muligheter.","fl12":"Rent Gear er ikke bare for dem som reiser. Det er også for folk som bor i samme by eller nabolag og vil leie utstyr av hverandre.","fl13":"For utleiere er det en mulighet til å tjene ekstra på utstyr de allerede eier.","fl14":"For leietakere er det en enkel og rimelig måte å få tilgang til ulikt utstyr, utforske interessene sine og uttrykke seg på.","fl15":"Frihet bygget på tillit.","fl16":"Personvern, samtykke, hygiene, respekt og personlige grenser står sentralt i Rent Gear.","fl17":"Utleiere og leietakere kan velge mellom henting og levering til en hjemmeadresse når begge parter er enige.","fl18":"For å beskytte personvernet skal telefonnumre holdes skjult til påkrevd depositum og servicegebyret til Rent Gear er betalt.","fl19":"Vi ønsker også å tilby valgfri forsikring ved utleie. Utleiere kan be om forsikring for utstyret de leier ut, mens leietakere kan velge å legge til tilgjengelig forsikring mot et tillegg utover leieprisen som vises.","fl20":"En mer sammenkoblet verden.","fl21":"Ambisjonen vår er å bygge et globalt nettverk av lokale miljøer der det er enklere å få tilgang til utstyr, eierskap skaper muligheter, og folk føler seg frie til å være seg selv.","fl22":"For ekthet bør ikke ha geografiske grenser.","fl23":"Eie det. Dele det. Vær deg selv.","fl24":"Velkommen til Rent Gear.","fl25":"Nicklas og Daniel","fl26":"Gründere, Rent Gear"
 }};
 </script>
 <script>
