@@ -800,8 +800,8 @@ header .logo{white-space:nowrap}
         <dl>
           <div><dt><span data-i="t137">Company</span></dt><dd><mark class="ph"><span data-i="t138">[Company name AS]</span></mark></dd></div>
           <div><dt><span data-i="t139">Org. number</span></dt><dd><mark class="ph">[000 000 000]</mark></dd></div>
-          <div><dt><span data-i="t140">Contact</span></dt><dd><a data-mail="general">hello@rentgear.com</a></dd></div>
-          <div><dt><span data-i="n_k_support">Support</span></dt><dd><a data-mail="support">support@rentgear.com</a></dd></div>
+          <div><dt><span data-i="t140">Contact</span></dt><dd><a data-mail="general">hello@rentgear.online</a></dd></div>
+          <div><dt><span data-i="n_k_support">Support</span></dt><dd><a data-mail="support">support@rentgear.online</a></dd></div>
         </dl>
       </div>
     </div>
@@ -886,7 +886,7 @@ header .logo{white-space:nowrap}
         <p><span data-i="t170">A private marketplace where verified adults in Oslo rent sex toys and gear from each other.</span></p>
       </div>
       <div><h4>Rent Gear</h4><ul><li><a href="#how"><span data-i="t171">How it works</span></a></li><li><a href="#ways"><span data-i="t172">Rent or list</span></a></li><li><a href="#about"><span data-i="t173">Who we are</span></a></li></ul></div>
-      <div><h4><span data-i="t174">Help</span></h4><ul><li><a href="#safety"><span data-i="t175">Trust and safety</span></a></li><li><a href="#faq"><span data-i="t176">FAQ</span></a></li><li><a href="#contact"><span data-i="n_k1">Contact</span></a></li><li><a href="#prefs" data-prefs><span data-i="n_ft2">Email preferences</span></a></li><li><a data-mail="general">hello@rentgear.com</a></li><li><a href="#admin" data-admin>Admin (preview)</a></li></ul></div>
+      <div><h4><span data-i="t174">Help</span></h4><ul><li><a href="#safety"><span data-i="t175">Trust and safety</span></a></li><li><a href="#faq"><span data-i="t176">FAQ</span></a></li><li><a href="#contact"><span data-i="n_k1">Contact</span></a></li><li><a href="#prefs" data-prefs><span data-i="n_ft2">Email preferences</span></a></li><li><a data-mail="general">hello@rentgear.online</a></li><li><a href="#admin" data-admin>Admin (preview)</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 <mark class="ph"><span data-i="t177">[Company name AS]</span></mark> <span data-i="t178">· Org.nr</span> <mark class="ph">[000 000 000]</mark> <span data-i="t179">· Oslo, Norway</span></span><span id="gtNote" hidden><span data-i="n_ft4">Danish and Swedish are translated by Google Translate.</span></span><span><span data-i="t180">18+ only ·</span> <a href="#privacy"><span data-i="t181">Privacy policy</span></a> · <a href="#terms"><span data-i="t182">Terms</span></a></span></div>
   </div>
@@ -1008,12 +1008,12 @@ header .logo{white-space:nowrap}
 /* Site settings. Replace these with the real GoDaddy mailboxes and, once chosen, the form endpoints of your email service. */
 window.RG_CONFIG={
   mail:{
-    general:'hello@rentgear.com',
-    support:'support@rentgear.com',
-    complaints:'complaints@rentgear.com',
-    founders:'founders@rentgear.com',
-    newsletter:'newsletter@rentgear.com',
-    noreply:'no-reply@rentgear.com'
+    general:'hello@rentgear.online',
+    support:'support@rentgear.online',
+    complaints:'complaints@rentgear.online',
+    founders:'founders@rentgear.online',
+    newsletter:'newsletter@rentgear.online',
+    noreply:'no-reply@rentgear.online'
   },
   /* Leave empty to keep the preview behaviour. With a URL, forms POST there (Formspree, Getform, Brevo or your own backend). */
   contactEndpoint:'',
@@ -1462,7 +1462,7 @@ no:{
     box.onclick=function(e){var t=e.target.closest('[data-tog]'),d=e.target.closest('[data-del]'),a=subs();
       if(t){var s=a[+t.getAttribute('data-tog')];s.s=s.s==='sub'?'unsub':'sub';if(s.s==='sub'&&!KEYS.some(function(k){return s.i&&s.i[k]}))s.i={list:true,promo:true,remind:true,update:true};setSubs(a);renderAdmin()}
       if(d){a.splice(+d.getAttribute('data-del'),1);setSubs(a);renderAdmin()}}}
-  function renderCamps(){var cs=jget('rg-camps',[]),site=location.origin&&location.origin!=='null'?location.origin+location.pathname:'rentgear.com';
+  function renderCamps(){var cs=jget('rg-camps',[]),site=location.origin&&location.origin!=='null'?location.origin+location.pathname:'rentgear.online';
     var h='<div class="money-grid" style="grid-template-columns:1fr 1fr"><form class="panel form" id="cForm" novalidate><h3>New campaign</h3>'+
       '<label class="fl" for="cType">Type</label><select id="cType" class="inp">'+Object.keys(TYPES).map(function(k){return '<option value="'+k+'">'+TYPES[k].n+'</option>'}).join('')+'</select>'+
       '<label class="fl" for="cSub">Subject</label><input id="cSub" class="inp" maxlength="120">'+
