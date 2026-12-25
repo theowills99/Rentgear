@@ -326,8 +326,12 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 .cartbtn b{background:var(--red);color:var(--red-ink);font-family:var(--mono);font-size:.7rem;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px}
 .cartbtn .sub{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
 @media (max-width:620px){.cartbtn .lbl,.cartbtn .sub{display:none}.cartbtn{padding:6px 8px}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.chip{border:1px solid var(--line);background:none;padding:8px 14px;font-size:.86rem;color:var(--fg)}
+.chips{display:flex;flex-wrap:nowrap;gap:8px;margin-bottom:24px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chips.fade-r{-webkit-mask-image:linear-gradient(to right,#000 72%,transparent);mask-image:linear-gradient(to right,#000 72%,transparent)}
+.chips.fade-l{-webkit-mask-image:linear-gradient(to right,transparent,#000 18%);mask-image:linear-gradient(to right,transparent,#000 18%)}
+.chips.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 72%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 72%,transparent)}
+.chip{border:1px solid var(--line);background:none;padding:8px 14px;font-size:.86rem;color:var(--fg);flex:none;white-space:nowrap;scroll-snap-align:start}
 .chip:hover{border-color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -1154,7 +1158,9 @@ no:{
   function insCost(){if(!insSel)return 0;var o=getIns().options.filter(function(o){return o.id===insSel})[0];return o?o.price*eligible().length:0}
   function totals(){var r=0,d=0;cart.forEach(function(id){var x=byId(id);r+=x.price;d+=x.dep});var f=FEE*cart.length,i=insCost();return{r:r,f:f,d:d,i:i,all:r+f+d+i}}
   function sumLines(tt,paid){return '<div><span>'+tn('x12')+'</span><span>'+kr(tt.r)+'</span></div><div><span>'+tn('x14')+'<small>'+tn('x15')+'</small></span><span>'+kr(tt.d)+'</span></div><div><span>'+tn('x13')+'</span><span>'+kr(tt.f)+'</span></div>'+(tt.i?'<div><span>'+tn('n_p1')+'</span><span>'+kr(tt.i)+'</span></div>':'')+'<div class="tot"><span>'+(paid?tn('n_d5'):tn('x16'))+'</span><span>'+kr(tt.all)+'</span></div>'}
-  function renderChips(){var h='<button type="button" class="chip" data-cat="all" aria-pressed="'+(filter==='all')+'">'+tn('x4')+'</button>'+CATS.map(function(c){return '<button type="button" class="chip'+(c.sec?' sec':'')+'" data-cat="'+c.id+'" aria-pressed="'+(filter===c.id)+'">'+catName(c.id)+'</button>'}).join('');document.getElementById('chips').innerHTML=h}
+  function renderChips(){var h='<button type="button" class="chip" data-cat="all" aria-pressed="'+(filter==='all')+'">'+tn('x4')+'</button>'+CATS.map(function(c){return '<button type="button" class="chip'+(c.sec?' sec':'')+'" data-cat="'+c.id+'" aria-pressed="'+(filter===c.id)+'">'+catName(c.id)+'</button>'}).join('');var ch=document.getElementById('chips');ch.innerHTML=h;chipFade()}
+  function chipFade(){var ch=document.getElementById('chips');var over=ch.scrollWidth>ch.clientWidth+2;ch.classList.toggle('fade-r',over&&ch.scrollLeft+ch.clientWidth<ch.scrollWidth-4);ch.classList.toggle('fade-l',over&&ch.scrollLeft>4)}
+  document.getElementById('chips').addEventListener('scroll',chipFade,{passive:true});window.addEventListener('resize',chipFade)
   var FL={col:'n_g1',del:'n_g2',agr:'n_g3'};
   function render(){
     var l=lg(),t=D[l],g=document.getElementById('grid');
