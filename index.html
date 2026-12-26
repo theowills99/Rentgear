@@ -335,8 +335,12 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 .chip:hover{border-color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.gwrap.collapsed{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 220px),transparent)}
+.gwrap.collapsed .card:nth-child(n+7){display:none}
+.more-row{display:flex;justify-content:center;margin-top:18px}
+.more-row[hidden]{display:none}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.gwrap.collapsed .card:nth-child(n+5){display:none}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.gwrap.collapsed .card:nth-child(n+4){display:none}}
 .card{border:1px solid var(--line);background:var(--bg);display:grid;grid-template-rows:auto 1fr;min-width:0}
 .thumb{aspect-ratio:4/3;max-width:100%;background:radial-gradient(120% 90% at 50% 100%,#262325,#121112);position:relative;overflow:hidden}
 .thumb .ex{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#cfcac6;border:1px solid rgba(255,255,255,.25);padding:3px 6px}
@@ -652,7 +656,8 @@ header .logo{white-space:nowrap}
         <p class="lede"><span data-i="x3">This is how renting will work when we open. The listings below are examples. Add one to a booking and try the checkout. No payment is taken.</span></p>
       </div>
       <div class="chips" id="chips" role="group" aria-label="Filter"></div>
-      <div class="grid" id="grid"></div>
+      <div class="gwrap" id="gwrap"><div class="grid" id="grid"></div></div>
+      <div class="more-row" id="moreRow" hidden><button type="button" class="btn" id="showAll"></button></div>
       <p class="later"><span data-i="x8">Prices are set by owners. Every listing shows its deposit before you book.</span></p>
       <details class="own" id="own">
         <summary><span data-i="n_o1">List your gear · Preview</span></summary>
@@ -1047,7 +1052,7 @@ en:{
 "t158":"Yes, if you both agree. When you book, you choose local collection, delivery to your home address, or another arrangement agreed with the owner. Your address and phone number stay hidden until the deposit and service fee are paid.",
 "t162":"Any verified adult, 18 or older. Rent Gear welcomes the whole queer community, and straight adults too, whatever your identity, orientation or experience.",
 "n_c_socks":"Socks and footwear","n_c_boots":"Boots and sneakers","n_c_leather":"Chaps and leatherwear","n_c_rubber":"Rubberwear","n_c_uniform":"Uniforms","n_c_sport":"Sportswear","n_c_other":"Other fetish gear","n_c_toys":"Toys",
-"n_g1":"Collection","n_g2":"Delivery","n_g3":"By agreement","n_g5":"Insurance option","n_g6":"Insurance requested · Pending review","n_g7":"Your listing",
+"n_g1":"Collection","n_g2":"Delivery","n_g3":"By agreement","n_g5":"Insurance option","n_g6":"Insurance requested · Pending review","n_g7":"Your listing","n_sa":"Show all","n_sl":"Show fewer",
 "n_o1":"List your gear · Preview","n_o2":"Add a listing","n_o3":"Item name","n_o4":"Category","n_o5":"Price per rental (kr)","n_o6":"Deposit (kr)","n_o7":"How can renters get it?","n_o8":"Local collection","n_o9":"Delivery to the renter's home","n_o10":"Delivery by mutual agreement","n_o11":"Request insurance for this item","n_o12":"We'll check whether cover is available before it's offered to renters. Your item isn't insured until then.","n_o13":"Add to the preview","n_o14":"Pick at least one way to hand it over.","n_o15":"Added. Your listing is now in the grid above.","n_o16":"Fill in a name, a price and a deposit.",
 "n_f1":"Local collection","n_f1s":"Meet the owner in a public place near you.","n_f2":"Delivery to my home address","n_f2s":"The owner delivers to you. Your address stays hidden until payment.","n_f3":"Delivery by mutual agreement","n_f3s":"Agree another arrangement with the owner in chat.","n_f4":"Not offered by every owner in this booking.",
 "n_f5":"Street address","n_f6":"Postcode and city","n_f7":"Only shared with the owner after your deposit and service fee are paid.","n_f8":"You'll agree the details in chat. The booking is only confirmed once the owner accepts.","n_f9":"I agree to this method.","n_f10":"The owner already agreed to it by offering it on the listing.","n_f11":"The owner must also accept in chat before the booking is confirmed.",
@@ -1089,7 +1094,7 @@ no:{
 "t158":"Ja, hvis dere begge er enige. Når du bestiller, velger du henting lokalt, levering til hjemmeadressen din eller en annen løsning dere avtaler. Adressen og telefonnummeret ditt holdes skjult til depositum og servicegebyr er betalt.",
 "t162":"Alle verifiserte voksne over 18 år. Rent Gear ønsker hele det skeive miljøet velkommen, og heterofile voksne også, uansett identitet, legning eller erfaring.",
 "n_c_socks":"Sokker og fottøy","n_c_boots":"Støvler og joggesko","n_c_leather":"Chaps og lær","n_c_rubber":"Gummi","n_c_uniform":"Uniformer","n_c_sport":"Sportsklær","n_c_other":"Annet fetisjutstyr","n_c_toys":"Leketøy",
-"n_g1":"Henting","n_g2":"Levering","n_g3":"Etter avtale","n_g5":"Forsikring mulig","n_g6":"Forsikring forespurt · Under vurdering","n_g7":"Din annonse",
+"n_g1":"Henting","n_g2":"Levering","n_g3":"Etter avtale","n_g5":"Forsikring mulig","n_g6":"Forsikring forespurt · Under vurdering","n_g7":"Din annonse","n_sa":"Vis alle","n_sl":"Vis færre",
 "n_o1":"Lei ut utstyret ditt · Forhåndsvisning","n_o2":"Legg til en annonse","n_o3":"Navn på utstyret","n_o4":"Kategori","n_o5":"Pris per utleie (kr)","n_o6":"Depositum (kr)","n_o7":"Hvordan kan leietakere få det?","n_o8":"Henting lokalt","n_o9":"Levering hjem til leietakeren","n_o10":"Levering etter avtale","n_o11":"Be om forsikring for dette utstyret","n_o12":"Vi sjekker om forsikring er tilgjengelig før den tilbys leietakere. Utstyret ditt er ikke forsikret før det.","n_o13":"Legg til i forhåndsvisningen","n_o14":"Velg minst én måte å overlevere på.","n_o15":"Lagt til. Annonsen din ligger nå i oversikten over.","n_o16":"Fyll inn navn, pris og depositum.",
 "n_f1":"Henting lokalt","n_f1s":"Møt utleieren på et offentlig sted i nærheten.","n_f2":"Levering til hjemmeadressen min","n_f2s":"Utleieren leverer til deg. Adressen din holdes skjult til betalingen er gjort.","n_f3":"Levering etter avtale","n_f3s":"Avtal en annen løsning med utleieren i chatten.","n_f4":"Ikke alle utleierne i denne bestillingen tilbyr dette.",
 "n_f5":"Gateadresse","n_f6":"Postnummer og sted","n_f7":"Deles bare med utleieren etter at depositum og servicegebyr er betalt.","n_f8":"Dere avtaler detaljene i chatten. Bestillingen bekreftes først når utleieren godtar.","n_f9":"Jeg godtar denne løsningen.","n_f10":"Utleieren har allerede godtatt den ved å tilby den i annonsen.","n_f11":"Utleieren må også godta i chatten før bestillingen bekreftes.",
@@ -1138,7 +1143,7 @@ no:{
   var D={"en":{"add":"Add to booking","added":"In your booking · Remove","per":"per rental","dep":"deposit","ver":"Verified owner","empty":"Nothing here yet. Add a listing from the preview to start a booking.","remove":"Remove","pay":"Pay","approve":"I've checked the photo and approve it","cw":"Code word","taken":"Taken 3 min ago","close":"Close","ex":"Example"},"no":{"add":"Legg til i bestilling","added":"I bestillingen · Fjern","per":"per utleie","dep":"depositum","ver":"Verifisert utleier","empty":"Ingenting her ennå. Legg til en annonse fra forhåndsvisningen for å starte en bestilling.","remove":"Fjern","pay":"Betal","approve":"Jeg har sjekket bildet og godkjenner det","cw":"Kodeord","taken":"Tatt for 3 min siden","close":"Lukk","ex":"Eksempel"}};
   window.CGX={"en": {"x1": "Marketplace preview · Example listings", "x4": "All", "x8": "Prices are set by owners. Every listing shows its deposit before you book.", "x9": "Booking", "x48": "[launch month]", "x10": "Your booking", "x49": "Example figure", "x15": "Refunded when the items are back", "x16": "Pay now", "x17": "Plain billing. Your statement shows", "x47": "[billing name]", "x18": "Continue to checkout", "x19": "Preview · No real payment is taken", "x21": "Live photo", "x22": "Payment", "x23": "Done", "x26": "Preferred meet-up area", "x27": "You'll agree the exact spot in chat. It's always a public place, like a café or a busy square.", "x28": "Continue", "x29": "Approve the live photos", "x30": "Each owner has just photographed their item with a code word for this booking. Check each photo, then approve it.", "x51": "Approve every photo to continue.", "x31": "Back", "x32": "Payment", "x33": "Card", "x34": "Visa or Mastercard, via our licensed payment provider", "x35": "Crypto", "x36": "USDC, via our crypto payment partner", "x37": "You'll enter your details on the provider's secure page. Rent Gear never sees your card number. Deposits are held by the provider, not the owner.", "x44": "Booking reference", "x45": "What happens next", "x39": "The owner gets your booking and opens a chat.", "x40": "You agree the exact meeting spot together.", "x41": "At the handoff you both take a photo. Return on time and your deposit comes back automatically.", "x42": "This was a preview. No payment was taken. Bookings open in", "x43": "Get my Oslo invite", "x46": "Browse"}, "no": {"x1": "Forhåndsvisning · Eksempelannonser", "x4": "Alle", "x8": "Prisene settes av utleierne. Hver annonse viser depositumet før du bestiller.", "x9": "Bestilling", "x48": "[lanseringsmåned]", "x10": "Din bestilling", "x49": "Eksempeltall", "x15": "Refunderes når utstyret er tilbake", "x16": "Betal nå", "x17": "Nøytral fakturering. På kontoutskriften står det", "x47": "[faktureringsnavn]", "x18": "Gå til kassen", "x19": "Forhåndsvisning · Ingen ekte betaling trekkes", "x21": "Live-bilde", "x22": "Betaling", "x23": "Ferdig", "x26": "Ønsket område for møtet", "x27": "Dere avtaler nøyaktig sted i chatten. Det er alltid et offentlig sted, som en kafé eller en travel plass.", "x28": "Fortsett", "x29": "Godkjenn live-bildene", "x30": "Hver utleier har nettopp tatt et bilde av utstyret med et kodeord for denne bestillingen. Sjekk hvert bilde, og godkjenn det.", "x51": "Godkjenn alle bildene for å fortsette.", "x31": "Tilbake", "x32": "Betaling", "x33": "Kort", "x34": "Visa eller Mastercard, via vår lisensierte betalingsleverandør", "x35": "Kryptovaluta", "x36": "USDC, via vår partner for kryptobetaling", "x37": "Du legger inn opplysningene dine på leverandørens sikre side. Rent Gear ser aldri kortnummeret ditt. Depositum holdes av leverandøren, ikke av utleieren.", "x44": "Bestillingsreferanse", "x45": "Hva skjer nå", "x39": "Utleieren får bestillingen din og åpner en chat.", "x40": "Dere avtaler nøyaktig møtested sammen.", "x41": "Ved overleveringen tar dere begge et bilde. Lever tilbake i tide, så kommer depositumet automatisk tilbake.", "x42": "Dette var en forhåndsvisning. Ingen betaling ble trukket. Bestillinger åpner i", "x43": "Få min Oslo-invitasjon", "x46": "Se utstyr"}};
   var nf=new Intl.NumberFormat('nb-NO'), kr=function(n){return 'kr '+nf.format(n)};
-  var FEE=19, cart=[], filter='all', step=1, ful='', insSel='', last=null;
+  var FEE=19, cart=[], filter='all', showAll=false, step=1, ful='', insSel='', last=null;
   function lg(){return window.cgLang||'en'}
   function tn(k){var l=lg(),v=(N[l]&&N[l][k]!=null)?N[l][k]:(N.en[k]!=null?N.en[k]:window.CGX[l][k]);return v==null?(window.CGX.en[k]||k):v}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -1160,13 +1165,19 @@ no:{
   function sumLines(tt,paid){return '<div><span>'+tn('x12')+'</span><span>'+kr(tt.r)+'</span></div><div><span>'+tn('x14')+'<small>'+tn('x15')+'</small></span><span>'+kr(tt.d)+'</span></div><div><span>'+tn('x13')+'</span><span>'+kr(tt.f)+'</span></div>'+(tt.i?'<div><span>'+tn('n_p1')+'</span><span>'+kr(tt.i)+'</span></div>':'')+'<div class="tot"><span>'+(paid?tn('n_d5'):tn('x16'))+'</span><span>'+kr(tt.all)+'</span></div>'}
   function renderChips(){var h='<button type="button" class="chip" data-cat="all" aria-pressed="'+(filter==='all')+'">'+tn('x4')+'</button>'+CATS.map(function(c){return '<button type="button" class="chip'+(c.sec?' sec':'')+'" data-cat="'+c.id+'" aria-pressed="'+(filter===c.id)+'">'+catName(c.id)+'</button>'}).join('');var ch=document.getElementById('chips');ch.innerHTML=h;chipFade()}
   function chipFade(){var ch=document.getElementById('chips');var over=ch.scrollWidth>ch.clientWidth+2;ch.classList.toggle('fade-r',over&&ch.scrollLeft+ch.clientWidth<ch.scrollWidth-4);ch.classList.toggle('fade-l',over&&ch.scrollLeft>4)}
-  document.getElementById('chips').addEventListener('scroll',chipFade,{passive:true});window.addEventListener('resize',chipFade)
+  document.getElementById('chips').addEventListener('scroll',chipFade,{passive:true});
+  document.getElementById('showAll').addEventListener('click',function(){var was=showAll;showAll=!showAll;render();if(was)document.getElementById('browse').scrollIntoView({behavior:'smooth'})});
+  window.addEventListener('resize',function(){clearTimeout(window.__rz);window.__rz=setTimeout(render,150)});window.addEventListener('resize',chipFade)
   var FL={col:'n_g1',del:'n_g2',agr:'n_g3'};
   function render(){
     var l=lg(),t=D[l],g=document.getElementById('grid');
     renderChips();
     g.innerHTML=all().filter(function(x){return filter==='all'||x.cat===filter}).map(function(x){var inC=cart.indexOf(x.id)>-1;
       return '<article class="card">'+thumb(x,x.mine?tn('n_g7'):t.ex)+'<div class="body"><p class="eyebrow">'+esc(catName(x.cat))+'</p><h3>'+esc(txt(x.name))+'</h3><p class="meta">'+esc(txt(x.m))+'</p><p class="meta">'+esc(x.owner)+' · '+esc(x.area)+'</p>'+(x.mine?'':'<span class="vb"><i></i>'+t.ver+'</span>')+'<div class="tags">'+x.ful.map(function(f){return '<span class="tag2">'+tn(FL[f])+'</span>'}).join('')+(x.ins?'<span class="tag2 ins">'+tn(x.mine?'n_g6':'n_g5')+'</span>':'')+'</div><div class="prc"><b>'+kr(x.price)+' <span>'+t.per+'</span></b><span>'+kr(x.dep)+' '+t.dep+'</span></div><button type="button" class="btn '+(inC?'in':'red')+'" data-add="'+x.id+'">'+(inC?t.added:t.add)+'</button></div></article>'}).join('');
+    (function(){var n=g.children.length,lim=matchMedia('(max-width:560px)').matches?3:matchMedia('(max-width:900px)').matches?4:6,big=n>lim;
+      document.getElementById('gwrap').classList.toggle('collapsed',big&&!showAll);
+      document.getElementById('moreRow').hidden=!big;
+      document.getElementById('showAll').textContent=showAll?tn('n_sl'):tn('n_sa')+' ('+n+')';})();
     var tt=totals();
     document.getElementById('cartCount').textContent=cart.length;
     document.getElementById('cartSub').textContent=kr(tt.all);
@@ -1223,7 +1234,7 @@ no:{
   document.getElementById('grid').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b)return;var id=b.getAttribute('data-add'),i=cart.indexOf(id);
     if(i>-1)cart.splice(i,1);else{cart.push(id);bump()}save();render()});
   document.getElementById('drLines').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;cart.splice(cart.indexOf(b.getAttribute('data-rm')),1);save();render()});
-  document.getElementById('chips').addEventListener('click',function(e){var c=e.target.closest('[data-cat]');if(!c)return;filter=c.getAttribute('data-cat');render()});
+  document.getElementById('chips').addEventListener('click',function(e){var c=e.target.closest('[data-cat]');if(!c)return;filter=c.getAttribute('data-cat');showAll=false;render()});
   function bump(){var b=document.getElementById('cartBtn');b.animate&&b.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300})}
   var drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),cb=document.getElementById('cartBtn'),co=document.getElementById('co');
   function openDrawer(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');scrim.hidden=false;cb.setAttribute('aria-expanded','true');setTimeout(function(){document.getElementById('drawerClose').focus()},50)}
