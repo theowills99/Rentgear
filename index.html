@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>[hidden]{display:none!important}</style>
+<style>[hidden]{display:none!important}
+/* Minimal text: products first, descriptions trimmed */
+.hero .lede,.hero .fineprint span[data-i="t25"],
+.promise .row>div>span,
+.steps .step p,
+.money .panel>h3,.money .later,.calc .fineprint,.money .timeline,
+#browse .head .lede,#browse>.wrap>.later,
+.safety .head .lede,.safe p,
+#hygiene .head .lede,#hygiene .col p,#hygiene .note,#hygiene .later{display:none}
+#browse{padding-top:clamp(40px,6vw,72px)}
+</style>
 <title>Rent Gear Oslo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600..900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -585,7 +595,44 @@ header .logo{white-space:nowrap}
     </div>
   </section>
 
-  <div class="promise" aria-label="Privacy promise" data-ia="a28">
+    <section id="browse">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span data-i="x1">Marketplace preview · Example listings</span></p>
+        <h2><span data-i="x2">Browse gear</span></h2>
+        <p class="lede"><span data-i="x3">This is how renting will work when we open. The listings below are examples. Add one to a booking and try the checkout. No payment is taken.</span></p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+      <div class="gwrap" id="gwrap"><div class="grid" id="grid"></div></div>
+      <div class="more-row" id="moreRow" hidden><button type="button" class="btn" id="showAll"></button></div>
+      <p class="later"><span data-i="x8">Prices are set by owners. Every listing shows its deposit before you book.</span></p>
+      <details class="own" id="own">
+        <summary><span data-i="n_o1">List your gear · Preview</span></summary>
+        <form class="form" id="ownForm" novalidate>
+          <div class="pair">
+            <div class="form"><label class="fl" for="oName"><span data-i="n_o3">Item name</span></label><input id="oName" class="inp" maxlength="80"></div>
+            <div class="form"><label class="fl" for="oCat"><span data-i="n_o4">Category</span></label><select id="oCat" class="inp"></select></div>
+            <div class="form"><label class="fl" for="oPrice"><span data-i="n_o5">Price per rental (kr)</span></label><input id="oPrice" class="inp" type="number" min="1" inputmode="numeric"></div>
+            <div class="form"><label class="fl" for="oDep"><span data-i="n_o6">Deposit (kr)</span></label><input id="oDep" class="inp" type="number" min="0" inputmode="numeric"></div>
+          </div>
+          <fieldset class="bare"><legend><span data-i="n_o7">How can renters get it?</span></legend>
+            <div class="boxes">
+              <label class="chk"><input type="checkbox" name="oful" value="col" checked> <span data-i="n_o8">Local collection</span></label>
+              <label class="chk"><input type="checkbox" name="oful" value="del"> <span data-i="n_o9">Delivery to the renter's home</span></label>
+              <label class="chk"><input type="checkbox" name="oful" value="agr"> <span data-i="n_o10">Delivery by mutual agreement</span></label>
+            </div>
+          </fieldset>
+          <label class="chk"><input type="checkbox" id="oIns"> <span data-i="n_o11">Request insurance for this item</span></label>
+          <p class="fineprint"><span data-i="n_o12">We'll check whether cover is available before it's offered to renters. Your item isn't insured until then.</span></p>
+          <p class="err" id="oErr" hidden></p>
+          <p class="ok-msg" id="oOk" hidden><span data-i="n_o15">Added. Your listing is now in the grid above.</span></p>
+          <div><button class="btn red" type="submit"><span data-i="n_o13">Add to the preview</span></button></div>
+        </form>
+      </details>
+    </div>
+  </section>
+
+<div class="promise" aria-label="Privacy promise" data-ia="a28">
     <div class="wrap row">
       <div><b><span data-i="t29">Usernames only</span></b><span><span data-i="t30">Your real name is never shown to the other person.</span></span></div>
       <div><b><span data-i="t31">Addresses stay hidden</span></b><span><span data-i="t32">You meet in a public place you both agree on.</span></span></div>
@@ -648,42 +695,6 @@ header .logo{white-space:nowrap}
     </div>
   </section>
 
-  <section id="browse">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow"><span data-i="x1">Marketplace preview · Example listings</span></p>
-        <h2><span data-i="x2">Browse, book and pay. All before you meet.</span></h2>
-        <p class="lede"><span data-i="x3">This is how renting will work when we open. The listings below are examples. Add one to a booking and try the checkout. No payment is taken.</span></p>
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="Filter"></div>
-      <div class="gwrap" id="gwrap"><div class="grid" id="grid"></div></div>
-      <div class="more-row" id="moreRow" hidden><button type="button" class="btn" id="showAll"></button></div>
-      <p class="later"><span data-i="x8">Prices are set by owners. Every listing shows its deposit before you book.</span></p>
-      <details class="own" id="own">
-        <summary><span data-i="n_o1">List your gear · Preview</span></summary>
-        <form class="form" id="ownForm" novalidate>
-          <div class="pair">
-            <div class="form"><label class="fl" for="oName"><span data-i="n_o3">Item name</span></label><input id="oName" class="inp" maxlength="80"></div>
-            <div class="form"><label class="fl" for="oCat"><span data-i="n_o4">Category</span></label><select id="oCat" class="inp"></select></div>
-            <div class="form"><label class="fl" for="oPrice"><span data-i="n_o5">Price per rental (kr)</span></label><input id="oPrice" class="inp" type="number" min="1" inputmode="numeric"></div>
-            <div class="form"><label class="fl" for="oDep"><span data-i="n_o6">Deposit (kr)</span></label><input id="oDep" class="inp" type="number" min="0" inputmode="numeric"></div>
-          </div>
-          <fieldset class="bare"><legend><span data-i="n_o7">How can renters get it?</span></legend>
-            <div class="boxes">
-              <label class="chk"><input type="checkbox" name="oful" value="col" checked> <span data-i="n_o8">Local collection</span></label>
-              <label class="chk"><input type="checkbox" name="oful" value="del"> <span data-i="n_o9">Delivery to the renter's home</span></label>
-              <label class="chk"><input type="checkbox" name="oful" value="agr"> <span data-i="n_o10">Delivery by mutual agreement</span></label>
-            </div>
-          </fieldset>
-          <label class="chk"><input type="checkbox" id="oIns"> <span data-i="n_o11">Request insurance for this item</span></label>
-          <p class="fineprint"><span data-i="n_o12">We'll check whether cover is available before it's offered to renters. Your item isn't insured until then.</span></p>
-          <p class="err" id="oErr" hidden></p>
-          <p class="ok-msg" id="oOk" hidden><span data-i="n_o15">Added. Your listing is now in the grid above.</span></p>
-          <div><button class="btn red" type="submit"><span data-i="n_o13">Add to the preview</span></button></div>
-        </form>
-      </details>
-    </div>
-  </section>
 
   <section class="safety" id="safety" style="background:var(--bg)">
     <div class="wrap">
@@ -1030,7 +1041,7 @@ window.RG_CONFIG={
 };
 window.CGN={
 en:{
-"x2":"Gear first. Browse, book and pay before you meet.",
+"x2":"Browse gear",
 "x3":"This is how renting will work when we open. Gear comes first, with toys as a smaller category. The listings below are examples. Add one to a booking and try the checkout. No payment is taken.",
 "x12":"Rental price","x13":"Rent Gear service fee","x14":"Deposit","x20":"Fulfilment","x24":"How will it change hands?","x25":"Date","x38":"Payment confirmed","x50":"Choose a date to continue.",
 "t1":"Rent Gear is a members-only marketplace in Oslo where verified adults rent fetish gear, and some toys, from each other. Please confirm you are 18 or older.",
@@ -1072,7 +1083,7 @@ en:{
 "n_rm":"Read the full note","fl1":"A note from the founders","fl2":"Be yourself. Wherever life takes you.","fl3":"Rent Gear was born from a simple belief: everyone should have the freedom to express themselves without unnecessary limitations.","fl4":"As founders, Nicklas and Daniel wanted to create a platform that brings people together through access to gear. Whether you are exploring your local community, attending an event or travelling to another city, finding the right gear should be easier.","fl5":"Many people already own collections of gear that sit unused for long periods. Others would love to access that gear without the cost of buying it or the inconvenience of travelling with it.","fl6":"Why not bring the two together?","fl7":"Built for the community, powered by the community.","fl8":"Rent Gear is a peer-to-peer rental marketplace focused primarily on gear for the kink, fetish and BDSM communities.","fl9":"Our main focus is on items such as socks, boots, chaps, leatherwear, rubberwear, uniforms, sportswear, sneakers and other forms of personal gear. Toys can also be included where appropriate, but gear remains our main priority.","fl10":"We want to welcome the entire queer community, as well as straight adults, across different identities, orientations and experience levels.","fl11":"Local access, more opportunities.","fl12":"Rent Gear is not just for travellers. It is also for people who live in the same city or neighbourhood and want to rent gear from one another.","fl13":"For owners, it is an opportunity to earn extra income from gear they already own.","fl14":"For renters, it is a convenient and affordable way to access different gear, explore their interests and express themselves.","fl15":"Freedom built on trust.","fl16":"Privacy, consent, hygiene, respect and personal boundaries are central to Rent Gear.","fl17":"Owners and renters can choose between collection and delivery to a home address when both parties agree.","fl18":"To protect privacy, phone numbers must remain hidden until the required rental deposit and Rent Gear service fee have been paid.","fl19":"We also want to offer optional insurance for rentals. Owners can request insurance for their listed gear, while renters can choose to add available insurance at an additional cost on top of the displayed rental price.","fl20":"A more connected world.","fl21":"Our ambition is to build a global network of local communities where access to gear is easier, ownership creates opportunities and people feel free to be themselves.","fl22":"Because authenticity shouldn't have geographical boundaries.","fl23":"Own it. Share it. Be yourself.","fl24":"Welcome to Rent Gear.","fl25":"Nicklas and Daniel","fl26":"Founders, Rent Gear"
 },
 no:{
-"x2":"Utstyr først. Se, bestill og betal før dere møtes.",
+"x2":"Se utstyr",
 "x3":"Slik kommer utleie til å fungere når vi åpner. Utstyr kommer først, med leketøy som en mindre kategori. Annonsene under er eksempler. Legg en i en bestilling og prøv kassen. Ingen betaling blir trukket.",
 "x12":"Leiepris","x13":"Servicegebyr til Rent Gear","x14":"Depositum","x20":"Overlevering","x24":"Hvordan skal det overleveres?","x25":"Dato","x38":"Betalingen er bekreftet","x50":"Velg en dato for å fortsette.",
 "t1":"Rent Gear er en markedsplass for medlemmer i Oslo, der verifiserte voksne leier fetisjutstyr, og noe leketøy, av hverandre. Bekreft at du er 18 år eller eldre.",
