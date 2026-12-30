@@ -689,7 +689,7 @@ header .logo{white-space:nowrap}
           <h3><span data-i="t67">Gear sitting in a drawer starts earning, and a deposit protects it every time it leaves.</span></h3>
           <div class="cur notranslate" translate="no" id="cur" role="group" aria-label="Currency" data-ia="cur"><button type="button" data-cur="NOK" aria-pressed="true">NOK</button><button type="button" data-cur="SEK" aria-pressed="false">SEK</button><button type="button" data-cur="DKK" aria-pressed="false">DKK</button><button type="button" data-cur="EUR" aria-pressed="false">EUR</button></div>
           <label for="price"><span data-i="t68">Your price per rental</span> <output id="priceOut">kr 150</output></label>
-          <input type="range" id="price" min="100" max="5000" step="50" value="150">
+          <input type="range" id="price" min="100" max="10000" step="50" value="150">
           <label for="count"><span data-i="t69">Rentals per month</span> <output id="countOut">4</output></label>
           <input type="range" id="count" min="1" max="15" step="1" value="4">
           <div class="earn"><b id="earn">kr 600</b><span><span data-i="t70">a month, paid to you in full</span></span></div>
@@ -1390,8 +1390,8 @@ A.slA={en:{'aria-label':"Rent Gear in five photos: arriving with a light bag, fi
   setInterval(function(){mins++;document.getElementById('ago').textContent=mins+S[lang].ago},60000);
 
   var p=document.getElementById('price'),c=document.getElementById('count'),nf=new Intl.NumberFormat('nb-NO');
-  /* Earnings calculator. max is NOK 5,000 in each currency, rounded. rate = units per euro, ECB 29 Dec 2026. */
-  var CUR={NOK:{rate:10.6435,min:100,max:5000,step:50},SEK:{rate:11.238,min:100,max:5300,step:50},DKK:{rate:7.4758,min:100,max:3500,step:50},EUR:{rate:1,min:10,max:470,step:10}},cur='NOK';
+  /* Earnings calculator. max is NOK 10,000 in each currency, rounded. rate = units per euro, ECB 29 Dec 2026. */
+  var CUR={NOK:{rate:10.6435,min:100,max:10000,step:50},SEK:{rate:11.238,min:100,max:10550,step:50},DKK:{rate:7.4758,min:100,max:7000,step:50},EUR:{rate:1,min:10,max:940,step:10}},cur='NOK';
   function money(n){return (cur==='EUR'?'€ ':'kr ')+nf.format(n)}
   function calc(){document.getElementById('priceOut').textContent=money(p.value);document.getElementById('countOut').textContent=c.value;document.getElementById('earn').textContent=money(p.value*c.value);p.setAttribute('aria-valuetext',nf.format(p.value)+' '+cur)}
   function setCur(k){var o=CUR[cur],n=CUR[k],v=+p.value,x=v>=o.max?n.max:v/o.rate*n.rate;
