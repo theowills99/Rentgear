@@ -182,6 +182,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .calc label{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
 .calc label output{font-family:var(--mono)}
 .calc input[type=range]{width:100%;accent-color:var(--red)}
+.cur{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.cur button{min-height:44px;background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;cursor:pointer}
+.cur button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .earn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--fg);padding-top:16px}
 .earn b{font-family:var(--display);font-weight:900;font-size:clamp(2.8rem,6vw,3.8rem);line-height:1;font-variant-numeric:tabular-nums}
 .earn span{color:var(--muted);font-size:.88rem}
@@ -682,8 +685,9 @@ header .logo{white-space:nowrap}
         <div class="panel calc">
           <p class="eyebrow"><span data-i="t66">List · Earn</span></p>
           <h3><span data-i="t67">Gear sitting in a drawer starts earning, and a deposit protects it every time it leaves.</span></h3>
+          <div class="cur notranslate" translate="no" id="cur" role="group" aria-label="Currency" data-ia="cur"><button type="button" data-cur="NOK" aria-pressed="true">NOK</button><button type="button" data-cur="SEK" aria-pressed="false">SEK</button><button type="button" data-cur="DKK" aria-pressed="false">DKK</button><button type="button" data-cur="EUR" aria-pressed="false">EUR</button></div>
           <label for="price"><span data-i="t68">Your price per rental</span> <output id="priceOut">kr 150</output></label>
-          <input type="range" id="price" min="55" max="600" step="5" value="150">
+          <input type="range" id="price" min="100" max="5000" step="50" value="150">
           <label for="count"><span data-i="t69">Rentals per month</span> <output id="countOut">4</output></label>
           <input type="range" id="count" min="1" max="15" step="1" value="4">
           <div class="earn"><b id="earn">kr 600</b><span><span data-i="t70">a month, paid to you in full</span></span></div>
@@ -1325,7 +1329,8 @@ no:{
   if(window.CGX){Object.assign(T.en,CGX.en);Object.assign(T.no,CGX.no)}
   if(window.CGN){Object.assign(T.en,CGN.en);Object.assign(T.no,CGN.no)}
   Object.assign(T.en,{"ar1": "City centre", "ar2": "Near the main station", "ar3": "Shopping centre", "ar4": "Somewhere else nearby", "sl1a": "01 · Arrive", "sl1b": "Just landed.", "sl1c": "Bag packed light. Nothing to explain at security.", "sl2a": "02 · Find", "sl2b": "Found it nearby.", "sl2c": "Verified locals. Usernames only.", "sl3a": "03 · Check", "sl3b": "Checked live, with a code word.", "sl3c": "You see the real item before you pay.", "sl4a": "04 · Wear it", "sl4b": "Wear what you came for.", "sl4c": "Pride, parties, or a quiet night in.", "sl5a": "05 · Enjoy", "sl5b": "Enjoy your stay. Return it after.", "sl5c": "Your deposit comes back automatically.", "sl6a": "Everything you'd pack.", "sl6b": "Already waiting when you land."});Object.assign(T.no,{"ar1": "Sentrum", "ar2": "Ved hovedstasjonen", "ar3": "Kjøpesenter", "ar4": "Et annet sted i nærheten", "sl1a": "01 · Ankomst", "sl1b": "Nettopp landet.", "sl1c": "Lett bagasje. Ingenting å forklare i sikkerhetskontrollen.", "sl2a": "02 · Finn", "sl2b": "Fant det i nærheten.", "sl2c": "Verifiserte lokale. Kun brukernavn.", "sl3a": "03 · Sjekk", "sl3b": "Sjekket live, med et kodeord.", "sl3c": "Du ser det ekte utstyret før du betaler.", "sl4a": "04 · Bruk det", "sl4b": "Bruk det du kom for.", "sl4c": "Pride, fest eller en rolig kveld inne.", "sl5a": "05 · Nyt", "sl5b": "Nyt oppholdet. Lever tilbake etterpå.", "sl5c": "Depositumet kommer automatisk tilbake.", "sl6a": "Alt du ville pakket.", "sl6b": "Det venter allerede når du lander."});
-  A.slA={en:{'aria-label':"Rent Gear in five photos: arriving with a light bag, finding gear nearby, checking it live, wearing it, and enjoying the city."},no:{'aria-label':"Rent Gear i fem bilder: ankomst med lett bagasje, finne utstyr i nærheten, sjekke det live, bruke det og nyte byen."}};
+  A.cur={en:{'aria-label':'Currency'},no:{'aria-label':'Valuta'}};
+A.slA={en:{'aria-label':"Rent Gear in five photos: arriving with a light bag, finding gear nearby, checking it live, wearing it, and enjoying the city."},no:{'aria-label':"Rent Gear i fem bilder: ankomst med lett bagasje, finne utstyr i nærheten, sjekke det live, bruke det og nyte byen."}};
   var GT=['da','sv'],gtOn=null;
   function setLang(l,save){
     window.cgLang=(S[l]?l:'en');
@@ -1383,8 +1388,17 @@ no:{
   setInterval(function(){mins++;document.getElementById('ago').textContent=mins+S[lang].ago},60000);
 
   var p=document.getElementById('price'),c=document.getElementById('count'),nf=new Intl.NumberFormat('nb-NO');
-  function calc(){document.getElementById('priceOut').textContent='kr '+nf.format(p.value);document.getElementById('countOut').textContent=c.value;document.getElementById('earn').textContent='kr '+nf.format(p.value*c.value)}
-  p.oninput=c.oninput=calc;calc();
+  /* Earnings calculator. max is NOK 5,000 in each currency, rounded. rate = units per euro, ECB 29 Dec 2026. */
+  var CUR={NOK:{rate:10.6435,min:100,max:5000,step:50},SEK:{rate:11.238,min:100,max:5300,step:50},DKK:{rate:7.4758,min:100,max:3500,step:50},EUR:{rate:1,min:10,max:470,step:10}},cur='NOK';
+  function money(n){return (cur==='EUR'?'€ ':'kr ')+nf.format(n)}
+  function calc(){document.getElementById('priceOut').textContent=money(p.value);document.getElementById('countOut').textContent=c.value;document.getElementById('earn').textContent=money(p.value*c.value);p.setAttribute('aria-valuetext',nf.format(p.value)+' '+cur)}
+  function setCur(k){var o=CUR[cur],n=CUR[k],v=+p.value,x=v>=o.max?n.max:v/o.rate*n.rate;
+    cur=k;p.min=n.min;p.max=n.max;p.step=n.step;p.value=Math.min(n.max,Math.max(n.min,Math.round(x/n.step)*n.step));
+    document.querySelectorAll('#cur button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cur')===k)});calc()}
+  function langCur(l){if(!CUR[store('rg-cur')])setCur({da:'DKK',sv:'SEK'}[l]||'NOK')}
+  document.querySelectorAll('#cur button').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-cur');store('rg-cur',k);setCur(k)}});
+  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){langCur(b.getAttribute('data-lang'))})});
+  p.oninput=c.oninput=calc;calc();if(CUR[store('rg-cur')])setCur(store('rg-cur'));else langCur(start);
 
   document.getElementById('join').addEventListener('submit',function(e){
     e.preventDefault();var role=this.querySelector('input[name=role]:checked').value,em=document.getElementById('email').value,jm=document.getElementById('joinedMsg');
