@@ -310,7 +310,6 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 @media (max-width:520px){.long{display:none}.short{display:inline}.lang{padding:6px 8px}
   .nav{gap:10px}.nav-right{gap:6px}
   header .logo{font-size:1.25rem;gap:6px}header .logo .mark{width:10px;height:10px}
-  header .langs button{padding:6px 7px}
   .nav .btn{padding:.55em .8em}}
 @media (max-width:359px){.nav .btn{display:none}}
 .later{margin-top:28px;font-size:.84rem;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
@@ -330,11 +329,18 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 .facts dd{margin:0;text-align:right;min-width:0}
 @media (max-width:880px){.about{grid-template-columns:1fr}}
 .legal a{color:inherit}
-.langs{display:inline-flex;border:1px solid var(--line)}
-.langs button{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;padding:7px 9px;background:none;border:0;color:var(--muted)}
-.langs button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.langs button:hover{color:var(--fg)}
-.langs button[aria-pressed="true"]:hover{color:var(--bg)}
+.langbox{position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);padding:0 11px;min-height:38px;font-family:var(--mono);font-size:.8rem;letter-spacing:.08em}
+.langbox::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.langbox select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.langbox select option{color:#111;background:#fff}
+.langbox:focus-within{outline:2px solid var(--red);outline-offset:2px}
+.trf{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;transition:opacity .4s ease}
+.trf.bye{opacity:0;pointer-events:none}
+.trf-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.trf-btn svg{width:18px;height:18px}
+.trf-menu{position:absolute;right:0;bottom:54px;display:grid;min-width:150px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.trf-menu button{min-height:44px;padding:0 16px;text-align:left;background:none;border:0;color:var(--fg);font:inherit;cursor:pointer}
+.trf-menu button[aria-current=true]{color:var(--red);font-weight:700}
 
 .cartbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;padding:6px 10px;font-size:.82rem;color:var(--fg);white-space:nowrap}
 .cartbtn:hover{border-color:var(--fg)}
@@ -431,7 +437,6 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 .note-box{border-left:2px solid var(--red);padding:4px 0 4px 14px;margin:0;font-size:.92rem}
 
 /* --- Update: languages, gear, fulfilment, insurance, email --- */
-.langs button{min-width:30px}
 #gt,.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip,.goog-te-spinner-pos{display:none!important}
 body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
@@ -507,7 +512,7 @@ textarea.inp{min-height:120px;resize:vertical}
 .btn.sm{padding:.55em .9em;font-size:.8rem}
 .facts dd a{overflow-wrap:anywhere}
 header .logo{white-space:nowrap}
-@media (max-width:420px){header .langs button{padding:6px 5px;min-width:26px}.nav-right{gap:5px}}
+@media (max-width:420px){.nav-right{gap:5px}}
 .h2s{font-size:clamp(1.9rem,3.6vw,2.8rem)}
 .more > summary{list-style:none;cursor:pointer;color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .more > summary::-webkit-details-marker{display:none}
@@ -532,7 +537,7 @@ header .logo{white-space:nowrap}
       <button class="btn red" id="enter"><span data-i="t2">I am 18 or older</span></button>
       <button class="btn ghost" id="leave"><span data-i="t3">Leave</span></button>
     </div>
-    <div style="margin-top:8px"><div class="langs notranslate" translate="no" role="group" aria-label="Language / Språk / Sprog / Språk"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="no" lang="nb" title="Norsk">NO</button><button type="button" data-lang="da" lang="da" title="Dansk (Google Translate)">DA</button><button type="button" data-lang="sv" lang="sv" title="Svenska (Google Translate)">SV</button></div></div>
+    <div style="margin-top:8px"><label class="langbox notranslate" translate="no"><span class="lc" aria-hidden="true">EN</span><select aria-label="Language / Språk / Sprog"><option value="en" lang="en">English</option><option value="no" lang="nb">Norsk</option><option value="da" lang="da">Dansk</option><option value="sv" lang="sv">Svenska</option></select></label></div>
     <p id="leave-msg" hidden><span data-i="t4">Thanks for stopping by. You can close this tab.</span></p>
   </div>
 </div>
@@ -548,7 +553,7 @@ header .logo{white-space:nowrap}
       <li><a href="#faq"><span data-i="t9">FAQ</span></a></li>
     </ul>
     <div class="nav-right">
-      <div class="langs notranslate" translate="no" role="group" aria-label="Language / Språk / Sprog / Språk"><button type="button" data-lang="en" lang="en" title="English">EN</button><button type="button" data-lang="no" lang="nb" title="Norsk">NO</button><button type="button" data-lang="da" lang="da" title="Dansk (Google Translate)">DA</button><button type="button" data-lang="sv" lang="sv" title="Svenska (Google Translate)">SV</button></div>
+      <label class="langbox notranslate" translate="no"><span class="lc" aria-hidden="true">EN</span><select aria-label="Language / Språk / Sprog"><option value="en" lang="en">English</option><option value="no" lang="nb">Norsk</option><option value="da" lang="da">Dansk</option><option value="sv" lang="sv">Svenska</option></select></label>
       <button type="button" class="cartbtn" id="cartBtn" aria-controls="drawer" aria-expanded="false"><span class="lbl"><span data-i="x9">Booking</span></span><b id="cartCount">0</b><span class="sub" id="cartSub">kr 0</span></button>
       <a class="btn" href="#join"><span class="long"><span data-i="t10">Get my invite</span></span><span class="short"><span data-i="t11">Join</span></span></a>
     </div>
@@ -1001,6 +1006,7 @@ header .logo{white-space:nowrap}
   </div>
 </div>
 <div id="gt" aria-hidden="true"></div>
+<div class="trf notranslate" translate="no" id="trf"><div class="trf-menu" id="trfMenu" hidden><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="no" lang="nb">Norsk</button><button type="button" data-lang="da" lang="da">Dansk</button><button type="button" data-lang="sv" lang="sv">Svenska</button></div><button type="button" class="trf-btn" id="trfBtn" aria-expanded="false" aria-controls="trfMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h10M8 3v2M11 5c-1 4-4 7-8 9M5 8c1 3 4 5 7 6M12 21l4.5-10L21 21M13.6 17.5h5.8"/></svg><span id="trfTxt">Translate</span></button></div>
 <p class="gtmsg" id="gtMsg" hidden role="status"></p>
 
 <div class="dlg" id="prefs" hidden role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
@@ -1053,8 +1059,8 @@ window.RGC=(function(){
   var nf=new Intl.NumberFormat('nb-NO'),subs=[],cur='EUR';
   function saved(){try{var v=localStorage.getItem('rg-cur');return C[v]?v:null}catch(e){return null}}
   function forCountry(c){return {NO:'NOK',SJ:'NOK',SE:'SEK',DK:'DKK',FO:'DKK',GL:'DKK'}[c]||'EUR'}
-  function forZone(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-    return {'Europe/Oslo':'NOK','Arctic/Longyearbyen':'NOK','Europe/Stockholm':'SEK','Europe/Copenhagen':'DKK','Atlantic/Faroe':'DKK','America/Nuuk':'DKK','America/Godthab':'DKK'}[z]||'EUR'}
+  function zone(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+    return {'Europe/Oslo':'NO','Arctic/Longyearbyen':'NO','Europe/Stockholm':'SE','Europe/Copenhagen':'DK','Atlantic/Faroe':'FO','America/Nuuk':'GL','America/Godthab':'GL'}[z]||''}
   function conv(n,from){from=from||'NOK';if(from===cur||!n)return n;var o=C[cur].round;return Math.max(o,Math.round(n/C[from].rate*C[cur].rate/o)*o)}
   function fmt(n){return (cur==='EUR'?'€ ':'kr ')+nf.format(n)}
   function nok(n,from){return fmt(conv(n,from))}
@@ -1064,11 +1070,12 @@ window.RGC=(function(){
     document.querySelectorAll('[data-nok]').forEach(function(e){var t=0;e.getAttribute('data-nok').split('+').forEach(function(n){t+=conv(+n)});e.textContent=fmt(t)})}
   function set(k,save){if(!C[k])return;var was=cur;cur=k;if(save)try{localStorage.setItem('rg-cur',k)}catch(e){}
     paint();if(was!==k)subs.forEach(function(f){f(k,was)})}
-  cur=saved()||forZone();
+  cur=saved()||forCountry(zone());
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cur [data-cur]');if(b)set(b.getAttribute('data-cur'),true)});
   document.addEventListener('DOMContentLoaded',paint);
-  if(!saved()&&window.fetch)fetch('/api/geo').then(function(x){return x.ok?x.json():{}}).then(function(d){if(d.country&&!saved())set(forCountry(d.country))}).catch(function(){});
-  return {C:C,get:function(){return cur},conv:conv,fmt:fmt,nok:nok,text:text,set:set,on:function(f){subs.push(f)}};
+  var geo=window.fetch?fetch('/api/geo').then(function(x){return x.ok?x.json():{}}).then(function(d){return d.country||''}).catch(function(){return ''}):null;
+  if(geo)geo.then(function(c){if(c&&!saved())set(forCountry(c))});
+  return {C:C,zone:zone,geo:geo,get:function(){return cur},conv:conv,fmt:fmt,nok:nok,text:text,set:set,on:function(f){subs.push(f)}};
 })();
 window.CGN={
 en:{
@@ -1374,17 +1381,19 @@ A.slA={en:{'aria-label':"Rent Gear in five photos: arriving with a light bag, fi
     if(window.cgRender3)cgRender3();
     if(save)store('rg-lang',l);
   }
-  function pressLangs(l){document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===(gtOn||l))})}
+  function pressLangs(l){var v=gtOn||l;document.querySelectorAll('.langbox').forEach(function(b){b.querySelector('select').value=v;b.querySelector('.lc').textContent=v.toUpperCase()});
+    document.querySelectorAll('#trfMenu button').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-lang')===v)});
+    document.getElementById('trfTxt').textContent={no:'Oversett',da:'Oversæt',sv:'Översätt'}[v]||'Translate'}
   /* Danish and Swedish: English page translated by Google Translate */
   function gtCookie(v){var h=location.hostname,base='googtrans='+(v||'')+(v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT')+';path=/';
     document.cookie=base;if(h&&h.indexOf('.')>0){document.cookie=base+';domain='+h;document.cookie=base+';domain=.'+h.replace(/^www\./,'')}}
   function protectBrand(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return /Rent Gear/.test(n.nodeValue)&&!(n.parentNode.closest&&n.parentNode.closest('script,style,.notranslate'))?1:3}}),list=[],n;
     while(n=w.nextNode())list.push(n);
     list.forEach(function(t){var parts=t.nodeValue.split('Rent Gear'),f=document.createDocumentFragment();parts.forEach(function(p,i){if(i){var s=document.createElement('span');s.className='notranslate';s.setAttribute('translate','no');s.textContent='Rent Gear';f.appendChild(s)}if(p)f.appendChild(document.createTextNode(p))});t.parentNode.replaceChild(f,t)})}
-  function gtFail(){gtOn=null;gtCookie(null);store('rg-lang','en');pressLangs(lang);var m=document.getElementById('gtMsg');m.textContent=(T[lang].n_gt1||T.en.n_gt1);m.hidden=false;setTimeout(function(){m.hidden=true},5000)}
-  function gtStart(l){
+  function gtFail(){gtOn=null;gtCookie(null);if(store('rg-lang'))store('rg-lang','en');pressLangs(lang);var m=document.getElementById('gtMsg');m.textContent=(T[lang].n_gt1||T.en.n_gt1);m.hidden=false;setTimeout(function(){m.hidden=true},5000)}
+  function gtStart(l,save){
     if(lang!=='en')setLang('en',false);
-    gtOn=l;pressLangs(l);store('rg-lang',l);gtCookie('/en/'+l);protectBrand();
+    gtOn=l;pressLangs(l);if(save)store('rg-lang',l);gtCookie('/en/'+l);protectBrand();
     document.getElementById('gtNote').hidden=false;
     var apply=function(){var tries=0;(function poll(){var c=document.querySelector('#gt select.goog-te-combo');if(c&&c.options.length>1){c.value=l;c.dispatchEvent(new Event('change'));return}if(++tries>60){gtFail();return}setTimeout(poll,250)})()};
     if(window.google&&google.translate&&google.translate.TranslateElement){apply();return}
@@ -1392,15 +1401,28 @@ A.slA={en:{'aria-label':"Rent Gear in five photos: arriving with a light bag, fi
     var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';s.async=true;s.onerror=gtFail;document.head.appendChild(s);
   }
   function choose(l,save){
-    if(GT.indexOf(l)>-1){if(gtOn!==l)gtStart(l);return}
+    if(GT.indexOf(l)>-1){if(gtOn!==l)gtStart(l,save);else if(save)store('rg-lang',l);return}
     if(gtOn){gtCookie(null);store('rg-lang',l);location.reload();return}
     setLang(l,save);
   }
-  document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){choose(b.getAttribute('data-lang'),true)}});
+  document.querySelectorAll('.langbox select').forEach(function(b){b.onchange=function(){choose(b.value,true);trBye()}});
+  /* Floating translate button: shown for the first 40 seconds after the page opens */
+  var trf=document.getElementById('trf'),trM=document.getElementById('trfMenu'),trB=document.getElementById('trfBtn'),trLate=false;
+  function trOpen(o){trM.hidden=!o;trB.setAttribute('aria-expanded',o)}
+  function trBye(){trOpen(false);trf.classList.add('bye');setTimeout(function(){trf.hidden=true},400)}
+  trB.onclick=function(){trOpen(trM.hidden);if(trM.hidden&&trLate)trBye()};
+  trM.onclick=function(e){var b=e.target.closest('[data-lang]');if(b){trBye();choose(b.getAttribute('data-lang'),true)}};
+  document.addEventListener('click',function(e){if(!trM.hidden&&!trf.contains(e.target)){trOpen(false);if(trLate)trBye()}});
+  setTimeout(function(){trLate=true;if(trM.hidden)trBye()},Math.max(0,40000-performance.now()));
   var h=(location.hash||'').slice(1),saved=store('rg-lang'),nav=(navigator.language||'').toLowerCase();
   var ok=['en','no','da','sv'];
-  var start=ok.indexOf(h)>-1?h:(ok.indexOf(saved)>-1?saved:(/^(nb|nn|no)/.test(nav)?'no':'en'));
-  if(GT.indexOf(start)>-1){setLang('en',false);gtStart(start)}else{gtCookie(null);setLang(start,false)}
+  /* Language: a link or an earlier choice wins, then the visitor's country, then the browser's language */
+  function forPlace(c){return {NO:'no',SJ:'no',DK:'da',SE:'sv'}[c]||(/^(nb|nn|no)/.test(nav)?'no':/^da/.test(nav)?'da':/^sv/.test(nav)?'sv':'en')}
+  var fixed=ok.indexOf(h)>-1?h:(ok.indexOf(saved)>-1?saved:null),start=fixed||forPlace(RGC.zone());
+  if(fixed||!RGC.geo||GT.indexOf(start)<0)begin(start);
+  else setLang('en',false);
+  if(!fixed&&RGC.geo)RGC.geo.then(function(c){if(store('rg-lang')||gtOn)return;var l=c?forPlace(c):start;if(l!==lang)choose(l,false)});
+  function begin(l){if(GT.indexOf(l)>-1){setLang('en',false);gtStart(l,false)}else{gtCookie(null);setLang(l,false)}}
 
   var gate=document.getElementById('gate');
   if(store('rg-age')==='ok') gate.hidden=true;
