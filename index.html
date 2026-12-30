@@ -183,8 +183,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .calc label{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
 .calc label output{font-family:var(--mono)}
 .calc input[type=range]{width:100%;accent-color:var(--red)}
-.cur{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.cur{max-width:420px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
 .cur button{min-height:44px;background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;cursor:pointer}
+#browse .cur{margin-bottom:16px}
 .cur button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .earn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid var(--fg);padding-top:16px}
 .earn b{font-family:var(--display);font-weight:900;font-size:clamp(2.8rem,6vw,3.8rem);line-height:1;font-variant-numeric:tabular-nums}
@@ -606,6 +607,7 @@ header .logo{white-space:nowrap}
         <h2><span data-i="x2">Browse gear</span></h2>
         <p class="lede"><span data-i="x3">This is how renting will work when we open. The listings below are examples. Add one to a booking and try the checkout. No payment is taken.</span></p>
       </div>
+      <div class="cur notranslate" translate="no" role="group" aria-label="Currency" data-ia="cur"><button type="button" data-cur="NOK" aria-pressed="true">NOK</button><button type="button" data-cur="SEK" aria-pressed="false">SEK</button><button type="button" data-cur="DKK" aria-pressed="false">DKK</button><button type="button" data-cur="EUR" aria-pressed="false">EUR</button></div>
       <div class="chips" id="chips" role="group" aria-label="Filter"></div>
       <div class="gwrap" id="gwrap"><div class="grid" id="grid"></div></div>
       <div class="more-row" id="moreRow" hidden><button type="button" class="btn" id="showAll"></button></div>
@@ -671,10 +673,10 @@ header .logo{white-space:nowrap}
           <p class="eyebrow"><span data-i="t49">Rent · Home or away</span></p>
           <h3><span data-i="t50">Land with a lighter bag and still have everything you want for the trip.</span></h3>
           <div class="lines">
-            <div><span><span data-i="t51">Rental fee</span><small><span data-i="t52">Set by the owner, from kr 55</span></small></span><span>kr 150</span></div>
-            <div><span><span data-i="t53">Service fee</span><small><span data-i="t54">Rent Gear's fee</span></small></span><span><mark class="ph">kr 19</mark></span></div>
-            <div><span><span data-i="t55">Deposit</span><small><span data-i="t56">Refunded when the item is back</span></small></span><span>kr 500</span></div>
-            <div class="tot"><span><span data-i="t57">Paid at booking</span></span><span>kr 669</span></div>
+            <div><span><span data-i="t51">Rental fee</span><small><span data-i="t52">Set by the owner, from kr 55</span></small></span><span data-nok="150">kr 150</span></div>
+            <div><span><span data-i="t53">Service fee</span><small><span data-i="t54">Rent Gear's fee</span></small></span><span><mark class="ph" data-nok="19">kr 19</mark></span></div>
+            <div><span><span data-i="t55">Deposit</span><small><span data-i="t56">Refunded when the item is back</span></small></span><span data-nok="500">kr 500</span></div>
+            <div class="tot"><span><span data-i="t57">Paid at booking</span></span><span data-nok="150+19+500">kr 669</span></div>
           </div>
           <div class="timeline" aria-label="When money moves" data-ia="a58">
             <div class="tl"><i aria-hidden="true"></i><b><span data-i="t59">Book</span></b><span data-i="t60">Held by our payment provider</span></div>
@@ -687,7 +689,7 @@ header .logo{white-space:nowrap}
         <div class="panel calc">
           <p class="eyebrow"><span data-i="t66">List · Earn</span></p>
           <h3><span data-i="t67">Gear sitting in a drawer starts earning, and a deposit protects it every time it leaves.</span></h3>
-          <div class="cur notranslate" translate="no" id="cur" role="group" aria-label="Currency" data-ia="cur"><button type="button" data-cur="NOK" aria-pressed="true">NOK</button><button type="button" data-cur="SEK" aria-pressed="false">SEK</button><button type="button" data-cur="DKK" aria-pressed="false">DKK</button><button type="button" data-cur="EUR" aria-pressed="false">EUR</button></div>
+          <div class="cur notranslate" translate="no" role="group" aria-label="Currency" data-ia="cur"><button type="button" data-cur="NOK" aria-pressed="true">NOK</button><button type="button" data-cur="SEK" aria-pressed="false">SEK</button><button type="button" data-cur="DKK" aria-pressed="false">DKK</button><button type="button" data-cur="EUR" aria-pressed="false">EUR</button></div>
           <label for="price"><span data-i="t68">Your price per rental</span> <output id="priceOut">kr 150</output></label>
           <input type="range" id="price" min="100" max="10000" step="50" value="150">
           <label for="count"><span data-i="t69">Rentals per month</span> <output id="countOut">4</output></label>
@@ -1044,6 +1046,30 @@ window.RG_CONFIG={
   contactEndpoint:'',
   newsletterEndpoint:''
 };
+/* Currency: follows the visitor's location until they pick one. Prices are kept in NOK and converted.
+   rate = units per euro, ECB 29 Dec 2026. Update the rates here. */
+window.RGC=(function(){
+  var C={NOK:{rate:10.6435,round:1,min:100,max:10000,step:50},SEK:{rate:11.238,round:5,min:100,max:10550,step:50},DKK:{rate:7.4758,round:5,min:100,max:7000,step:50},EUR:{rate:1,round:1,min:10,max:940,step:5}};
+  var nf=new Intl.NumberFormat('nb-NO'),subs=[],cur='EUR';
+  function saved(){try{var v=localStorage.getItem('rg-cur');return C[v]?v:null}catch(e){return null}}
+  function forCountry(c){return {NO:'NOK',SJ:'NOK',SE:'SEK',DK:'DKK',FO:'DKK',GL:'DKK'}[c]||'EUR'}
+  function forZone(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+    return {'Europe/Oslo':'NOK','Arctic/Longyearbyen':'NOK','Europe/Stockholm':'SEK','Europe/Copenhagen':'DKK','Atlantic/Faroe':'DKK','America/Nuuk':'DKK','America/Godthab':'DKK'}[z]||'EUR'}
+  function conv(n,from){from=from||'NOK';if(from===cur||!n)return n;var o=C[cur].round;return Math.max(o,Math.round(n/C[from].rate*C[cur].rate/o)*o)}
+  function fmt(n){return (cur==='EUR'?'€ ':'kr ')+nf.format(n)}
+  function nok(n,from){return fmt(conv(n,from))}
+  function text(v){return String(v).replace(/kr (\d+(?:[ \u00a0]\d{3})*)/g,function(_,d){return nok(+d.replace(/\D/g,''))}).replace('(kr)','('+cur+')')}
+  function paint(){
+    document.querySelectorAll('.cur button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cur')===cur)});
+    document.querySelectorAll('[data-nok]').forEach(function(e){var t=0;e.getAttribute('data-nok').split('+').forEach(function(n){t+=conv(+n)});e.textContent=fmt(t)})}
+  function set(k,save){if(!C[k])return;var was=cur;cur=k;if(save)try{localStorage.setItem('rg-cur',k)}catch(e){}
+    paint();if(was!==k)subs.forEach(function(f){f(k,was)})}
+  cur=saved()||forZone();
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cur [data-cur]');if(b)set(b.getAttribute('data-cur'),true)});
+  document.addEventListener('DOMContentLoaded',paint);
+  if(!saved()&&window.fetch)fetch('/api/geo').then(function(x){return x.ok?x.json():{}}).then(function(d){if(d.country&&!saved())set(forCountry(d.country))}).catch(function(){});
+  return {C:C,get:function(){return cur},conv:conv,fmt:fmt,nok:nok,text:text,set:set,on:function(f){subs.push(f)}};
+})();
 window.CGN={
 en:{
 "x2":"Browse gear",
@@ -1158,7 +1184,7 @@ no:{
   ];
   var D={"en":{"add":"Add to booking","added":"In your booking · Remove","per":"per rental","dep":"deposit","ver":"Verified owner","empty":"Nothing here yet. Add a listing from the preview to start a booking.","remove":"Remove","pay":"Pay","approve":"I've checked the photo and approve it","cw":"Code word","taken":"Taken 3 min ago","close":"Close","ex":"Example"},"no":{"add":"Legg til i bestilling","added":"I bestillingen · Fjern","per":"per utleie","dep":"depositum","ver":"Verifisert utleier","empty":"Ingenting her ennå. Legg til en annonse fra forhåndsvisningen for å starte en bestilling.","remove":"Fjern","pay":"Betal","approve":"Jeg har sjekket bildet og godkjenner det","cw":"Kodeord","taken":"Tatt for 3 min siden","close":"Lukk","ex":"Eksempel"}};
   window.CGX={"en": {"x1": "Marketplace preview · Example listings", "x4": "All", "x8": "Prices are set by owners. Every listing shows its deposit before you book.", "x9": "Booking", "x48": "[launch month]", "x10": "Your booking", "x49": "Example figure", "x15": "Refunded when the items are back", "x16": "Pay now", "x17": "Plain billing. Your statement shows", "x47": "[billing name]", "x18": "Continue to checkout", "x19": "Preview · No real payment is taken", "x21": "Live photo", "x22": "Payment", "x23": "Done", "x26": "Preferred meet-up area", "x27": "You'll agree the exact spot in chat. It's always a public place, like a café or a busy square.", "x28": "Continue", "x29": "Approve the live photos", "x30": "Each owner has just photographed their item with a code word for this booking. Check each photo, then approve it.", "x51": "Approve every photo to continue.", "x31": "Back", "x32": "Payment", "x33": "Card", "x34": "Visa or Mastercard, via our licensed payment provider", "x35": "Crypto", "x36": "USDC, via our crypto payment partner", "x37": "You'll enter your details on the provider's secure page. Rent Gear never sees your card number. Deposits are held by the provider, not the owner.", "x44": "Booking reference", "x45": "What happens next", "x39": "The owner gets your booking and opens a chat.", "x40": "You agree the exact meeting spot together.", "x41": "At the handoff you both take a photo. Return on time and your deposit comes back automatically.", "x42": "This was a preview. No payment was taken. Bookings open in", "x43": "Get my invite", "x46": "Browse"}, "no": {"x1": "Forhåndsvisning · Eksempelannonser", "x4": "Alle", "x8": "Prisene settes av utleierne. Hver annonse viser depositumet før du bestiller.", "x9": "Bestilling", "x48": "[lanseringsmåned]", "x10": "Din bestilling", "x49": "Eksempeltall", "x15": "Refunderes når utstyret er tilbake", "x16": "Betal nå", "x17": "Nøytral fakturering. På kontoutskriften står det", "x47": "[faktureringsnavn]", "x18": "Gå til kassen", "x19": "Forhåndsvisning · Ingen ekte betaling trekkes", "x21": "Live-bilde", "x22": "Betaling", "x23": "Ferdig", "x26": "Ønsket område for møtet", "x27": "Dere avtaler nøyaktig sted i chatten. Det er alltid et offentlig sted, som en kafé eller en travel plass.", "x28": "Fortsett", "x29": "Godkjenn live-bildene", "x30": "Hver utleier har nettopp tatt et bilde av utstyret med et kodeord for denne bestillingen. Sjekk hvert bilde, og godkjenn det.", "x51": "Godkjenn alle bildene for å fortsette.", "x31": "Tilbake", "x32": "Betaling", "x33": "Kort", "x34": "Visa eller Mastercard, via vår lisensierte betalingsleverandør", "x35": "Kryptovaluta", "x36": "USDC, via vår partner for kryptobetaling", "x37": "Du legger inn opplysningene dine på leverandørens sikre side. Rent Gear ser aldri kortnummeret ditt. Depositum holdes av leverandøren, ikke av utleieren.", "x44": "Bestillingsreferanse", "x45": "Hva skjer nå", "x39": "Utleieren får bestillingen din og åpner en chat.", "x40": "Dere avtaler nøyaktig møtested sammen.", "x41": "Ved overleveringen tar dere begge et bilde. Lever tilbake i tide, så kommer depositumet automatisk tilbake.", "x42": "Dette var en forhåndsvisning. Ingen betaling ble trukket. Bestillinger åpner i", "x43": "Få min invitasjon", "x46": "Se utstyr"}};
-  var nf=new Intl.NumberFormat('nb-NO'), kr=function(n){return 'kr '+nf.format(n)};
+  var kr=RGC.nok, fmt=RGC.fmt, conv=RGC.conv;
   var FEE=19, cart=[], filter='all', showAll=false, step=1, ful='', insSel='', last=null;
   function lg(){return window.cgLang||'en'}
   function tn(k){var l=lg(),v=(N[l]&&N[l][k]!=null)?N[l][k]:(N.en[k]!=null?N.en[k]:window.CGX[l][k]);return v==null?(window.CGX.en[k]||k):v}
@@ -1176,9 +1202,9 @@ no:{
   function getIns(){var d={provider:'',confirmed:false,options:[{id:'basic',name:{en:'Basic cover',no:'Grunndekning'},price:29,cover:{en:'Accidental damage during the rental, up to kr 2 000 per item.',no:'Skade ved uhell i leieperioden, opptil kr 2 000 per utstyr.'}},{id:'full',name:{en:'Full cover',no:'Full dekning'},price:59,cover:{en:'Accidental damage, loss and theft during the rental, up to kr 5 000 per item.',no:'Skade ved uhell, tap og tyveri i leieperioden, opptil kr 5 000 per utstyr.'}}]};var v=jget('rg-ins',null);return v&&v.options?v:d}
   window.RG={getIns:getIns,cats:CATS,catName:catName};
   function eligible(){return cart.filter(function(id){var x=byId(id);return x&&x.ins&&!x.mine})}
-  function insCost(){if(!insSel)return 0;var o=getIns().options.filter(function(o){return o.id===insSel})[0];return o?o.price*eligible().length:0}
-  function totals(){var r=0,d=0;cart.forEach(function(id){var x=byId(id);r+=x.price;d+=x.dep});var f=FEE*cart.length,i=insCost();return{r:r,f:f,d:d,i:i,all:r+f+d+i}}
-  function sumLines(tt,paid){return '<div><span>'+tn('x12')+'</span><span>'+kr(tt.r)+'</span></div><div><span>'+tn('x14')+'<small>'+tn('x15')+'</small></span><span>'+kr(tt.d)+'</span></div><div><span>'+tn('x13')+'</span><span>'+kr(tt.f)+'</span></div>'+(tt.i?'<div><span>'+tn('n_p1')+'</span><span>'+kr(tt.i)+'</span></div>':'')+'<div class="tot"><span>'+(paid?tn('n_d5'):tn('x16'))+'</span><span>'+kr(tt.all)+'</span></div>'}
+  function insCost(){if(!insSel)return 0;var o=getIns().options.filter(function(o){return o.id===insSel})[0];return o?conv(o.price)*eligible().length:0}
+  function totals(){var r=0,d=0;cart.forEach(function(id){var x=byId(id);r+=conv(x.price,x.cur);d+=conv(x.dep,x.cur)});var f=conv(FEE)*cart.length,i=insCost();return{r:r,f:f,d:d,i:i,all:r+f+d+i}}
+  function sumLines(tt,paid){return '<div><span>'+tn('x12')+'</span><span>'+fmt(tt.r)+'</span></div><div><span>'+tn('x14')+'<small>'+tn('x15')+'</small></span><span>'+fmt(tt.d)+'</span></div><div><span>'+tn('x13')+'</span><span>'+fmt(tt.f)+'</span></div>'+(tt.i?'<div><span>'+tn('n_p1')+'</span><span>'+fmt(tt.i)+'</span></div>':'')+'<div class="tot"><span>'+(paid?tn('n_d5'):tn('x16'))+'</span><span>'+fmt(tt.all)+'</span></div>'}
   function renderChips(){var h='<button type="button" class="chip" data-cat="all" aria-pressed="'+(filter==='all')+'">'+tn('x4')+'</button>'+CATS.map(function(c){return '<button type="button" class="chip'+(c.sec?' sec':'')+'" data-cat="'+c.id+'" aria-pressed="'+(filter===c.id)+'">'+catName(c.id)+'</button>'}).join('');var ch=document.getElementById('chips');ch.innerHTML=h;chipFade()}
   function chipFade(){var ch=document.getElementById('chips');var over=ch.scrollWidth>ch.clientWidth+2;ch.classList.toggle('fade-r',over&&ch.scrollLeft+ch.clientWidth<ch.scrollWidth-4);ch.classList.toggle('fade-l',over&&ch.scrollLeft>4)}
   document.getElementById('chips').addEventListener('scroll',chipFade,{passive:true});
@@ -1189,7 +1215,7 @@ no:{
     var l=lg(),t=D[l],g=document.getElementById('grid');
     renderChips();
     g.innerHTML=all().filter(function(x){return filter==='all'||x.cat===filter}).map(function(x){var inC=cart.indexOf(x.id)>-1;
-      return '<article class="card">'+thumb(x,x.mine?tn('n_g7'):t.ex)+'<div class="body"><p class="eyebrow">'+esc(catName(x.cat))+'</p><h3>'+esc(txt(x.name))+'</h3><p class="meta">'+esc(txt(x.m))+'</p><p class="meta">'+esc(x.owner)+(x.area?' · '+esc(x.area):'')+'</p>'+(x.mine?'':'<span class="vb"><i></i>'+t.ver+'</span>')+'<div class="tags">'+x.ful.map(function(f){return '<span class="tag2">'+tn(FL[f])+'</span>'}).join('')+(x.ins?'<span class="tag2 ins">'+tn(x.mine?'n_g6':'n_g5')+'</span>':'')+'</div><div class="prc"><b>'+kr(x.price)+' <span>'+t.per+'</span></b><span>'+kr(x.dep)+' '+t.dep+'</span></div><button type="button" class="btn '+(inC?'in':'red')+'" data-add="'+x.id+'">'+(inC?t.added:t.add)+'</button></div></article>'}).join('');
+      return '<article class="card">'+thumb(x,x.mine?tn('n_g7'):t.ex)+'<div class="body"><p class="eyebrow">'+esc(catName(x.cat))+'</p><h3>'+esc(txt(x.name))+'</h3><p class="meta">'+esc(txt(x.m))+'</p><p class="meta">'+esc(x.owner)+(x.area?' · '+esc(x.area):'')+'</p>'+(x.mine?'':'<span class="vb"><i></i>'+t.ver+'</span>')+'<div class="tags">'+x.ful.map(function(f){return '<span class="tag2">'+tn(FL[f])+'</span>'}).join('')+(x.ins?'<span class="tag2 ins">'+tn(x.mine?'n_g6':'n_g5')+'</span>':'')+'</div><div class="prc"><b>'+kr(x.price,x.cur)+' <span>'+t.per+'</span></b><span>'+kr(x.dep,x.cur)+' '+t.dep+'</span></div><button type="button" class="btn '+(inC?'in':'red')+'" data-add="'+x.id+'">'+(inC?t.added:t.add)+'</button></div></article>'}).join('');
     (function(){var n=g.children.length,lim=matchMedia('(max-width:560px)').matches?3:matchMedia('(max-width:900px)').matches?4:3,big=n>lim,gw=document.getElementById('gwrap');
       gw.classList.toggle('collapsed',big&&!showAll);
       if(big&&!showAll){var c=g.children[lim-1];gw.style.setProperty('--gh',(c.offsetTop-g.offsetTop+c.offsetHeight+150)+'px')}
@@ -1197,19 +1223,19 @@ no:{
       document.getElementById('showAll').textContent=showAll?tn('n_sl'):tn('n_sa')+' ('+n+')';})();
     var tt=totals();
     document.getElementById('cartCount').textContent=cart.length;
-    document.getElementById('cartSub').textContent=kr(tt.all);
+    document.getElementById('cartSub').textContent=fmt(tt.all);
     var dl=document.getElementById('drLines');
-    dl.innerHTML=cart.length?cart.map(function(id){var x=byId(id);return '<div class="dl">'+thumb(x)+'<div><b>'+esc(txt(x.name))+'</b><small>'+esc(x.owner)+(x.area?' · '+esc(x.area):'')+'</small><small>'+kr(x.dep)+' '+t.dep+'</small></div><div class="r">'+kr(x.price)+'<button type="button" class="linkbtn" data-rm="'+x.id+'">'+t.remove+'</button></div></div>'}).join(''):'<p class="empty">'+t.empty+'</p>';
+    dl.innerHTML=cart.length?cart.map(function(id){var x=byId(id);return '<div class="dl">'+thumb(x)+'<div><b>'+esc(txt(x.name))+'</b><small>'+esc(x.owner)+(x.area?' · '+esc(x.area):'')+'</small><small>'+kr(x.dep,x.cur)+' '+t.dep+'</small></div><div class="r">'+kr(x.price,x.cur)+'<button type="button" class="linkbtn" data-rm="'+x.id+'">'+t.remove+'</button></div></div>'}).join(''):'<p class="empty">'+t.empty+'</p>';
     document.getElementById('drFoot').hidden=!cart.length;
     var dt=totals();dt.all-=dt.i;dt.i=0;
-    document.getElementById('tRent').textContent=kr(dt.r);document.getElementById('tFee').textContent=kr(dt.f);document.getElementById('tDep').textContent=kr(dt.d);document.getElementById('tAll').textContent=kr(dt.all);
-    document.getElementById('payBtn').textContent=t.pay+' '+kr(tt.all);
+    document.getElementById('tRent').textContent=fmt(dt.r);document.getElementById('tFee').textContent=fmt(dt.f);document.getElementById('tDep').textContent=fmt(dt.d);document.getElementById('tAll').textContent=fmt(dt.all);
+    document.getElementById('payBtn').textContent=t.pay+' '+fmt(tt.all);
     document.querySelectorAll('.x').forEach(function(b){b.setAttribute('aria-label',t.close)});
     document.getElementById('coSum').innerHTML=sumLines(tt);
     var ownCat=document.getElementById('oCat');if(ownCat){var v=ownCat.value;ownCat.innerHTML=CATS.map(function(c){return '<option value="'+c.id+'">'+esc(catName(c.id))+'</option>'}).join('');if(v)ownCat.value=v}
     if(step===1)renderFul();if(step===2)renderAp();if(step===3)renderIns();if(step===4&&last)renderDone();
   }
-  window.cgRender=render;
+  window.cgRender=render;RGC.on(function(){render()});
   // fulfilment
   function offered(){var s={col:1,del:1,agr:1};cart.forEach(function(id){var x=byId(id);['col','del','agr'].forEach(function(f){if(x.ful.indexOf(f)<0)delete s[f]})});return s}
   function renderFul(){var s=offered();if(ful&&!s[ful])ful='';
@@ -1235,7 +1261,7 @@ no:{
       (I.confirmed&&I.provider?'<p class="fineprint">'+tn('n_i5')+' '+esc(I.provider)+'</p>':'<p class="warn">'+tn('n_i4')+'</p>')+
       '<p class="fineprint">'+tn('n_i7').replace('{n}',el).replace('{m}',cart.length)+'</p>'+
       '<div class="pay"><input type="radio" name="ins" id="in-none" value=""'+(!insSel?' checked':'')+'><label for="in-none"><b>'+tn('n_i2')+'</b></label>'+
-      opts.map(function(o){return '<input type="radio" name="ins" id="in-'+esc(o.id)+'" value="'+esc(o.id)+'"'+(insSel===o.id?' checked':'')+'><label for="in-'+esc(o.id)+'"><b>'+esc(txt(o.name))+' · '+kr(o.price)+' '+tn('n_i3')+'</b><span>'+esc(txt(o.cover))+'</span></label>'}).join('')+'</div>'+
+      opts.map(function(o){return '<input type="radio" name="ins" id="in-'+esc(o.id)+'" value="'+esc(o.id)+'"'+(insSel===o.id?' checked':'')+'><label for="in-'+esc(o.id)+'"><b>'+esc(txt(o.name))+' · '+kr(o.price)+' '+tn('n_i3')+'</b><span>'+esc(RGC.text(txt(o.cover)))+'</span></label>'}).join('')+'</div>'+
       '<details class="terms"'+(insSel?' open':'')+'><summary>'+tn('n_i6')+'</summary><ul><li>'+tn('n_i8')+'</li><li>'+tn('n_i9')+'</li><li>'+tn('n_i10')+'</li><li>'+tn('n_i11')+'</li></ul></details>'+
       (insSel?'<label class="chk"><input type="checkbox" id="insOk"'+(was?' checked':'')+'> '+tn('n_i12')+'</label>':'')+'</fieldset>';
   }
@@ -1294,7 +1320,7 @@ no:{
     if(!nm||!(pr>0)||!(dp>=0)||document.getElementById('oDep').value===''){er.textContent=tn('n_o16');er.hidden=false;return}
     if(!fl.length){er.textContent=tn('n_o14');er.hidden=false;return}
     var c=CATS.filter(function(x){return x.id===cat})[0]||CATS[0];
-    var x={id:'m'+Date.now(),mine:true,cat:cat,price:Math.round(pr),dep:Math.round(dp),owner:'@you',area:'',ful:fl,ins:document.getElementById('oIns').checked,name:nm,m:{en:'',no:''}};
+    var x={id:'m'+Date.now(),mine:true,cur:RGC.get(),cat:cat,price:Math.round(pr),dep:Math.round(dp),owner:'@you',area:'',ful:fl,ins:document.getElementById('oIns').checked,name:nm,m:{en:'',no:''}};
     if(c.ic)x.icon=c.ic;else{x.shape='s-wand';x.mat='m-sil'}
     mine.push(x);store('rg-mine',JSON.stringify(mine));of.reset();filter='all';render();okm.hidden=false;
   });
@@ -1337,7 +1363,7 @@ A.slA={en:{'aria-label':"Rent Gear in five photos: arriving with a light bag, fi
   function setLang(l,save){
     window.cgLang=(S[l]?l:'en');
     if(!S[l])l='en';lang=l;
-    document.querySelectorAll('[data-i]').forEach(function(el){var v=T[l][el.getAttribute('data-i')];if(v!=null)el.textContent=v});
+    document.querySelectorAll('[data-i]').forEach(function(el){var v=T[l][el.getAttribute('data-i')];if(v!=null)el.textContent=RGC.text(v)});
     document.querySelectorAll('[data-ia]').forEach(function(el){var m=A[el.getAttribute('data-ia')][l];for(var k in m){if(m[k]==null)el.removeAttribute(k);else el.setAttribute(k,m[k])}});
     document.documentElement.lang=S[l].html;
     pressLangs(l);
@@ -1390,17 +1416,13 @@ A.slA={en:{'aria-label':"Rent Gear in five photos: arriving with a light bag, fi
   setInterval(function(){mins++;document.getElementById('ago').textContent=mins+S[lang].ago},60000);
 
   var p=document.getElementById('price'),c=document.getElementById('count'),nf=new Intl.NumberFormat('nb-NO');
-  /* Earnings calculator. max is NOK 10,000 in each currency, rounded. rate = units per euro, ECB 29 Dec 2026. */
-  var CUR={NOK:{rate:10.6435,min:100,max:10000,step:50},SEK:{rate:11.238,min:100,max:10550,step:50},DKK:{rate:7.4758,min:100,max:7000,step:50},EUR:{rate:1,min:10,max:940,step:10}},cur='NOK';
-  function money(n){return (cur==='EUR'?'€ ':'kr ')+nf.format(n)}
-  function calc(){document.getElementById('priceOut').textContent=money(p.value);document.getElementById('countOut').textContent=c.value;document.getElementById('earn').textContent=money(p.value*c.value);p.setAttribute('aria-valuetext',nf.format(p.value)+' '+cur)}
-  function setCur(k){var o=CUR[cur],n=CUR[k],v=+p.value,x=v>=o.max?n.max:v/o.rate*n.rate;
-    cur=k;p.min=n.min;p.max=n.max;p.step=n.step;p.value=Math.min(n.max,Math.max(n.min,Math.round(x/n.step)*n.step));
-    document.querySelectorAll('#cur button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cur')===k)});calc()}
-  function langCur(l){if(!CUR[store('rg-cur')])setCur({da:'DKK',sv:'SEK'}[l]||'NOK')}
-  document.querySelectorAll('#cur button').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-cur');store('rg-cur',k);setCur(k)}});
-  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){langCur(b.getAttribute('data-lang'))})});
-  p.oninput=c.oninput=calc;calc();if(CUR[store('rg-cur')])setCur(store('rg-cur'));else langCur(start);
+  /* Earnings calculator: up to NOK 10,000 per rental, or the same in the visitor's currency */
+  function calc(){document.getElementById('priceOut').textContent=RGC.fmt(p.value);document.getElementById('countOut').textContent=c.value;document.getElementById('earn').textContent=RGC.fmt(p.value*c.value);p.setAttribute('aria-valuetext',nf.format(p.value)+' '+RGC.get())}
+  var eur=150/RGC.C.NOK.rate,top=false; /* chosen price in euro, so switching back and forth never drifts */
+  function calcCur(){var n=RGC.C[RGC.get()];p.min=n.min;p.max=n.max;p.step=n.step;
+    p.value=top?n.max:Math.min(n.max,Math.max(n.min,Math.round(eur*n.rate/n.step)*n.step));calc()}
+  p.oninput=function(){var n=RGC.C[RGC.get()];eur=p.value/n.rate;top=+p.value>=n.max;calc()};c.oninput=calc;calcCur();
+  RGC.on(function(){calcCur();document.querySelectorAll('[data-i]').forEach(function(el){var v=T[lang][el.getAttribute('data-i')];if(v!=null&&/kr \d|\(kr\)/.test(v))el.textContent=RGC.text(v)})});
 
   document.getElementById('join').addEventListener('submit',function(e){
     e.preventDefault();var role=this.querySelector('input[name=role]:checked').value,em=document.getElementById('email').value,jm=document.getElementById('joinedMsg');
