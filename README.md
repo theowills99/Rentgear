@@ -1,6 +1,6 @@
 # Rent Gear
 
-Pre-launch website for Rent Gear, a private peer-to-peer rental marketplace for adult gear, launching across Scandinavia.
+Pre-launch website for Rent Gear, a private peer-to-peer rental marketplace for adult gear, launching in Scandinavia first, then worldwide.
 
 - `index.html`: the full site in English and Norwegian, with Danish and Swedish through Google Translate. It includes a booking cart, a checkout preview (collection or delivery, a separate price breakdown, locked contact details and optional insurance), contact and newsletter forms, and an admin preview.
 - `images/slides/`: the five hero slideshow photos (iStock).
