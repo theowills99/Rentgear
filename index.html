@@ -356,6 +356,31 @@ footer{padding-block:56px 36px;border-top:1px solid var(--line)}
 .chip:hover{border-color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.thumb img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .phn{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--mono);font-size:.66rem;padding:3px 6px}
+.pcode{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.card .row2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card.paused .thumb{opacity:.35}
+.pz{display:inline-block;justify-self:start;width:fit-content;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);padding:3px 6px}
+.agreed{font-size:.8rem;color:var(--muted);margin:0}
+.agreed s{margin-right:6px}
+.cbtns{display:grid;gap:6px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:inherit}
+.ph-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media (max-width:560px){.ph-grid{grid-template-columns:repeat(3,1fr)}}
+.ph-grid:empty{display:none}
+.ph-grid button{position:relative;aspect-ratio:1;padding:0;border:1px solid var(--line);background:#121112;cursor:pointer;overflow:hidden}
+.ph-grid button img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-grid button.cov{outline:2px solid var(--red);outline-offset:-2px}
+.ph-grid button span{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-size:.6rem;font-family:var(--mono);padding:2px 5px;text-transform:uppercase}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media (max-width:560px){.codes{grid-template-columns:1fr}}
+.code-box{border:1px solid var(--line);padding:14px;display:grid;gap:6px;align-content:start}
+.code-box small{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.code-box b{font-family:var(--mono);font-size:2rem;letter-spacing:.25em;line-height:1.1}
+.code-box span{color:var(--muted);font-size:.84rem}
+.offres{display:grid;gap:8px}
+.offres .row{display:flex;gap:8px;flex-wrap:wrap}
 .gwrap.collapsed{overflow:hidden;max-height:var(--gh,1200px);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 150px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 150px),transparent)}
 .more-row{display:flex;justify-content:center;margin-top:18px}
 .more-row[hidden]{display:none}
@@ -626,6 +651,14 @@ header .logo{white-space:nowrap}
             <div class="form"><label class="fl" for="oPrice"><span data-i="n_o5">Price per rental (kr)</span></label><input id="oPrice" class="inp" type="number" min="1" inputmode="numeric"></div>
             <div class="form"><label class="fl" for="oDep"><span data-i="n_o6">Deposit (kr)</span></label><input id="oDep" class="inp" type="number" min="0" inputmode="numeric"></div>
           </div>
+          <div class="form"><label class="fl" for="oPh"><span data-i="n_ph">Photos (up to 6)</span></label>
+            <input id="oPh" class="inp" type="file" accept="image/*" multiple>
+            <div class="ph-grid" id="oPhGrid"></div>
+            <p class="fineprint" id="oPhNote" hidden><span data-i="n_ph2">Tap a photo to make it the cover.</span></p>
+          </div>
+          <label class="chk"><input type="checkbox" id="oAv" checked> <span data-i="n_avs">Available to rent now</span></label>
+          <label class="chk"><input type="checkbox" id="oOf"> <span data-i="n_of">Accept offers from renters</span></label>
+          <div class="form" id="oMinBox" hidden><label class="fl" for="oMin"><span data-i="n_om">Lowest price you'll accept (optional)</span></label><input id="oMin" class="inp" type="number" min="1" inputmode="numeric"></div>
           <fieldset class="bare"><legend><span data-i="n_o7">How can renters get it?</span></legend>
             <div class="boxes">
               <label class="chk"><input type="checkbox" name="oful" value="col" checked> <span data-i="n_o8">Local collection</span></label>
@@ -1009,6 +1042,17 @@ header .logo{white-space:nowrap}
 <div class="trf notranslate" translate="no" id="trf"><div class="trf-menu" id="trfMenu" hidden><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="no" lang="nb">Norsk</button><button type="button" data-lang="da" lang="da">Dansk</button><button type="button" data-lang="sv" lang="sv">Svenska</button></div><button type="button" class="trf-btn" id="trfBtn" aria-expanded="false" aria-controls="trfMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h10M8 3v2M11 5c-1 4-4 7-8 9M5 8c1 3 4 5 7 6M12 21l4.5-10L21 21M13.6 17.5h5.8"/></svg><span id="trfTxt">Translate</span></button></div>
 <p class="gtmsg" id="gtMsg" hidden role="status"></p>
 
+<div class="dlg" id="offerDlg" hidden role="dialog" aria-modal="true" aria-labelledby="offTitle">
+  <div class="dlg-card">
+    <div class="co-top"><h3 id="offTitle"><span data-i="n_mo">Make an offer</span></h3><button type="button" class="x" id="offClose" aria-label="Close">×</button></div>
+    <p class="fineprint" id="offItem"></p>
+    <div class="field"><input id="offAmt" type="number" min="1" inputmode="numeric" aria-label="Your offer"><button class="btn red" type="button" id="offSend"><span data-i="n_os">Send offer</span></button></div>
+    <p class="err" id="offErr" hidden></p>
+    <div id="offRes" class="offres" aria-live="polite"></div>
+    <p class="fineprint"><span data-i="n_oe">Offers expire after 24 hours. The owner can accept, decline or counter once.</span></p>
+    <p class="fineprint"><span data-i="n_oprev">Preview: the owner's reply is simulated.</span></p>
+  </div>
+</div>
 <div class="dlg" id="prefs" hidden role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
   <div class="dlg-card">
     <div class="co-top"><h3 id="prefsTitle" style="font-size:1.7rem"><span data-i="n_q1">Email preferences</span></h3><button type="button" class="x" id="prefsClose" aria-label="Close">×</button></div>
@@ -1101,7 +1145,7 @@ en:{
 "t158":"Yes, if you both agree. When you book, you choose local collection, delivery to your home address, or another arrangement agreed with the owner. Your address and phone number stay hidden until the deposit and service fee are paid.",
 "t162":"Any verified adult, 18 or older. Rent Gear welcomes the whole queer community, and straight adults too, whatever your identity, orientation or experience.",
 "n_c_socks":"Socks and footwear","n_c_boots":"Boots and sneakers","n_c_leather":"Chaps and leatherwear","n_c_rubber":"Rubberwear","n_c_uniform":"Uniforms","n_c_sport":"Sportswear","n_c_other":"Other fetish gear","n_c_toys":"Toys",
-"n_g1":"Collection","n_g2":"Delivery","n_g3":"By agreement","n_g5":"Insurance option","n_g6":"Insurance requested · Pending review","n_g7":"Your listing","n_sa":"Show all","n_sl":"Show fewer",
+"n_pc":"Product code","n_pa":"Paused","n_pause":"Pause","n_unpause":"Make available","n_avs":"Available to rent now","n_ph":"Photos (up to 6)","n_ph2":"Tap a photo to make it the cover.","n_cov":"Cover","n_ph3":"Up to 6 photos.","n_of":"Accept offers from renters","n_om":"Lowest price you'll accept (optional)","n_mo":"Make an offer","n_os":"Send offer","n_oa":"Offer accepted. The new price is on the listing.","n_oc":"The owner countered with {p}.","n_oacc":"Accept {p}","n_odec":"Decline","n_od":"Offer declined. You can still book at the listed price.","n_oe":"Offers expire after 24 hours. The owner can accept, decline or counter once.","n_oi":"Enter an amount.","n_ag":"Agreed price","n_oprev":"Preview: the owner's reply is simulated.","n_ol":"Listed at {p}","n_pk":"Your pickup code","n_pks":"Give it to the owner when you get the item.","n_rt":"Return code","n_rts":"The owner gives you this when the item is back. It releases your deposit.","n_cl":"Each code works once and locks after 5 wrong tries.","n_cp":"Both shown here for the preview. In the app, each person sees only their own.","n_g1":"Collection","n_g2":"Delivery","n_g3":"By agreement","n_g5":"Insurance option","n_g6":"Insurance requested · Pending review","n_g7":"Your listing","n_sa":"Show all","n_sl":"Show fewer",
 "n_o1":"List your gear · Preview","n_o2":"Add a listing","n_o3":"Item name","n_o4":"Category","n_o5":"Price per rental (kr)","n_o6":"Deposit (kr)","n_o7":"How can renters get it?","n_o8":"Local collection","n_o9":"Delivery to the renter's home","n_o10":"Delivery by mutual agreement","n_o11":"Request insurance for this item","n_o12":"We'll check whether cover is available before it's offered to renters. Your item isn't insured until then.","n_o13":"Add to the preview","n_o14":"Pick at least one way to hand it over.","n_o15":"Added. Your listing is now in the grid above.","n_o16":"Fill in a name, a price and a deposit.",
 "n_f1":"Local collection","n_f1s":"Meet the owner in a public place near you.","n_f2":"Delivery to my home address","n_f2s":"The owner delivers to you. Your address stays hidden until payment.","n_f3":"Delivery by mutual agreement","n_f3s":"Agree another arrangement with the owner in chat.","n_f4":"Not offered by every owner in this booking.",
 "n_f5":"Street address","n_f6":"Postcode and city","n_f7":"Only shared with the owner after your deposit and service fee are paid.","n_f8":"You'll agree the details in chat. The booking is only confirmed once the owner accepts.","n_f9":"I agree to this method.","n_f10":"The owner already agreed to it by offering it on the listing.","n_f11":"The owner must also accept in chat before the booking is confirmed.",
@@ -1143,7 +1187,7 @@ no:{
 "t158":"Ja, hvis dere begge er enige. Når du bestiller, velger du henting lokalt, levering til hjemmeadressen din eller en annen løsning dere avtaler. Adressen og telefonnummeret ditt holdes skjult til depositum og servicegebyr er betalt.",
 "t162":"Alle verifiserte voksne over 18 år. Rent Gear ønsker hele det skeive miljøet velkommen, og heterofile voksne også, uansett identitet, legning eller erfaring.",
 "n_c_socks":"Sokker og fottøy","n_c_boots":"Støvler og joggesko","n_c_leather":"Chaps og lær","n_c_rubber":"Gummi","n_c_uniform":"Uniformer","n_c_sport":"Sportsklær","n_c_other":"Annet fetisjutstyr","n_c_toys":"Leketøy",
-"n_g1":"Henting","n_g2":"Levering","n_g3":"Etter avtale","n_g5":"Forsikring mulig","n_g6":"Forsikring forespurt · Under vurdering","n_g7":"Din annonse","n_sa":"Vis alle","n_sl":"Vis færre",
+"n_pc":"Produktkode","n_pa":"Pauset","n_pause":"Pause","n_unpause":"Gjør ledig","n_avs":"Ledig for utleie nå","n_ph":"Bilder (opptil 6)","n_ph2":"Trykk på et bilde for å gjøre det til forsidebilde.","n_cov":"Forside","n_ph3":"Opptil 6 bilder.","n_of":"Godta bud fra leietakere","n_om":"Laveste pris du godtar (valgfritt)","n_mo":"Gi et bud","n_os":"Send bud","n_oa":"Budet er godtatt. Den nye prisen står på annonsen.","n_oc":"Utleieren svarte med {p}.","n_oacc":"Godta {p}","n_odec":"Avslå","n_od":"Budet er avslått. Du kan fortsatt bestille til listeprisen.","n_oe":"Bud utløper etter 24 timer. Utleieren kan godta, avslå eller svare én gang.","n_oi":"Skriv inn et beløp.","n_ag":"Avtalt pris","n_oprev":"Forhåndsvisning: utleierens svar er simulert.","n_ol":"Listepris {p}","n_pk":"Din hentekode","n_pks":"Gi den til utleieren når du får utstyret.","n_rt":"Returkode","n_rts":"Utleieren gir deg denne når utstyret er tilbake. Den frigir depositumet.","n_cl":"Hver kode virker én gang og låses etter 5 feil forsøk.","n_cp":"Begge vises her i forhåndsvisningen. I appen ser hver person bare sin egen.","n_g1":"Henting","n_g2":"Levering","n_g3":"Etter avtale","n_g5":"Forsikring mulig","n_g6":"Forsikring forespurt · Under vurdering","n_g7":"Din annonse","n_sa":"Vis alle","n_sl":"Vis færre",
 "n_o1":"Lei ut utstyret ditt · Forhåndsvisning","n_o2":"Legg til en annonse","n_o3":"Navn på utstyret","n_o4":"Kategori","n_o5":"Pris per utleie (kr)","n_o6":"Depositum (kr)","n_o7":"Hvordan kan leietakere få det?","n_o8":"Henting lokalt","n_o9":"Levering hjem til leietakeren","n_o10":"Levering etter avtale","n_o11":"Be om forsikring for dette utstyret","n_o12":"Vi sjekker om forsikring er tilgjengelig før den tilbys leietakere. Utstyret ditt er ikke forsikret før det.","n_o13":"Legg til i forhåndsvisningen","n_o14":"Velg minst én måte å overlevere på.","n_o15":"Lagt til. Annonsen din ligger nå i oversikten over.","n_o16":"Fyll inn navn, pris og depositum.",
 "n_f1":"Henting lokalt","n_f1s":"Møt utleieren på et offentlig sted i nærheten.","n_f2":"Levering til hjemmeadressen min","n_f2s":"Utleieren leverer til deg. Adressen din holdes skjult til betalingen er gjort.","n_f3":"Levering etter avtale","n_f3s":"Avtal en annen løsning med utleieren i chatten.","n_f4":"Ikke alle utleierne i denne bestillingen tilbyr dette.",
 "n_f5":"Gateadresse","n_f6":"Postnummer og sted","n_f7":"Deles bare med utleieren etter at depositum og servicegebyr er betalt.","n_f8":"Dere avtaler detaljene i chatten. Bestillingen bekreftes først når utleieren godtar.","n_f9":"Jeg godtar denne løsningen.","n_f10":"Utleieren har allerede godtatt den ved å tilby den i annonsen.","n_f11":"Utleieren må også godta i chatten før bestillingen bekreftes.",
@@ -1179,13 +1223,13 @@ no:{
   var CATS=[{id:'socks',ic:'sock'},{id:'boots',ic:'boot'},{id:'leather',ic:'chaps'},{id:'rubber',ic:'suit'},{id:'uniform',ic:'shirt'},{id:'sport',ic:'jersey'},{id:'other',ic:'harness'},{id:'toys',sec:true}];
   var BASE=[
     {id:"g1",cat:"socks",icon:"sock",price:60,dep:200,owner:"@nordlys_88",area:"Bergen",ful:["col","del","agr"],ins:false,name:{en:"Rugby socks, red and black hoops",no:"Rugbysokker med røde og svarte striper"},m:{en:"Size EU 42–46 · Washed at 60 °C",no:"Str. EU 42–46 · Vasket på 60 °C"}},
-    {id:"g2",cat:"boots",icon:"boot",price:180,dep:800,owner:"@fjordfox",area:"London",ful:["col","agr"],ins:true,name:{en:"Black leather army boots",no:"Svarte militærstøvler i lær"},m:{en:"Size EU 43 · New insoles each rental",no:"Str. EU 43 · Nye innleggssåler hver utleie"}},
+    {id:"g2",offers:true,cat:"boots",icon:"boot",price:180,dep:800,owner:"@fjordfox",area:"London",ful:["col","agr"],ins:true,name:{en:"Black leather army boots",no:"Svarte militærstøvler i lær"},m:{en:"Size EU 43 · New insoles each rental",no:"Str. EU 43 · Nye innleggssåler hver utleie"}},
     {id:"g3",cat:"boots",icon:"sneaker",price:120,dep:600,owner:"@trikk_42",area:"Berlin",ful:["col","del"],ins:false,name:{en:"High-top sneakers, white and red",no:"Høye joggesko, hvite og røde"},m:{en:"Size EU 44",no:"Str. EU 44"}},
-    {id:"g4",cat:"leather",icon:"chaps",price:250,dep:1500,owner:"@havnelys",area:"Stockholm",ful:["col","agr"],ins:true,name:{en:"Leather chaps with zip legs",no:"Lærchaps med glidelås"},m:{en:"Size M · Conditioned after every rental",no:"Str. M · Pleiet etter hver utleie"}},
-    {id:"g5",cat:"rubber",icon:"suit",price:300,dep:2000,owner:"@skog.nord",area:"Amsterdam",ful:["col","del","agr"],ins:true,name:{en:"Black rubber catsuit",no:"Svart gummidrakt"},m:{en:"Size L · 0.4 mm rubber",no:"Str. L · 0,4 mm gummi"}},
+    {id:"g4",offers:true,cat:"leather",icon:"chaps",price:250,dep:1500,owner:"@havnelys",area:"Stockholm",ful:["col","agr"],ins:true,name:{en:"Leather chaps with zip legs",no:"Lærchaps med glidelås"},m:{en:"Size M · Conditioned after every rental",no:"Str. M · Pleiet etter hver utleie"}},
+    {id:"g5",offers:true,cat:"rubber",icon:"suit",price:300,dep:2000,owner:"@skog.nord",area:"Amsterdam",ful:["col","del","agr"],ins:true,name:{en:"Black rubber catsuit",no:"Svart gummidrakt"},m:{en:"Size L · 0.4 mm rubber",no:"Str. L · 0,4 mm gummi"}},
     {id:"g6",cat:"uniform",icon:"shirt",price:220,dep:1200,owner:"@vinternatt",area:"New York",ful:["col","del"],ins:false,name:{en:"Military-style uniform, shirt and trousers",no:"Militæruniform, skjorte og bukse"},m:{en:"Size M · Dry-cleaned",no:"Str. M · Rensket"}},
     {id:"g7",cat:"sport",icon:"jersey",price:90,dep:400,owner:"@nordlys_88",area:"Bergen",ful:["col","del","agr"],ins:false,name:{en:"Football kit with shorts and socks",no:"Fotballdrakt med shorts og sokker"},m:{en:"Size L · Washed at 60 °C",no:"Str. L · Vasket på 60 °C"}},
-    {id:"g8",cat:"other",icon:"harness",price:150,dep:700,owner:"@fjordfox",area:"London",ful:["col","agr"],ins:true,name:{en:"Adjustable leather chest harness",no:"Justerbar brystsele i lær"},m:{en:"One size · Wiped and disinfected",no:"Én størrelse · Tørket av og desinfisert"}},
+    {id:"g8",offers:true,cat:"other",icon:"harness",price:150,dep:700,owner:"@fjordfox",area:"London",ful:["col","agr"],ins:true,name:{en:"Adjustable leather chest harness",no:"Justerbar brystsele i lær"},m:{en:"One size · Wiped and disinfected",no:"Én størrelse · Tørket av og desinfisert"}},
     {id:"l2",cat:"toys",shape:"s-plug",mat:"m-sil",price:120,dep:400,owner:"@fjordfox",area:"London",ful:["col"],ins:false,name:{en:"Silicone plug set, three sizes",no:"Silikonplugger, tre størrelser"},m:{en:"Medical-grade silicone",no:"Silikon av medisinsk kvalitet"}},
     {id:"l3",cat:"toys",shape:"s-wand",mat:"m-glass",price:90,dep:350,owner:"@trikk_42",area:"Berlin",ful:["col","del"],ins:false,name:{en:"Curved glass wand",no:"Buet glasstav"},m:{en:"Borosilicate glass",no:"Borosilikatglass"}}
   ];
@@ -1205,12 +1249,17 @@ no:{
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function txt(o){return typeof o==='string'?o:(o[lg()]||o.en)}
   function catName(id){return tn('n_c_'+id)}
-  function thumb(x,ex){var inner=x.icon?'<svg class="gi" viewBox="0 0 64 64" aria-hidden="true">'+ICON[x.icon]+'</svg>':'<div class="shape '+x.shape+' '+x.mat+'"></div>';return '<div class="thumb">'+(ex?'<span class="ex">'+esc(ex)+'</span>':'')+inner+'</div>'}
+  var offers=jget('rg-offers',{});(function(){var n=Date.now(),ch=0;for(var k in offers)if(!offers[k]||n-offers[k].t>864e5){delete offers[k];ch=1}if(ch)try{localStorage.setItem('rg-offers',JSON.stringify(offers))}catch(e){}})();
+  function pcode(x){if(x.code)return x.code;var h=2166136261;for(var i=0;i<x.id.length;i++){h^=x.id.charCodeAt(i);h=Math.imul(h,16777619)>>>0}h=Math.imul(h^(h>>>13),2654435761)>>>0;return 'RG '+String(h%10000).padStart(4,'0')}
+  function newCode(){var used={};all().forEach(function(y){used[pcode(y)]=1});var c;do{c='RG '+String(Math.floor(Math.random()*10000)).padStart(4,'0')}while(used[c]);return c}
+  function pin(not){var c;do{c=String(Math.floor(Math.random()*10000)).padStart(4,'0')}while(c===not||/^(\d)\1{3}$/.test(c));return c}
+  function priceOf(x){var o=offers[x.id];return o&&o.p?o.p:x.price}
+  function thumb(x,ex){if(x.photos&&x.photos.length)return '<div class="thumb">'+(ex?'<span class="ex">'+esc(ex)+'</span>':'')+'<img class="ph" src="'+x.photos[0]+'" alt="">'+(x.photos.length>1?'<span class="phn">1/'+x.photos.length+'</span>':'')+'</div>';var inner=x.icon?'<svg class="gi" viewBox="0 0 64 64" aria-hidden="true">'+ICON[x.icon]+'</svg>':'<div class="shape '+x.shape+' '+x.mat+'"></div>';return '<div class="thumb">'+(ex?'<span class="ex">'+esc(ex)+'</span>':'')+inner+'</div>'}
   function getIns(){var d={provider:'',confirmed:false,options:[{id:'basic',name:{en:'Basic cover',no:'Grunndekning'},price:29,cover:{en:'Accidental damage during the rental, up to kr 2 000 per item.',no:'Skade ved uhell i leieperioden, opptil kr 2 000 per utstyr.'}},{id:'full',name:{en:'Full cover',no:'Full dekning'},price:59,cover:{en:'Accidental damage, loss and theft during the rental, up to kr 5 000 per item.',no:'Skade ved uhell, tap og tyveri i leieperioden, opptil kr 5 000 per utstyr.'}}]};var v=jget('rg-ins',null);return v&&v.options?v:d}
   window.RG={getIns:getIns,cats:CATS,catName:catName};
   function eligible(){return cart.filter(function(id){var x=byId(id);return x&&x.ins&&!x.mine})}
   function insCost(){if(!insSel)return 0;var o=getIns().options.filter(function(o){return o.id===insSel})[0];return o?conv(o.price)*eligible().length:0}
-  function totals(){var r=0,d=0;cart.forEach(function(id){var x=byId(id);r+=conv(x.price,x.cur);d+=conv(x.dep,x.cur)});var f=conv(FEE)*cart.length,i=insCost();return{r:r,f:f,d:d,i:i,all:r+f+d+i}}
+  function totals(){var r=0,d=0;cart.forEach(function(id){var x=byId(id);r+=conv(priceOf(x),x.cur);d+=conv(x.dep,x.cur)});var f=conv(FEE)*cart.length,i=insCost();return{r:r,f:f,d:d,i:i,all:r+f+d+i}}
   function sumLines(tt,paid){return '<div><span>'+tn('x12')+'</span><span>'+fmt(tt.r)+'</span></div><div><span>'+tn('x14')+'<small>'+tn('x15')+'</small></span><span>'+fmt(tt.d)+'</span></div><div><span>'+tn('x13')+'</span><span>'+fmt(tt.f)+'</span></div>'+(tt.i?'<div><span>'+tn('n_p1')+'</span><span>'+fmt(tt.i)+'</span></div>':'')+'<div class="tot"><span>'+(paid?tn('n_d5'):tn('x16'))+'</span><span>'+fmt(tt.all)+'</span></div>'}
   function renderChips(){var h='<button type="button" class="chip" data-cat="all" aria-pressed="'+(filter==='all')+'">'+tn('x4')+'</button>'+CATS.map(function(c){return '<button type="button" class="chip'+(c.sec?' sec':'')+'" data-cat="'+c.id+'" aria-pressed="'+(filter===c.id)+'">'+catName(c.id)+'</button>'}).join('');var ch=document.getElementById('chips');ch.innerHTML=h;chipFade()}
   function chipFade(){var ch=document.getElementById('chips');var over=ch.scrollWidth>ch.clientWidth+2;ch.classList.toggle('fade-r',over&&ch.scrollLeft+ch.clientWidth<ch.scrollWidth-4);ch.classList.toggle('fade-l',over&&ch.scrollLeft>4)}
@@ -1222,7 +1271,7 @@ no:{
     var l=lg(),t=D[l],g=document.getElementById('grid');
     renderChips();
     g.innerHTML=all().filter(function(x){return filter==='all'||x.cat===filter}).map(function(x){var inC=cart.indexOf(x.id)>-1;
-      return '<article class="card">'+thumb(x,x.mine?tn('n_g7'):t.ex)+'<div class="body"><p class="eyebrow">'+esc(catName(x.cat))+'</p><h3>'+esc(txt(x.name))+'</h3><p class="meta">'+esc(txt(x.m))+'</p><p class="meta">'+esc(x.owner)+(x.area?' · '+esc(x.area):'')+'</p>'+(x.mine?'':'<span class="vb"><i></i>'+t.ver+'</span>')+'<div class="tags">'+x.ful.map(function(f){return '<span class="tag2">'+tn(FL[f])+'</span>'}).join('')+(x.ins?'<span class="tag2 ins">'+tn(x.mine?'n_g6':'n_g5')+'</span>':'')+'</div><div class="prc"><b>'+kr(x.price,x.cur)+' <span>'+t.per+'</span></b><span>'+kr(x.dep,x.cur)+' '+t.dep+'</span></div><button type="button" class="btn '+(inC?'in':'red')+'" data-add="'+x.id+'">'+(inC?t.added:t.add)+'</button></div></article>'}).join('');
+      var pz=!!x.paused;return '<article class="card'+(pz?' paused':'')+'">'+thumb(x,x.mine?tn('n_g7'):t.ex)+'<div class="body"><div class="row2"><p class="eyebrow">'+esc(catName(x.cat))+'</p><span class="pcode" title="'+tn('n_pc')+'">'+pcode(x)+'</span></div>'+(pz?'<span class="pz">'+tn('n_pa')+'</span>':'')+'<h3>'+esc(txt(x.name))+'</h3><p class="meta">'+esc(txt(x.m))+'</p><p class="meta">'+esc(x.owner)+(x.area?' · '+esc(x.area):'')+'</p>'+(x.mine?'':'<span class="vb"><i></i>'+t.ver+'</span>')+'<div class="tags">'+x.ful.map(function(f){return '<span class="tag2">'+tn(FL[f])+'</span>'}).join('')+(x.ins?'<span class="tag2 ins">'+tn(x.mine?'n_g6':'n_g5')+'</span>':'')+'</div><div class="prc"><b>'+kr(priceOf(x),x.cur)+' <span>'+t.per+'</span></b><span>'+kr(x.dep,x.cur)+' '+t.dep+'</span></div>'+(offers[x.id]?'<p class="agreed"><s>'+kr(x.price,x.cur)+'</s>'+tn('n_ag')+'</p>':'')+'<div class="cbtns">'+(pz&&!inC?'<button type="button" class="btn" disabled>'+tn('n_pa')+'</button>':'<button type="button" class="btn '+(inC?'in':'red')+'" data-add="'+x.id+'">'+(inC?t.added:t.add)+'</button>')+(x.offers&&!x.mine&&!pz&&!offers[x.id]&&!inC?'<button type="button" class="btn ghost" data-offer="'+x.id+'">'+tn('n_mo')+'</button>':'')+(x.mine?'<button type="button" class="btn ghost" data-pause="'+x.id+'">'+(pz?tn('n_unpause'):tn('n_pause'))+'</button>':'')+'</div></div></article>'}).join('');
     (function(){var n=g.children.length,lim=matchMedia('(max-width:560px)').matches?3:matchMedia('(max-width:900px)').matches?4:3,big=n>lim,gw=document.getElementById('gwrap');
       gw.classList.toggle('collapsed',big&&!showAll);
       if(big&&!showAll){var c=g.children[lim-1];gw.style.setProperty('--gh',(c.offsetTop-g.offsetTop+c.offsetHeight+150)+'px')}
@@ -1232,7 +1281,7 @@ no:{
     document.getElementById('cartCount').textContent=cart.length;
     document.getElementById('cartSub').textContent=fmt(tt.all);
     var dl=document.getElementById('drLines');
-    dl.innerHTML=cart.length?cart.map(function(id){var x=byId(id);return '<div class="dl">'+thumb(x)+'<div><b>'+esc(txt(x.name))+'</b><small>'+esc(x.owner)+(x.area?' · '+esc(x.area):'')+'</small><small>'+kr(x.dep,x.cur)+' '+t.dep+'</small></div><div class="r">'+kr(x.price,x.cur)+'<button type="button" class="linkbtn" data-rm="'+x.id+'">'+t.remove+'</button></div></div>'}).join(''):'<p class="empty">'+t.empty+'</p>';
+    dl.innerHTML=cart.length?cart.map(function(id){var x=byId(id);return '<div class="dl">'+thumb(x)+'<div><b>'+esc(txt(x.name))+'</b><small>'+esc(x.owner)+(x.area?' · '+esc(x.area):'')+'</small><small>'+kr(x.dep,x.cur)+' '+t.dep+'</small></div><div class="r">'+kr(priceOf(x),x.cur)+'<button type="button" class="linkbtn" data-rm="'+x.id+'">'+t.remove+'</button></div></div>'}).join(''):'<p class="empty">'+t.empty+'</p>';
     document.getElementById('drFoot').hidden=!cart.length;
     var dt=totals();dt.all-=dt.i;dt.i=0;
     document.getElementById('tRent').textContent=fmt(dt.r);document.getElementById('tFee').textContent=fmt(dt.f);document.getElementById('tDep').textContent=fmt(dt.d);document.getElementById('tAll').textContent=fmt(dt.all);
@@ -1276,12 +1325,12 @@ no:{
   function renderDone(){var b=last,isAgr=b.ful==='agr';
     var lockLines='<div><span>'+tn('n_d11')+' '+esc(b.owner)+'</span><span>+47 412 38 905 ('+tn('n_d8')+')</span></div>';
     document.getElementById('doneBox').innerHTML='<div class="lines"><div><span>'+tn('x44')+'</span><span>'+b.ref+'</span></div><div><span>'+tn('n_d10')+'</span><span style="font-family:var(--body)">'+tn({col:'n_f1',del:'n_f2',agr:'n_f3'}[b.ful])+'</span></div><div><span>'+tn('n_d4')+'</span><span style="font-family:var(--body);white-space:normal;text-align:right">'+(isAgr?tn('n_d3'):tn('n_d2'))+'</span></div></div>'+
-      '<div class="lines">'+sumLines(b.tt,true)+'</div>'+
+      '<div class="lines">'+sumLines(b.tt,true)+'</div>'+'<div class="codes"><div class="code-box"><small>'+tn('n_pk')+'</small><b>'+b.pk+'</b><span>'+tn('n_pks')+'</span></div><div class="code-box"><small>'+tn('n_rt')+'</small><b>'+b.rt+'</b><span>'+tn('n_rts')+'</span></div></div><p class="fineprint">'+tn('n_cl')+' '+tn('n_cp')+'</p>'+
       '<div class="lock open"><i aria-hidden="true"></i><b>'+tn('n_d6')+'</b><span>'+tn('n_d7')+(b.ful==='del'?' '+tn('n_d9'):'')+'</span></div><div class="lines">'+lockLines+'</div>'+
       '<p class="eyebrow">'+tn('x45')+'</p><ol class="next"><li>'+tn('x39')+'</li><li>'+(b.ful==='col'?tn('x40'):b.ful==='del'?tn('n_n1'):tn('n_n2'))+'</li><li>'+tn('x41')+'</li></ol>';
   }
   // listing + cart events
-  document.getElementById('grid').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b)return;var id=b.getAttribute('data-add'),i=cart.indexOf(id);
+  document.getElementById('grid').addEventListener('click',function(e){var pb=e.target.closest('[data-pause]');if(pb){var m=byId(pb.getAttribute('data-pause'));m.paused=!m.paused;if(m.paused){var ci=cart.indexOf(m.id);if(ci>-1){cart.splice(ci,1);save()}}store('rg-mine',JSON.stringify(mine));render();return}var ob=e.target.closest('[data-offer]');if(ob){openOffer(ob.getAttribute('data-offer'));return}var b=e.target.closest('[data-add]');if(!b)return;var id=b.getAttribute('data-add'),i=cart.indexOf(id);
     if(i>-1)cart.splice(i,1);else{cart.push(id);bump()}save();render()});
   document.getElementById('drLines').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;cart.splice(cart.indexOf(b.getAttribute('data-rm')),1);save();render()});
   document.getElementById('chips').addEventListener('click',function(e){var c=e.target.closest('[data-cat]');if(!c)return;filter=c.getAttribute('data-cat');showAll=false;render()});
@@ -1314,7 +1363,7 @@ no:{
   document.getElementById('payBtn').onclick=function(){
     if(insSel){var k=document.getElementById('insOk');if(!k||!k.checked){var e=document.getElementById('err4');e.textContent=tn('n_e4');e.hidden=false;return}}
     var first=byId(cart[0]);
-    last={ref:'RG-'+(1000+Math.floor(Math.random()*9000)),tt:totals(),ful:ful,owner:first?first.owner:''};
+    var pk=pin();last={ref:'RG-'+(1000+Math.floor(Math.random()*9000)),tt:totals(),ful:ful,owner:first?first.owner:'',pk:pk,rt:pin(pk)};cart.forEach(function(id){delete offers[id]});store('rg-offers',JSON.stringify(offers));
     cart=[];codes={};insSel='';ful='';save();goto(4);
     document.getElementById('fOk').checked=false;document.getElementById('fStreet').value='';document.getElementById('fCity').value='';d.value='';};
   document.getElementById('coJoin').onclick=function(){closeCo();var f=document.getElementById('join');if(f&&!f.hidden){f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('email').focus({preventScroll:true})},500)}else{document.getElementById('top').scrollIntoView({behavior:'smooth'})}};
@@ -1327,10 +1376,44 @@ no:{
     if(!nm||!(pr>0)||!(dp>=0)||document.getElementById('oDep').value===''){er.textContent=tn('n_o16');er.hidden=false;return}
     if(!fl.length){er.textContent=tn('n_o14');er.hidden=false;return}
     var c=CATS.filter(function(x){return x.id===cat})[0]||CATS[0];
-    var x={id:'m'+Date.now(),mine:true,cur:RGC.get(),cat:cat,price:Math.round(pr),dep:Math.round(dp),owner:'@you',area:'',ful:fl,ins:document.getElementById('oIns').checked,name:nm,m:{en:'',no:''}};
+    var mn=+document.getElementById('oMin').value;var x={id:'m'+Date.now(),mine:true,code:newCode(),cur:RGC.get(),cat:cat,price:Math.round(pr),dep:Math.round(dp),owner:'@you',area:'',ful:fl,ins:document.getElementById('oIns').checked,name:nm,m:{en:'',no:''},photos:phOrder(),paused:!document.getElementById('oAv').checked,offers:document.getElementById('oOf').checked,min:mn>0?Math.round(mn):0};
     if(c.ic)x.icon=c.ic;else{x.shape='s-wand';x.mat='m-sil'}
-    mine.push(x);store('rg-mine',JSON.stringify(mine));of.reset();filter='all';render();okm.hidden=false;
+    mine.push(x);var js=JSON.stringify(mine);store('rg-mine',js);if(store('rg-mine')!==js){x.photos=x.photos.slice(0,1);store('rg-mine',JSON.stringify(mine))}of.reset();phs=[];cov=0;drawPh();document.getElementById('oMinBox').hidden=true;filter='all';render();okm.hidden=false;
   });
+  // owner photos
+  var phs=[],cov=0;
+  function phOrder(){if(!phs.length)return [];var a=phs.slice();var c=a.splice(cov,1);return c.concat(a)}
+  function drawPh(){var g=document.getElementById('oPhGrid');g.innerHTML=phs.filter(Boolean).map(function(u,i){return '<button type="button" data-ph="'+i+'" class="'+(i===cov?'cov':'')+'" aria-label="'+tn('n_cov')+' '+(i+1)+'"><img src="'+u+'" alt="">'+(i===cov?'<span>'+tn('n_cov')+'</span>':'')+'</button>'}).join('');document.getElementById('oPhNote').hidden=phs.length<2}
+  function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=640,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.onerror=function(){cb(null)};im.src=r.result};r.readAsDataURL(file)}
+  document.getElementById('oPh').addEventListener('change',function(e){var fs=[].slice.call(e.target.files||[]).filter(function(f){return /^image\//.test(f.type)});var er=document.getElementById('oErr');er.hidden=true;
+    if(phs.length+fs.length>6){er.textContent=tn('n_ph3');er.hidden=false;fs=fs.slice(0,Math.max(0,6-phs.length))}
+    var start=phs.length;fs.forEach(function(f,i){phs[start+i]=null;shrink(f,function(u){phs[start+i]=u||'';if(phs.every(function(v){return v!==null})){phs=phs.filter(Boolean).slice(0,6);drawPh()}})});e.target.value=''});
+  document.getElementById('oPhGrid').addEventListener('click',function(e){var b=e.target.closest('[data-ph]');if(!b)return;cov=+b.getAttribute('data-ph');drawPh()});
+  document.getElementById('oOf').addEventListener('change',function(e){document.getElementById('oMinBox').hidden=!e.target.checked});
+  // offers
+  var od=document.getElementById('offerDlg'),offId=null,offState=null;
+  function openOffer(id){var x=byId(id);if(!x)return;offId=id;offState=null;
+    document.getElementById('offItem').textContent=txt(x.name)+' · '+pcode(x)+' · '+tn('n_ol').replace('{p}',kr(x.price,x.cur));
+    var a=document.getElementById('offAmt');a.value='';a.placeholder=kr(x.price,x.cur);a.disabled=false;document.getElementById('offSend').disabled=false;document.getElementById('offErr').hidden=true;document.getElementById('offRes').innerHTML='';
+    od.hidden=false;setTimeout(function(){a.focus()},50)}
+  function closeOffer(){od.hidden=true}
+  document.getElementById('offClose').onclick=closeOffer;
+  od.addEventListener('click',function(e){if(e.target===od)closeOffer()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!od.hidden)closeOffer()});
+  function agree(p){offers[offId]={p:p,t:Date.now()};store('rg-offers',JSON.stringify(offers));render()}
+  document.getElementById('offSend').onclick=function(){var x=byId(offId),a=document.getElementById('offAmt'),v=Math.round(+a.value),er=document.getElementById('offErr'),res=document.getElementById('offRes');er.hidden=true;
+    if(!(v>0)){er.textContent=tn('n_oi');er.hidden=false;return}
+    a.disabled=true;this.disabled=true;
+    var P=conv(x.price,x.cur),rate=P/x.price,floor=conv(x.min||Math.round(x.price*.8),x.cur);
+    function base(d){return Math.max(1,Math.round(d/rate))}
+    if(v>=P){agree(x.price);res.innerHTML='<p class="ok-msg">'+tn('n_oa')+'</p>';return}
+    if(v>=floor){agree(base(v));res.innerHTML='<p class="ok-msg">'+tn('n_oa')+'</p>';return}
+    if(v<P*.5){res.innerHTML='<p class="warn">'+tn('n_od')+'</p>';return}
+    var c=base((floor+P)/2);offState=c;
+    res.innerHTML='<p>'+tn('n_oc').replace('{p}',kr(c,x.cur))+'</p><div class="row"><button type="button" class="btn red" id="offAcc">'+tn('n_oacc').replace('{p}',kr(c,x.cur))+'</button><button type="button" class="btn ghost" id="offDec">'+tn('n_odec')+'</button></div>';
+    document.getElementById('offAcc').onclick=function(){agree(offState);res.innerHTML='<p class="ok-msg">'+tn('n_oa')+'</p>'};
+    document.getElementById('offDec').onclick=function(){res.innerHTML='<p class="warn">'+tn('n_od')+'</p>'};
+  };
 })();
 </script>
 
